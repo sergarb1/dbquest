@@ -37,7 +37,7 @@ export function Level4Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
   const challenge = list[idx];
   if (!challenge) {
     return (
-      <div className="p-6 text-center text-slate-300">
+      <div className="p-6 text-center text-texto-medio">
         <p>¡FKs al lugar correcto! Ninguna clave ajena extraviada.</p>
         <button type="button" onClick={onExit} className="tap mt-4 rounded-xl bg-acierto px-4 py-3 font-bold text-[#052e22]">
           Volver al mapa
@@ -76,12 +76,12 @@ export function Level4Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
         <button
           type="button"
           onClick={onExit}
-          className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-slate-300"
+          className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-texto-medio"
         >
           <ArrowLeft size={16} aria-hidden />
           Mapa
         </button>
-        <span className="text-xs font-bold text-slate-400">
+        <span className="text-xs font-bold text-texto-suave">
           Reto {idx + 1} / {list.length}
         </span>
         <button
@@ -105,7 +105,7 @@ export function Level4Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
         <span className="inline-block rounded-full bg-info/15 px-3 py-1 text-xs font-bold text-info">
           {challenge.scenario}
         </span>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">{challenge.description}</p>
+        <p className="mt-2 text-sm leading-relaxed text-texto-suave">{challenge.description}</p>
 
         <div className="mt-3">
           <MiniERDiagram
@@ -118,7 +118,7 @@ export function Level4Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
           />
         </div>
 
-        <h2 className="mt-4 text-lg font-extrabold leading-snug text-slate-100">
+        <h2 className="mt-4 text-lg font-extrabold leading-snug text-texto-fuerte">
           {challenge.question}
         </h2>
 
@@ -129,7 +129,7 @@ export function Level4Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
               type="button"
               onClick={() => choose(i)}
               disabled={feedback !== null}
-              className="tap w-full rounded-2xl border border-borde bg-tarjeta px-4 py-3.5 text-left text-sm font-bold text-slate-100 transition active:border-info active:scale-[0.99]"
+              className="tap w-full rounded-2xl border border-borde bg-tarjeta px-4 py-3.5 text-left text-sm font-bold text-texto-fuerte transition active:border-info active:scale-[0.99]"
             >
               <span className="mr-2 inline-grid h-7 w-7 place-items-center rounded-lg bg-info/15 text-xs font-extrabold text-info align-middle">
                 {String.fromCharCode(65 + i)}

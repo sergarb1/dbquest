@@ -17,13 +17,14 @@ const LEGACY_STORAGE_KEY = 'dbquest.progress.v1';
 
 export const POINTS_PER_WIN = 10;
 
-const PROJECT_IDS: ProjectId[] = ['rrhh', 'salud', 'ecommerce'];
+const PROJECT_IDS: ProjectId[] = ['rrhh', 'salud', 'ecommerce', 'educacion'];
 
 function emptyProjects(): Record<ProjectId, ProjectProgress> {
   return {
     rrhh: { completedIds: [], mistakeIds: [] },
     salud: { completedIds: [], mistakeIds: [] },
     ecommerce: { completedIds: [], mistakeIds: [] },
+    educacion: { completedIds: [], mistakeIds: [] },
   };
 }
 

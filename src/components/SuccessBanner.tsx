@@ -41,7 +41,7 @@ export function SuccessBanner({
               +10 ⭐ · tu BD te respeta
             </p>
           )}
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">{explanation}</p>
+          <p className="mt-2 text-sm leading-relaxed text-texto-medio">{explanation}</p>
         </div>
       </div>
       <button

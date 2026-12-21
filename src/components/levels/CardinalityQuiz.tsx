@@ -73,7 +73,7 @@ export function CardinalityQuiz({ data, onDone }: Props) {
         result={showResult ? `${data.result}` : undefined}
       />
       {showResult && (
-        <p className="mt-1 text-center text-xs text-slate-400">
+        <p className="mt-1 text-center text-xs text-texto-suave">
           Esperado en el modelo: {exp.left} … {exp.right} ({data.result})
         </p>
       )}
@@ -120,8 +120,8 @@ function QuestionCard({
             : 'border-borde bg-tarjeta2'
       }`}
     >
-      <p className="text-xs font-bold uppercase tracking-wide text-slate-400">{label}</p>
-      <p className="mt-1 text-sm font-semibold text-slate-100">{question}</p>
+      <p className="text-xs font-bold uppercase tracking-wide text-texto-suave">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-texto-fuerte">{question}</p>
       <div className="mt-2 grid grid-cols-2 gap-2">
         {[true, false].map((v) => {
           const text = v ? 'Sí' : 'No';
@@ -135,7 +135,7 @@ function QuestionCard({
               className={`tap rounded-xl border px-3 py-3 text-sm font-extrabold transition active:scale-95 ${
                 chosen
                   ? 'border-acierto bg-acierto text-[#052e22]'
-                  : 'border-borde bg-tarjeta text-slate-100 active:border-info'
+                  : 'border-borde bg-tarjeta text-texto-fuerte active:border-info'
               }`}
             >
               {text}

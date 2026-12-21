@@ -9,11 +9,12 @@ PWA 100% client-side (sin servidor), lista para desplegar en GitHub Pages.
 
 dbQuest te enseña a **diseñar bases de datos** (no a escribir `SELECT`, eso ya lo hace SQLab) convirtiendo cada concepto en un reto de decisiones con toques grandes, pensado para el móvil.
 
-Hay **3 proyectos temáticos** y cada uno repite los mismos 6 niveles con su propio contenido:
+Hay **4 proyectos temáticos** y cada uno repite los mismos 6 niveles con su propio contenido:
 
 - **RR. HH.**: personal, nóminas, contratos y formación.
 - **Salud**: clínica, hospital, historiales y especialistas.
 - **E-commerce & Streaming**: pedidos, catálogo, suscripciones y reproducciones.
+- **Educación**: instituto, alumnado, asignaturas, exámenes y aulas.
 
 | Nivel | Retos por proyecto | Qué aprendes |
 | --- | --- | --- |
@@ -24,7 +25,7 @@ Hay **3 proyectos temáticos** y cada uno repite los mismos 6 niveles con su pro
 | 5 · Caza el desastre (1FN–3FN) | 5 | Tocar la columna rota y nombrar la forma normal |
 | 6 · Caso completo + DDL | 1 | Del diagrama al `CREATE TABLE` copiable |
 
-**28 retos por proyecto · 84 retos en total**, todos desbloqueados desde el principio.
+**28 retos por proyecto · 112 retos en total**, todos desbloqueados desde el principio.
 
 ## Características
 
@@ -32,7 +33,7 @@ Hay **3 proyectos temáticos** y cada uno repite los mismos 6 niveles con su pro
 - **Feedback con humor y explicación seria**: aciertos y fallos con guasa, pero siempre con el porqué técnico (y mini-tablas marcando el error en rojo).
 - **Racha 🔥 y puntos ⭐** con persistencia en `localStorage` (clave `dbquest.progress.v2`, separada por proyecto).
 - **Niveles siempre abiertos**: sin candados ni modos ocultos; importa aprender, no desbloquear.
-- **Pestañas**: Proyectos · Crear BD (constructor táctil de tablas con diagrama y SQL copiable) · Fallos (repaso de los tres proyectos) · Chuleta.
+- **Pestañas**: Proyectos · Crear BD (constructor táctil de tablas con diagrama y SQL copiable) · Fallos (repaso de los cuatro proyectos) · Chuleta.
 - **Tema oscuro por defecto** con toggle a claro.
 - **PWA instalable** con botón en la cabecera (e instrucciones para iOS Safari) y usable sin conexión tras la primera visita.
 - **Migración automática** del progreso antiguo (v1) al nuevo formato por proyectos.

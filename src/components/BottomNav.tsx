@@ -33,7 +33,7 @@ export function BottomNav({ active, onChange }: Props) {
                 onClick={() => onChange(id)}
                 aria-current={isActive ? 'page' : undefined}
                 className={`tap relative flex w-full flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px] font-semibold transition ${
-                  isActive ? 'text-acierto' : 'text-slate-400 active:text-slate-200'
+                  isActive ? 'text-acierto' : 'text-texto-suave active:text-texto-medio'
                 }`}
               >
                 <span className="relative">

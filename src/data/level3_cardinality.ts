@@ -2,7 +2,7 @@ import type { CardinalityChallenge } from '../types/dbquest';
 
 /**
  * Nivel 3 — Cardinalidades: dos preguntas Sí/No por reto.
- * 18 retos repartidos entre RR. HH. (6), Salud (6) y E-commerce & Streaming (6).
+ * 24 retos repartidos entre RR. HH. (6), Salud (6), E-commerce & Streaming (6) y Educación (6).
  */
 export const level3Challenges: CardinalityChallenge[] = [
   {
@@ -310,5 +310,107 @@ export const level3Challenges: CardinalityChallenge[] = [
       'La tarjeta guardada del cliente se usa en muchos pedidos, pero cada pedido se cobra con un único método: 1:N con id_metodo_pago como FK en PEDIDO.',
     wrongExplanation:
       'Si un pedido pudiera llevar varios métodos en la misma columna, violarías 1FN. Aquí cada pedido tiene un único método y cada método se repite en muchos pedidos.',
+  },
+  {
+    id: 'l3c19',
+    project: 'educacion',
+    scenario: 'Educación: un curso agrupa muchos alumnos y cada alumno está en un único curso.',
+    entityA: 'Curso',
+    entityB: 'Alumno',
+    relationVerb: 'agrupa a',
+    qAToB: '¿Un Curso puede agrupar varios Alumnos?',
+    ansAToB: true,
+    qBToA: '¿Un Alumno puede estar en varios Cursos a la vez?',
+    ansBToA: false,
+    result: '1:N',
+    explanation:
+      'Cada curso tiene un grupo de alumnos y cada alumno pertenece a un único grupo: 1:N con id_curso como FK en ALUMNO.',
+    wrongExplanation:
+      'Si un alumno estuviera en dos cursos a la vez, sus notas se duplicarían en dos actas. La ficha del alumno cuelga de un solo curso.',
+  },
+  {
+    id: 'l3c20',
+    project: 'educacion',
+    scenario: 'Educación: un profesor imparte varias asignaturas y una asignatura puede tener varios profesores.',
+    entityA: 'Profesor',
+    entityB: 'Asignatura',
+    relationVerb: 'imparte',
+    qAToB: '¿Un Profesor puede impartir varias Asignaturas?',
+    ansAToB: true,
+    qBToA: '¿Una Asignatura puede ser impartida por varios Profesores?',
+    ansBToA: true,
+    result: 'N:M',
+    explanation:
+      'Un profesor da varias asignaturas y una asignatura se reparte entre varios profesores (desdobles, sustituciones): N:M con tabla intermedia PROFESOR_ASIGNATURA.',
+    wrongExplanation:
+      'Si cada asignatura tuviera un solo profesor, las sustituciones y desdobles serían imposibles de modelar. Ambos lados admiten varios: N:M.',
+  },
+  {
+    id: 'l3c21',
+    project: 'educacion',
+    scenario: 'Educación: cada alumno tiene una única ficha médica y cada ficha es de un solo alumno.',
+    entityA: 'Alumno',
+    entityB: 'FichaMedica',
+    relationVerb: 'tiene',
+    qAToB: '¿Un Alumno puede tener varias Fichas Médicas?',
+    ansAToB: false,
+    qBToA: '¿Una Ficha Médica puede ser de varios Alumnos?',
+    ansBToA: false,
+    result: '1:1',
+    explanation:
+      'Cada alumno tiene una ficha médica con alergias y contacto de emergencia, y esa ficha no se comparte: 1:1. Se resuelve con id_alumno como PK y FK en FICHA_MEDICA.',
+    wrongExplanation:
+      'Dos fichas para un alumno duplicarían las alergias; una ficha compartida mezclaría datos de dos personas. Ninguno de los dos lados admite varios.',
+  },
+  {
+    id: 'l3c22',
+    project: 'educacion',
+    scenario: 'Educación: un examen contiene muchas preguntas y cada pregunta pertenece a un solo examen.',
+    entityA: 'Examen',
+    entityB: 'Pregunta',
+    relationVerb: 'contiene',
+    qAToB: '¿Un Examen puede contener varias Preguntas?',
+    ansAToB: true,
+    qBToA: '¿Una Pregunta puede pertenecer a varios Exámenes?',
+    ansBToA: false,
+    result: '1:N',
+    explanation:
+      'Un examen agrupa N preguntas y cada pregunta está en un único examen: 1:N con id_examen como FK en PREGUNTA.',
+    wrongExplanation:
+      'Si una pregunta estuviera en dos exámenes, corregirla afectaría a dos notas distintas. Cada pregunta cuelga de un solo examen.',
+  },
+  {
+    id: 'l3c23',
+    project: 'educacion',
+    scenario: 'Educación: un alumno se matricula en varias asignaturas y una asignatura tiene muchos alumnos.',
+    entityA: 'Alumno',
+    entityB: 'Asignatura',
+    relationVerb: 'se matricula en',
+    qAToB: '¿Un Alumno puede matricularse en varias Asignaturas?',
+    ansAToB: true,
+    qBToA: '¿Una Asignatura puede tener varios Alumnos matriculados?',
+    ansBToA: true,
+    result: 'N:M',
+    explanation:
+      'Un alumno cursa varias asignaturas y cada asignatura tiene decenas de alumnos: N:M con tabla intermedia MATRICULA (id_alumno, id_asignatura, curso, estado).',
+    wrongExplanation:
+      'Si un alumno solo pudiera tener una asignatura, no habría horario. Si una asignatura solo tuviera un alumno, no habría grupo. Los dos lados admiten varios: N:M.',
+  },
+  {
+    id: 'l3c24',
+    project: 'educacion',
+    scenario: 'Educación: cada centro tiene un único director y cada director dirige un solo centro.',
+    entityA: 'Centro',
+    entityB: 'Director',
+    relationVerb: 'dirige',
+    qAToB: '¿Un Centro puede tener varios Directores a la vez?',
+    ansAToB: false,
+    qBToA: '¿Un Director puede dirigir varios Centros a la vez?',
+    ansBToA: false,
+    result: '1:1',
+    explanation:
+      'Un centro tiene un director titular y cada director dirige un único centro: 1:1. Se resuelve con id_centro como PK y FK en DIRECTOR (o al revés).',
+    wrongExplanation:
+      'Dos directores para un centro sería un conflicto de firma; un director en dos centros, un pluriempleo que la norma no permite. Dos "no" = 1:1.',
   },
 ];

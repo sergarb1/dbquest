@@ -1,8 +1,8 @@
 // Tipos centrales de dbQuest.
 // Todos los ejercicios, el progreso y el sandbox usan estas interfaces.
 
-/** Los tres proyectos temáticos de la app. */
-export type ProjectId = 'rrhh' | 'salud' | 'ecommerce';
+/** Los cuatro proyectos temáticos de la app. */
+export type ProjectId = 'rrhh' | 'salud' | 'ecommerce' | 'educacion';
 
 /** Metadatos de cada proyecto temático. */
 export interface ProjectMeta {
@@ -10,7 +10,7 @@ export interface ProjectMeta {
   title: string;
   subtitle: string;
   /** Icono lucide asociado al proyecto. */
-  icon: 'users' | 'heart-pulse' | 'shopping-bag';
+  icon: 'users' | 'heart-pulse' | 'shopping-bag' | 'graduation-cap';
   description: string;
 }
 
@@ -38,7 +38,7 @@ export interface ProgressState {
   darkMode: boolean;
 }
 
-/** Metadatos de cada nivel pedagógico (común a los tres proyectos). */
+/** Metadatos de cada nivel pedagógico (común a los cuatro proyectos). */
 export interface LevelMeta {
   /** 1..6 */
   id: number;

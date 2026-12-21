@@ -3,7 +3,7 @@ import type { FullCase } from '../types/dbquest';
 /**
  * Nivel 6 — Casos completos de principio a fin + DDL.
  * Un caso por proyecto: Clínica Veterinaria (Salud), Plataforma de Streaming
- * (E-commerce & Streaming) y Gestión de Personal (RR. HH.).
+ * (E-commerce & Streaming), Gestión de Personal (RR. HH.) e Instituto (Educación).
  */
 export const level6Cases: FullCase[] = [
   {
@@ -439,6 +439,163 @@ CREATE TABLE formaciones (
     REFERENCES empleados(id_empleado),
   CONSTRAINT fk_form_curso FOREIGN KEY (id_curso)
     REFERENCES cursos(id_curso)
+);`,
+  },
+  {
+    id: 'l6case04',
+    project: 'educacion',
+    title: 'Instituto Educa',
+    description:
+      'Diseña la BD de un instituto: cursos, alumnos, asignaturas, profesorado, matrículas y notas.',
+    steps: [
+      {
+        kind: 'intro',
+        text: 'El Instituto Educa quiere dejar las hojas de cálculo y llevar matrículas, horarios y notas en una sola BD. Empezamos por lo básico.',
+        explanation:
+          'Un centro educativo combina un 1:N clásico (curso → alumno) y un N:M con atributos (matrículas y notas).',
+      },
+      {
+        kind: 'entidad',
+        text: 'Clasifica las partes de esta frase de la secretaría.',
+        tokens: [
+          { text: 'La alumna Lucía', role: 'entidad' },
+          { text: 'se matricula', role: 'ruido' },
+          { text: 'en Matemáticas', role: 'entidad' },
+          { text: 'el curso 2024/25', role: 'atributo' },
+          { text: 'con nota media 7,5', role: 'atributo' },
+        ],
+        explanation:
+          'Alumna y Asignatura son entidades; el curso académico y la nota son atributos de la matrícula; "se matricula" es el proceso que genera la fila.',
+      },
+      {
+        kind: 'cardinalidad',
+        text: 'Alumnado y asignaturas: la relación más importante del centro.',
+        cardinality: {
+          entityA: 'Alumno',
+          entityB: 'Asignatura',
+          relationVerb: 'se matricula en',
+          qAToB: '¿Un Alumno puede matricularse en varias Asignaturas?',
+          ansAToB: true,
+          qBToA: '¿Una Asignatura puede tener varios Alumnos matriculados?',
+          ansBToA: true,
+          result: 'N:M',
+        },
+        explanation:
+          'Un alumno cursa muchas asignaturas y cada asignatura tiene decenas de alumnos: N:M. La tabla MATRICULA guardará curso académico y estado.',
+      },
+      {
+        kind: 'cardinalidad',
+        text: 'Y el profesorado con las asignaturas.',
+        cardinality: {
+          entityA: 'Profesor',
+          entityB: 'Asignatura',
+          relationVerb: 'imparte',
+          qAToB: '¿Un Profesor puede impartir varias Asignaturas?',
+          ansAToB: true,
+          qBToA: '¿Una Asignatura puede ser impartida por varios Profesores?',
+          ansBToA: true,
+          result: 'N:M',
+        },
+        explanation:
+          'Con desdobles y sustituciones, una asignatura tiene varios profesores: N:M con tabla puente PROFESOR_ASIGNATURA.',
+      },
+      {
+        kind: 'fk',
+        text: 'Última pieza: ¿dónde va la clave ajena de la matrícula?',
+        fk: {
+          question: '¿En qué tabla va id_alumno?',
+          options: [
+            {
+              label: 'En la tabla MATRICULA',
+              isCorrect: true,
+              explanation:
+                'La matrícula es el lado N: ahí vive id_alumno junto a id_asignatura y el curso académico.',
+            },
+            {
+              label: 'En la tabla ALUMNO',
+              isCorrect: false,
+              explanation:
+                'Con id_matricula en ALUMNO, cada alumno tendría una única asignatura. La ficha del alumno no puede almacenar una lista de matrículas.',
+            },
+            {
+              label: 'En una tabla puente ALUMNO_MATRICULA',
+              isCorrect: false,
+              explanation:
+                'MATRICULA ya es la tabla que une alumno y asignatura. Otro puente encima solo duplicaría filas.',
+            },
+          ],
+        },
+        explanation:
+          'MATRICULA concentra las dos FK y el curso académico. Las notas cuelgan después de cada matrícula.',
+      },
+      {
+        kind: 'resumen',
+        text: '¡Esquema completo! Aquí está el DDL real del Instituto Educa:',
+        explanation:
+          'Cursos, alumnos, asignaturas, profesores, matrículas y notas: cubre secretaría, actas y boletines sin redundancia.',
+      },
+    ],
+    ddl: `CREATE TABLE cursos (
+  id_curso INT PRIMARY KEY,
+  nombre VARCHAR(30) NOT NULL UNIQUE,
+  nivel VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE alumnos (
+  id_alumno INT PRIMARY KEY,
+  num_expediente VARCHAR(20) NOT NULL UNIQUE,
+  nombre VARCHAR(100) NOT NULL,
+  fecha_nac DATE NOT NULL,
+  id_curso INT NOT NULL,
+  CONSTRAINT fk_alumno_curso FOREIGN KEY (id_curso)
+    REFERENCES cursos(id_curso)
+);
+
+CREATE TABLE profesores (
+  id_profesor INT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  departamento VARCHAR(60) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE
+);
+
+CREATE TABLE asignaturas (
+  id_asignatura INT PRIMARY KEY,
+  codigo VARCHAR(12) NOT NULL UNIQUE,
+  nombre VARCHAR(80) NOT NULL,
+  horas_semanales INT NOT NULL
+);
+
+CREATE TABLE profesor_asignatura (
+  id_profesor INT NOT NULL,
+  id_asignatura INT NOT NULL,
+  curso_academico VARCHAR(9) NOT NULL,
+  PRIMARY KEY (id_profesor, id_asignatura, curso_academico),
+  CONSTRAINT fk_pa_profesor FOREIGN KEY (id_profesor)
+    REFERENCES profesores(id_profesor),
+  CONSTRAINT fk_pa_asignatura FOREIGN KEY (id_asignatura)
+    REFERENCES asignaturas(id_asignatura)
+);
+
+CREATE TABLE matriculas (
+  id_matricula INT PRIMARY KEY,
+  id_alumno INT NOT NULL,
+  id_asignatura INT NOT NULL,
+  curso_academico VARCHAR(9) NOT NULL,
+  estado VARCHAR(20) NOT NULL,
+  CONSTRAINT fk_matricula_alumno FOREIGN KEY (id_alumno)
+    REFERENCES alumnos(id_alumno),
+  CONSTRAINT fk_matricula_asignatura FOREIGN KEY (id_asignatura)
+    REFERENCES asignaturas(id_asignatura)
+);
+
+CREATE TABLE notas (
+  id_matricula INT NOT NULL,
+  evaluacion VARCHAR(10) NOT NULL,
+  nota DECIMAL(4,2),
+  fecha DATE,
+  PRIMARY KEY (id_matricula, evaluacion),
+  CONSTRAINT fk_nota_matricula FOREIGN KEY (id_matricula)
+    REFERENCES matriculas(id_matricula)
 );`,
   },
 ];

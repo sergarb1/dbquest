@@ -19,10 +19,10 @@ export function TopHeader() {
             <Database size={20} aria-hidden />
           </span>
           <div className="min-w-0 leading-tight">
-            <p className="truncate text-base font-extrabold tracking-tight text-slate-100 dark:text-slate-100">
+            <p className="truncate text-base font-extrabold tracking-tight text-texto-fuerte dark:text-texto-fuerte">
               dbQuest
             </p>
-            <p className="hidden truncate text-[11px] text-slate-400 min-[360px]:block">
+            <p className="hidden truncate text-[11px] text-texto-suave min-[360px]:block">
               Diseña BD
             </p>
           </div>
@@ -58,7 +58,7 @@ export function TopHeader() {
             type="button"
             onClick={toggleTheme}
             aria-label={state.darkMode ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
-            className="tap grid h-11 w-11 place-items-center rounded-xl border border-borde text-slate-300 active:scale-95"
+            className="tap grid h-11 w-11 place-items-center rounded-xl border border-borde text-texto-medio active:scale-95"
           >
             {state.darkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -68,7 +68,7 @@ export function TopHeader() {
             aria-label="Ajustes"
             aria-expanded={open}
             className={`tap grid h-11 w-11 place-items-center rounded-xl border border-borde active:scale-95 ${
-              open ? 'bg-tarjeta2 text-info' : 'text-slate-300'
+              open ? 'bg-tarjeta2 text-info' : 'text-texto-medio'
             }`}
           >
             <Settings size={18} />
@@ -78,7 +78,7 @@ export function TopHeader() {
 
       {open && (
         <div className="border-t border-borde bg-tarjeta2 px-4 py-3">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-texto-suave">
             Ajustes
           </p>
           {canInstall && (
@@ -116,7 +116,7 @@ export function TopHeader() {
             className="w-full max-w-sm rounded-3xl border border-borde bg-tarjeta p-5 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-2">
-              <p className="flex items-center gap-2 text-base font-extrabold text-slate-100">
+              <p className="flex items-center gap-2 text-base font-extrabold text-texto-fuerte">
                 <Download size={18} className="text-acierto" aria-hidden />
                 Instalar dbQuest
               </p>
@@ -124,12 +124,12 @@ export function TopHeader() {
                 type="button"
                 onClick={closeIosHint}
                 aria-label="Cerrar instrucciones"
-                className="tap grid h-10 w-10 place-items-center rounded-xl border border-borde text-slate-300"
+                className="tap grid h-10 w-10 place-items-center rounded-xl border border-borde text-texto-medio"
               >
                 <X size={18} />
               </button>
             </div>
-            <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-slate-300">
+            <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-texto-medio">
               <Share size={18} className="mt-0.5 shrink-0 text-info" aria-hidden />
               En Safari, toca el botón Compartir y después “Añadir a pantalla de inicio”. Así
               tendrás dbQuest a un toque, como una app.

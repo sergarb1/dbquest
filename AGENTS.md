@@ -42,22 +42,22 @@ Reglas de la casa:
 
 ## Tres proyectos temáticos
 
-La app tiene **3 proyectos** (`ProjectId = 'rrhh' | 'salud' | 'ecommerce'`) y cada uno repite
-los **mismos 6 niveles pedagógicos** con contenido de su dominio.
+La app tiene **4 proyectos** (`ProjectId = 'rrhh' | 'salud' | 'ecommerce' | 'educacion'`) y cada uno
+repite los **mismos 6 niveles pedagógicos** con contenido de su dominio.
 
-| Nivel | RR. HH. | Salud | E-commerce & Streaming |
-|---|---|---|---|
-| 1 Entidades | 6 | 6 | 6 |
-| 2 PK | 5 | 5 | 5 |
-| 3 Cardinalidad | 6 | 6 | 6 |
-| 4 FK | 5 | 5 | 5 |
-| 5 Normalización | 5 | 5 | 5 |
-| 6 Caso completo | 1 | 1 | 1 |
-| **Total** | **28** | **28** | **28** |
+| Nivel | RR. HH. | Salud | E-commerce & Streaming | Educación |
+|---|---|---|---|---|
+| 1 Entidades | 6 | 6 | 6 | 6 |
+| 2 PK | 5 | 5 | 5 | 5 |
+| 3 Cardinalidad | 6 | 6 | 6 | 6 |
+| 4 FK | 5 | 5 | 5 | 5 |
+| 5 Normalización | 5 | 5 | 5 | 5 |
+| 6 Caso completo | 1 | 1 | 1 | 1 |
+| **Total** | **28** | **28** | **28** | **28** |
 
-- **84 retos** en total, todos con `project: ProjectId` en su objeto de datos.
-- Ids globales y estables: `l1e01`…`l1e18`, `l2pk01`…`l2pk15`, `l3c01`…`l3c18`,
-  `l4fk01`…`l4fk15`, `l5n01`…`l5n15`, `l6case01`…`l6case03`.
+- **112 retos** en total, todos con `project: ProjectId` en su objeto de datos.
+- Ids globales y estables: `l1e01`…`l1e24`, `l2pk01`…`l2pk20`, `l3c01`…`l3c24`,
+  `l4fk01`…`l4fk20`, `l5n01`…`l5n20`, `l6case01`…`l6case04`.
 - Al añadir un reto, usa el siguiente id libre del nivel y ponle su `project`.
 
 ## Cómo funciona el progreso
@@ -85,7 +85,7 @@ los **mismos 6 niveles pedagógicos** con contenido de su dominio.
 - `src/hooks/useProgress.tsx` — contexto de progreso v2, migración desde v1 y tema.
 - `src/hooks/usePwaInstall.ts` — `beforeinstallprompt`, `appinstalled`, modo standalone e
   instrucciones para iOS Safari.
-- `src/components/levels/ProjectsView.tsx` — lista de los tres proyectos con su %.
+- `src/components/levels/ProjectsView.tsx` — lista de los cuatro proyectos con su %.
 - `src/components/levels/RoadmapView.tsx` — mapa de los 6 niveles de un proyecto (sin candados).
 - `src/components/levels/Level1Player.tsx` … `Level6Player.tsx` — players; reciben
   `PlayerProps { projectId, onlyId?, onExit, onOpenCheatsheet }` y filtran sus datos por proyecto.

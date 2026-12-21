@@ -31,7 +31,7 @@ export function Level3Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
   const challenge = list[idx];
   if (!challenge) {
     return (
-      <div className="p-6 text-center text-slate-300">
+      <div className="p-6 text-center text-texto-medio">
         <p>¡Cardinalidades dominadas! 1:1, 1:N y N:M no tienen secretos.</p>
         <button type="button" onClick={onExit} className="tap mt-4 rounded-xl bg-acierto px-4 py-3 font-bold text-[#052e22]">
           Volver al mapa
@@ -71,12 +71,12 @@ export function Level3Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
         <button
           type="button"
           onClick={onExit}
-          className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-slate-300"
+          className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-texto-medio"
         >
           <ArrowLeft size={16} aria-hidden />
           Mapa
         </button>
-        <span className="text-xs font-bold text-slate-400">
+        <span className="text-xs font-bold text-texto-suave">
           Reto {idx + 1} / {list.length}
         </span>
         <button
@@ -100,7 +100,7 @@ export function Level3Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
         <span className="inline-block rounded-full bg-info/15 px-3 py-1 text-xs font-bold text-info">
           {challenge.scenario}
         </span>
-        <h2 className="mt-3 text-lg font-extrabold leading-snug text-slate-100">
+        <h2 className="mt-3 text-lg font-extrabold leading-snug text-texto-fuerte">
           Responde las dos preguntas y mira cómo se dibuja la relación
         </h2>
 

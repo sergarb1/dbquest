@@ -154,8 +154,8 @@ export function SandboxBuilder() {
     <div className="px-4 pt-4 pb-28">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h1 className="text-xl font-extrabold text-slate-100">Crear BD</h1>
-          <p className="text-sm text-slate-400">Diseña tus tablas con toques</p>
+          <h1 className="text-xl font-extrabold text-texto-fuerte">Crear BD</h1>
+          <p className="text-sm text-texto-suave">Diseña tus tablas con toques</p>
         </div>
         <button
           type="button"
@@ -175,7 +175,7 @@ export function SandboxBuilder() {
             type="button"
             onClick={() => setTab(t)}
             className={`tap rounded-lg px-3 py-2.5 text-sm font-extrabold transition ${
-              tab === t ? 'bg-info text-slate-950' : 'text-slate-400'
+              tab === t ? 'bg-info text-slate-950' : 'text-texto-suave'
             }`}
           >
             {t === 'diagrama' ? 'Diagrama' : 'SQL (DDL)'}
@@ -185,9 +185,9 @@ export function SandboxBuilder() {
 
       {state.tables.length === 0 && (
         <div className="mt-6 rounded-2xl border border-dashed border-borde bg-tarjeta2 p-6 text-center">
-          <Table2 size={28} className="mx-auto text-slate-500" aria-hidden />
-          <p className="mt-2 text-sm font-bold text-slate-300">Aún no hay tablas</p>
-          <p className="mt-1 text-xs text-slate-500">
+          <Table2 size={28} className="mx-auto text-texto-tenue" aria-hidden />
+          <p className="mt-2 text-sm font-bold text-texto-medio">Aún no hay tablas</p>
+          <p className="mt-1 text-xs text-texto-tenue">
             Pulsa “Nueva Tabla” y empieza a modelar. Todo se guarda solo en tu móvil.
           </p>
         </div>
@@ -291,7 +291,7 @@ export function SandboxBuilder() {
                     <li key={f.id} className="px-3 py-2.5">
                       <div className="flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="truncate font-mono text-xs font-bold text-slate-200">
+                          <p className="truncate font-mono text-xs font-bold text-texto-medio">
                             {f.name}
                             {f.pk && <span className="ml-1.5 rounded bg-alerta/20 px-1 text-[10px] text-alerta">PK</span>}
                             {f.notNull && !f.pk && (
@@ -301,7 +301,7 @@ export function SandboxBuilder() {
                               <span className="ml-1 rounded bg-acierto/15 px-1 text-[10px] text-acierto">UQ</span>
                             )}
                           </p>
-                          <p className="mt-0.5 font-mono text-[10px] text-slate-500">
+                          <p className="mt-0.5 font-mono text-[10px] text-texto-tenue">
                             {f.type}
                             {f.fkRef ? ` → ${f.fkRef.table}.${f.fkRef.column}` : ''}
                           </p>
@@ -313,7 +313,7 @@ export function SandboxBuilder() {
                               setEditingField(isEditing ? null : { tableId: t.id, fieldId: f.id })
                             }
                             aria-label="Editar campo"
-                            className="tap grid h-9 w-9 place-items-center rounded-lg border border-borde text-slate-300"
+                            className="tap grid h-9 w-9 place-items-center rounded-lg border border-borde text-texto-medio"
                           >
                             <Pencil size={14} />
                           </button>
@@ -330,22 +330,22 @@ export function SandboxBuilder() {
 
                       {isEditing && (
                         <div className="mt-2 rounded-xl border border-borde bg-tarjeta2 p-2.5">
-                          <label className="block text-[11px] font-bold text-slate-400">
+                          <label className="block text-[11px] font-bold text-texto-suave">
                             Nombre
                             <input
                               value={f.name}
                               onChange={(e) => updateField(t.id, f.id, { name: e.target.value })}
-                              className="tap mt-1 w-full rounded-lg border border-borde bg-tarjeta px-2.5 py-2 font-mono text-xs text-slate-100"
+                              className="tap mt-1 w-full rounded-lg border border-borde bg-tarjeta px-2.5 py-2 font-mono text-xs text-texto-fuerte"
                             />
                           </label>
-                          <label className="mt-2 block text-[11px] font-bold text-slate-400">
+                          <label className="mt-2 block text-[11px] font-bold text-texto-suave">
                             Tipo
                             <select
                               value={f.type}
                               onChange={(e) =>
                                 updateField(t.id, f.id, { type: e.target.value as SqlType })
                               }
-                              className="tap mt-1 w-full rounded-lg border border-borde bg-tarjeta px-2.5 py-2 text-xs text-slate-100"
+                              className="tap mt-1 w-full rounded-lg border border-borde bg-tarjeta px-2.5 py-2 text-xs text-texto-fuerte"
                             >
                               {sqlTypes.map((ty) => (
                                 <option key={ty} value={ty}>
@@ -363,7 +363,7 @@ export function SandboxBuilder() {
                                 ['unique', 'UNIQUE'],
                               ] as const
                             ).map(([key, label]) => (
-                              <label key={key} className="flex items-center gap-1.5 text-[11px] font-bold text-slate-300">
+                              <label key={key} className="flex items-center gap-1.5 text-[11px] font-bold text-texto-medio">
                                 <input
                                   type="checkbox"
                                   checked={f[key]}
@@ -375,7 +375,7 @@ export function SandboxBuilder() {
                             ))}
                           </div>
 
-                          <label className="mt-2 block text-[11px] font-bold text-slate-400">
+                          <label className="mt-2 block text-[11px] font-bold text-texto-suave">
                             FK → tabla.columna
                             <select
                               value={f.fkRef ? `${f.fkRef.table}.${f.fkRef.column}` : ''}
@@ -388,7 +388,7 @@ export function SandboxBuilder() {
                                 const [table, column] = v.split('.');
                                 updateField(t.id, f.id, { fkRef: { table, column } });
                               }}
-                              className="tap mt-1 w-full rounded-lg border border-borde bg-tarjeta px-2.5 py-2 text-xs text-slate-100"
+                              className="tap mt-1 w-full rounded-lg border border-borde bg-tarjeta px-2.5 py-2 text-xs text-texto-fuerte"
                             >
                               <option value="">(sin FK)</option>
                               {state.tables
@@ -418,7 +418,7 @@ export function SandboxBuilder() {
       {tab === 'sql' && (
         <div className="mt-4">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+            <p className="text-xs font-bold uppercase tracking-wide text-texto-suave">
               CREATE TABLE generado
             </p>
             <button

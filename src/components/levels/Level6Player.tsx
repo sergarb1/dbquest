@@ -38,7 +38,7 @@ export function Level6Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
   const activeCase = list[caseIdx];
   if (!activeCase) {
     return (
-      <div className="p-6 text-center text-slate-300">
+      <div className="p-6 text-center text-texto-medio">
         <p>¡Has terminado todos los casos! Eres un diseñador de BD de nivel boss.</p>
         <button type="button" onClick={onExit} className="tap mt-4 rounded-xl bg-acierto px-4 py-3 font-bold text-[#052e22]">
           Volver al mapa
@@ -146,12 +146,12 @@ export function Level6Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
         <button
           type="button"
           onClick={onExit}
-          className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-slate-300"
+          className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-texto-medio"
         >
           <ArrowLeft size={16} aria-hidden />
           Mapa
         </button>
-        <span className="text-xs font-bold text-slate-400">
+        <span className="text-xs font-bold text-texto-suave">
           Caso {caseIdx + 1}/{list.length} · Paso {stepIdx + 1}/{totalSteps}
         </span>
         <button
@@ -177,10 +177,10 @@ export function Level6Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
         <span className="inline-block rounded-full bg-alerta/15 px-3 py-1 text-xs font-bold text-alerta">
           {activeCase.title}
         </span>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">{activeCase.description}</p>
+        <p className="mt-2 text-sm leading-relaxed text-texto-suave">{activeCase.description}</p>
 
         <div className="mt-3 rounded-2xl border border-borde bg-tarjeta2 p-3">
-          <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+          <p className="text-xs font-bold uppercase tracking-wide text-texto-suave">
             {step.kind === 'intro'
               ? 'Introducción'
               : step.kind === 'entidad'
@@ -191,7 +191,7 @@ export function Level6Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
                     ? 'Paso de clave ajena'
                     : 'Resultado final'}
           </p>
-          <p className="mt-1.5 text-sm font-semibold leading-relaxed text-slate-100">{step.text}</p>
+          <p className="mt-1.5 text-sm font-semibold leading-relaxed text-texto-fuerte">{step.text}</p>
         </div>
 
         {/* Contenido según tipo de paso */}
@@ -232,13 +232,13 @@ export function Level6Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
 
         {step.kind === 'fk' && step.fk && (
           <div className="mt-4 space-y-2.5">
-            <h3 className="text-base font-extrabold text-slate-100">{step.fk.question}</h3>
+            <h3 className="text-base font-extrabold text-texto-fuerte">{step.fk.question}</h3>
             {step.fk.options.map((opt) => (
               <button
                 key={opt.label}
                 type="button"
                 onClick={() => onFkAnswer(opt)}
-                className="tap w-full rounded-2xl border border-borde bg-tarjeta px-4 py-3.5 text-left text-sm font-bold text-slate-100 transition active:border-info active:scale-[0.99]"
+                className="tap w-full rounded-2xl border border-borde bg-tarjeta px-4 py-3.5 text-left text-sm font-bold text-texto-fuerte transition active:border-info active:scale-[0.99]"
               >
                 {opt.label}
               </button>
@@ -260,7 +260,7 @@ export function Level6Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
             {showDdl && (
               <div className="mt-3">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                  <p className="text-xs font-bold uppercase tracking-wide text-texto-suave">
                     CREATE TABLE completo
                   </p>
                   <button
@@ -289,7 +289,7 @@ export function Level6Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
         )}
 
         {step.explanation && (step.kind === 'intro' || step.kind === 'resumen') && (
-          <p className="mt-3 text-sm leading-relaxed text-slate-400">{step.explanation}</p>
+          <p className="mt-3 text-sm leading-relaxed text-texto-suave">{step.explanation}</p>
         )}
       </div>
 

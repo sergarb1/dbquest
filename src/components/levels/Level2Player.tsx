@@ -29,7 +29,7 @@ export function Level2Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
   const challenge = list[idx];
   if (!challenge) {
     return (
-      <div className="p-6 text-center text-slate-300">
+      <div className="p-6 text-center text-texto-medio">
         <p>¡Nivel 2 completado! Tu PK está impecable.</p>
         <button type="button" onClick={onExit} className="tap mt-4 rounded-xl bg-acierto px-4 py-3 font-bold text-[#052e22]">
           Volver al mapa
@@ -72,12 +72,12 @@ export function Level2Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
         <button
           type="button"
           onClick={onExit}
-          className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-slate-300"
+          className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-texto-medio"
         >
           <ArrowLeft size={16} aria-hidden />
           Mapa
         </button>
-        <span className="text-xs font-bold text-slate-400">
+        <span className="text-xs font-bold text-texto-suave">
           Reto {idx + 1} / {list.length}
         </span>
         <button
@@ -101,7 +101,7 @@ export function Level2Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
         <span className="inline-block rounded-full bg-info/15 px-3 py-1 text-xs font-bold text-info">
           {challenge.scenario}
         </span>
-        <h2 className="mt-3 flex items-start gap-2 text-lg font-extrabold leading-snug text-slate-100">
+        <h2 className="mt-3 flex items-start gap-2 text-lg font-extrabold leading-snug text-texto-fuerte">
           <KeyRound size={20} className="mt-0.5 shrink-0 text-alerta" aria-hidden />
           ¿Qué columna (o combinación) usarías como Clave Primaria?
         </h2>
@@ -127,7 +127,7 @@ export function Level2Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
                   {row.map((cell, ci) => (
                     <td
                       key={ci}
-                      className="px-3 py-2 font-mono text-xs text-slate-300"
+                      className="px-3 py-2 font-mono text-xs text-texto-medio"
                     >
                       {cell}
                     </td>
@@ -145,7 +145,7 @@ export function Level2Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
               type="button"
               onClick={() => choose(i)}
               disabled={feedback !== null}
-              className="tap flex w-full items-center gap-3 rounded-2xl border border-borde bg-tarjeta px-4 py-3.5 text-left text-sm font-bold text-slate-100 transition active:border-info active:scale-[0.99]"
+              className="tap flex w-full items-center gap-3 rounded-2xl border border-borde bg-tarjeta px-4 py-3.5 text-left text-sm font-bold text-texto-fuerte transition active:border-info active:scale-[0.99]"
             >
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-alerta/15 text-xs font-extrabold text-alerta">
                 {String.fromCharCode(65 + i)}

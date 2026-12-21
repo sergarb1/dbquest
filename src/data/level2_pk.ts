@@ -2,7 +2,7 @@ import type { PkChallenge } from '../types/dbquest';
 
 /**
  * Nivel 2 — Elige la Clave Primaria (PK).
- * 15 retos repartidos entre RR. HH. (5), Salud (5) y E-commerce & Streaming (5).
+ * 20 retos repartidos entre RR. HH. (5), Salud (5), E-commerce & Streaming (5) y Educación (5).
  */
 export const level2Challenges: PkChallenge[] = [
   {
@@ -647,6 +647,221 @@ export const level2Challenges: PkChallenge[] = [
         isCorrect: false,
         explanation:
           'Muchos resultados valen 92 o 105 y los valores cambian con cada paciente: no identifica nada.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk16',
+    project: 'educacion',
+    scenario: 'Alumnos con nombres y contactos familiares repetidos',
+    tableName: 'ALUMNOS',
+    columns: ['id_alumno', 'num_expediente', 'nombre', 'fecha_nac', 'email', 'curso'],
+    rows: [
+      ['A-01', 'EXP-2024-001', 'Lucía García', '2009-03-12', 'lucia.g@mail.com', '3º ESO A'],
+      ['A-02', 'EXP-2024-002', 'Lucía García', '2010-07-25', 'familia.garcia@mail.com', '2º ESO B'],
+      ['A-03', 'EXP-2023-045', 'Mario Gil', '2008-11-02', 'mario@mail.com', '4º ESO A'],
+      ['A-04', 'EXP-2024-003', 'Ana Soto', '2009-05-19', 'ana.s@mail.com', '3º ESO A'],
+    ],
+    options: [
+      {
+        label: 'nombre',
+        cols: ['nombre'],
+        isCorrect: false,
+        explanation:
+          'Hay dos alumnas llamadas Lucía García (filas 1 y 2): el nombre se repite cada curso y además puede corregirse.',
+      },
+      {
+        label: 'email',
+        cols: ['email'],
+        isCorrect: false,
+        explanation:
+          'Muchas familias comparten un único email y algunos alumnos no lo tienen: no identifica a la persona ni garantiza unicidad.',
+      },
+      {
+        label: 'curso',
+        cols: ['curso'],
+        isCorrect: false,
+        explanation:
+          'En cada curso hay decenas de alumnos: el valor se repite en todas las filas del mismo grupo.',
+      },
+      {
+        label: 'num_expediente',
+        cols: ['num_expediente'],
+        isCorrect: true,
+        explanation:
+          'El número de expediente lo asigna el centro a cada alumno y es único y estable durante toda su escolarización: la PK natural.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk17',
+    project: 'educacion',
+    scenario: 'Asignaturas con el mismo nombre en cursos distintos',
+    tableName: 'ASIGNATURAS',
+    columns: ['id_asignatura', 'codigo', 'nombre', 'horas', 'departamento'],
+    rows: [
+      ['AS-01', 'MAT-3E', 'Matemáticas', '4', 'Ciencias'],
+      ['AS-02', 'MAT-4E', 'Matemáticas', '4', 'Ciencias'],
+      ['AS-03', 'LEN-3E', 'Lengua', '4', 'Humanidades'],
+      ['AS-04', 'TEC-4E', 'Tecnología', '3', 'Ciencias'],
+    ],
+    options: [
+      {
+        label: 'nombre',
+        cols: ['nombre'],
+        isCorrect: false,
+        explanation:
+          'Matemáticas de 3º y de 4º se llaman igual (filas 1 y 2): el nombre se repite aunque el currículo sea distinto.',
+      },
+      {
+        label: 'horas',
+        cols: ['horas'],
+        isCorrect: false,
+        explanation:
+          'Muchas asignaturas comparten 4 horas semanales: sería un caos de duplicados.',
+      },
+      {
+        label: 'departamento',
+        cols: ['departamento'],
+        isCorrect: false,
+        explanation:
+          'El departamento agrupa varias asignaturas: se repite constantemente y no identifica un currículo concreto.',
+      },
+      {
+        label: 'codigo',
+        cols: ['codigo'],
+        isCorrect: true,
+        explanation:
+          'El código (MAT-3E, MAT-4E...) identifica cada asignatura y curso de forma única y estable: la PK correcta.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk18',
+    project: 'educacion',
+    scenario: 'Matrículas repetidas al cambiar de curso',
+    tableName: 'MATRICULAS',
+    columns: ['id_matricula', 'id_alumno', 'id_asignatura', 'curso', 'estado'],
+    rows: [
+      ['M-01', 'A-01', 'MAT-3E', '2024/25', 'Activa'],
+      ['M-02', 'A-01', 'MAT-3E', '2025/26', 'Activa'],
+      ['M-03', 'A-02', 'MAT-3E', '2024/25', 'Activa'],
+      ['M-04', 'A-03', 'TEC-4E', '2024/25', 'Activa'],
+    ],
+    options: [
+      {
+        label: 'id_alumno',
+        cols: ['id_alumno'],
+        isCorrect: false,
+        explanation:
+          'A-01 aparece dos veces (filas 1 y 2): cada alumno cursa muchas asignaturas. Duplicados inmediatos.',
+      },
+      {
+        label: 'id_asignatura',
+        cols: ['id_asignatura'],
+        isCorrect: false,
+        explanation:
+          'MAT-3E está matriculada por decenas de alumnos: la asignatura se repite en todas sus matrículas.',
+      },
+      {
+        label: 'id_alumno + id_asignatura',
+        cols: ['id_alumno', 'id_asignatura'],
+        isCorrect: false,
+        explanation:
+          'Las filas 1 y 2 son A-01 + MAT-3E: el alumno repite la asignatura en otro curso académico y la pareja se repite.',
+      },
+      {
+        label: 'id_matricula',
+        cols: ['id_matricula'],
+        isCorrect: true,
+        explanation:
+          'Cada matrícula es un contrato único por alumno, asignatura y curso: el id permite repetir asignatura sin romper la PK.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk19',
+    project: 'educacion',
+    scenario: 'Actas de evaluación por convocatoria',
+    tableName: 'ACTAS',
+    columns: ['id_asignatura', 'evaluacion', 'convocatoria', 'fecha', 'profesor'],
+    rows: [
+      ['MAT-3E', '1ª', 'Ordinaria', '2024-12-10', 'Lucía Pons'],
+      ['MAT-3E', '1ª', 'Extraordinaria', '2025-01-15', 'Lucía Pons'],
+      ['MAT-3E', '2ª', 'Ordinaria', '2025-03-20', 'Lucía Pons'],
+      ['LEN-3E', '1ª', 'Ordinaria', '2024-12-10', 'Mario Sanz'],
+    ],
+    options: [
+      {
+        label: 'id_asignatura',
+        cols: ['id_asignatura'],
+        isCorrect: false,
+        explanation:
+          'MAT-3E aparece en tres actas (filas 1-3): cada asignatura tiene varias evaluaciones y convocatorias.',
+      },
+      {
+        label: 'fecha',
+        cols: ['fecha'],
+        isCorrect: false,
+        explanation:
+          'Dos actas se firman el mismo día (filas 1 y 4): la fecha no identifica el acta.',
+      },
+      {
+        label: 'id_asignatura + evaluacion',
+        cols: ['id_asignatura', 'evaluacion'],
+        isCorrect: false,
+        explanation:
+          'Las filas 1 y 2 son MAT-3E + 1ª: en la misma evaluación hay convocatoria ordinaria y extraordinaria. La pareja se repite.',
+      },
+      {
+        label: 'id_asignatura + evaluacion + convocatoria',
+        cols: ['id_asignatura', 'evaluacion', 'convocatoria'],
+        isCorrect: true,
+        explanation:
+          'PK compuesta de tres columnas: cada asignatura tiene una sola acta por evaluación y convocatoria. Es el patrón real de cualquier secretaría.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk20',
+    project: 'educacion',
+    scenario: 'Aulas del centro con capacidades repetidas',
+    tableName: 'AULAS',
+    columns: ['id_aula', 'codigo', 'planta', 'capacidad', 'tipo'],
+    rows: [
+      ['AU-01', '4B', '4', '30', 'Aula normal'],
+      ['AU-02', '4C', '4', '30', 'Aula normal'],
+      ['AU-03', 'LAB-1', '1', '24', 'Laboratorio'],
+      ['AU-04', 'GIM', '0', '60', 'Gimnasio'],
+    ],
+    options: [
+      {
+        label: 'capacidad',
+        cols: ['capacidad'],
+        isCorrect: false,
+        explanation:
+          'Las aulas 4B y 4C tienen 30 puestos (filas 1 y 2): la capacidad se repite en todo el centro.',
+      },
+      {
+        label: 'planta',
+        cols: ['planta'],
+        isCorrect: false,
+        explanation:
+          'En cada planta hay varias aulas: el valor se repite y no identifica ningún espacio.',
+      },
+      {
+        label: 'tipo',
+        cols: ['tipo'],
+        isCorrect: false,
+        explanation:
+          'Hay muchas aulas normales en el centro: el tipo agrupa, no identifica.',
+      },
+      {
+        label: 'codigo',
+        cols: ['codigo'],
+        isCorrect: true,
+        explanation:
+          'El código de aula (4B, LAB-1...) es único y estable en el centro: la PK natural para reservas y horarios.',
       },
     ],
   },

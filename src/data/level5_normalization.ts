@@ -2,7 +2,8 @@ import type { NormalizationChallenge } from '../types/dbquest';
 
 /**
  * Nivel 5 — Caza el desastre: 1FN, 2FN y 3FN.
- * 15 retos repartidos entre RR. HH. (5), Salud (5) y E-commerce & Streaming (5).
+ * 20 retos repartidos entre RR. HH. (5), Salud (5), E-commerce & Streaming (5)
+ * y Educación (5).
  */
 export const level5Challenges: NormalizationChallenge[] = [
   {
@@ -338,6 +339,117 @@ export const level5Challenges: NormalizationChallenge[] = [
     fixedTables: [
       { name: 'SUSCRIPCIONES', cols: ['id_suscripcion (PK)', 'id_usuario (FK)', 'id_plan (FK)', 'fecha_alta'] },
       { name: 'PLANES', cols: ['id_plan (PK)', 'nombre', 'precio', 'pantallas'] },
+    ],
+  },
+  {
+    id: 'l5n16',
+    project: 'educacion',
+    scenario:
+      'Educación: la ficha del alumno guarda todas las fechas de falta en una sola celda.',
+    tableName: 'FALTAS_ASISTENCIA',
+    columns: ['id_alumno', 'nombre', 'fechas_falta', 'total'],
+    rows: [
+      ['A-01', 'Lucía García', '2024-11-03, 2024-11-04', '2'],
+      ['A-02', 'Mario Gil', '2024-10-21', '1'],
+      ['A-03', 'Ana Soto', '2024-11-05, 2024-11-06, 2024-11-12', '3'],
+      ['A-04', 'Pablo Ruiz', '', '0'],
+    ],
+    problemColIndex: 2,
+    brokenNF: '1FN',
+    explanation:
+      'La columna fechas_falta guarda varios valores en una celda: viola 1FN. No puedes justificar una falta concreta, contar por mes ni avisar al tutor de un día puntual con un WHERE fiable.',
+    fixedTables: [
+      { name: 'ALUMNOS', cols: ['id_alumno (PK)', 'nombre'] },
+      { name: 'FALTAS', cols: ['id_falta (PK)', 'id_alumno (FK)', 'fecha', 'justificada'] },
+    ],
+  },
+  {
+    id: 'l5n17',
+    project: 'educacion',
+    scenario:
+      'Educación: la tabla de notas repite el nombre del alumno en cada evaluación.',
+    tableName: 'NOTAS',
+    columns: ['id_matricula', 'evaluacion', 'nombre_alumno', 'nota', 'fecha'],
+    rows: [
+      ['M-01', '1ª', 'Lucía García', '7.5', '2024-12-10'],
+      ['M-01', '2ª', 'Lucía García', '8.0', '2025-03-20'],
+      ['M-02', '1ª', 'Mario Gil', '6.0', '2024-12-10'],
+      ['M-03', '1ª', 'Ana Soto', '9.0', '2024-12-10'],
+    ],
+    problemColIndex: 2,
+    brokenNF: '2FN',
+    explanation:
+      'La PK es compuesta (id_matricula, evaluacion). nombre_alumno depende de la matrícula, no de la evaluación: dependencia parcial = violación de 2FN. Si se corrige el nombre habría que tocar todas sus notas.',
+    fixedTables: [
+      { name: 'MATRICULAS', cols: ['id_matricula (PK)', 'id_alumno (FK)', 'id_asignatura (FK)'] },
+      { name: 'NOTAS', cols: ['id_matricula (PK,FK)', 'evaluacion (PK)', 'nota', 'fecha'] },
+      { name: 'ALUMNOS', cols: ['id_alumno (PK)', 'nombre'] },
+    ],
+  },
+  {
+    id: 'l5n18',
+    project: 'educacion',
+    scenario:
+      'Educación: cada matrícula repite el nombre y las horas de la asignatura.',
+    tableName: 'MATRICULAS',
+    columns: ['id_matricula', 'id_alumno', 'id_asignatura', 'nombre_asignatura', 'horas', 'curso'],
+    rows: [
+      ['M-01', 'A-01', 'MAT-3E', 'Matemáticas', '4', '2024/25'],
+      ['M-02', 'A-02', 'MAT-3E', 'Matemáticas', '4', '2024/25'],
+      ['M-03', 'A-03', 'LEN-3E', 'Lengua', '4', '2024/25'],
+      ['M-04', 'A-04', 'TEC-4E', 'Tecnología', '3', '2024/25'],
+    ],
+    problemColIndex: 3,
+    brokenNF: '3FN',
+    explanation:
+      'nombre_asignatura y horas dependen de id_asignatura, no de la matrícula: transitividad PK → id_asignatura → nombre. Si la asignatura cambia de horas, hay que reescribir todas sus matrículas.',
+    fixedTables: [
+      { name: 'MATRICULAS', cols: ['id_matricula (PK)', 'id_alumno (FK)', 'id_asignatura (FK)', 'curso'] },
+      { name: 'ASIGNATURAS', cols: ['id_asignatura (PK)', 'nombre', 'horas'] },
+    ],
+  },
+  {
+    id: 'l5n19',
+    project: 'educacion',
+    scenario:
+      'Educación: el horario repite la planta del aula en cada franja.',
+    tableName: 'HORARIOS',
+    columns: ['id_horario', 'id_profesor', 'id_asignatura', 'id_aula', 'planta_aula', 'dia', 'hora'],
+    rows: [
+      ['H-01', 'PR-01', 'MAT-3E', '4B', '4', 'Lunes', '08:00'],
+      ['H-02', 'PR-01', 'MAT-3E', '4B', '4', 'Martes', '09:00'],
+      ['H-03', 'PR-02', 'LEN-3E', '4C', '4', 'Lunes', '08:00'],
+      ['H-04', 'PR-03', 'TEC-4E', 'LAB-1', '1', 'Miércoles', '10:00'],
+    ],
+    problemColIndex: 4,
+    brokenNF: '3FN',
+    explanation:
+      'planta_aula depende de id_aula, no del horario: transitividad PK → id_aula → planta. Si el aula 4B se traslada a la planta 2, habría que reescribir todo su horario histórico.',
+    fixedTables: [
+      { name: 'HORARIOS', cols: ['id_horario (PK)', 'id_profesor (FK)', 'id_asignatura (FK)', 'id_aula (FK)', 'dia', 'hora'] },
+      { name: 'AULAS', cols: ['id_aula (PK)', 'codigo', 'planta', 'capacidad'] },
+    ],
+  },
+  {
+    id: 'l5n20',
+    project: 'educacion',
+    scenario:
+      'Educación: la tabla de asignaciones repite el nombre y el departamento del profesor.',
+    tableName: 'PROFESOR_ASIGNATURA',
+    columns: ['id_profesor', 'id_asignatura', 'nombre_profesor', 'departamento', 'horas_semanales'],
+    rows: [
+      ['PR-01', 'MAT-3E', 'Lucía Pons', 'Ciencias', '8'],
+      ['PR-01', 'TEC-4E', 'Lucía Pons', 'Ciencias', '4'],
+      ['PR-02', 'LEN-3E', 'Mario Sanz', 'Humanidades', '6'],
+      ['PR-03', 'MAT-4E', 'Sara Gil', 'Ciencias', '5'],
+    ],
+    problemColIndex: 2,
+    brokenNF: '2FN',
+    explanation:
+      'La PK es compuesta (id_profesor, id_asignatura). nombre_profesor y departamento dependen solo del profesor, no de la asignatura: dependencia parcial = violación de 2FN.',
+    fixedTables: [
+      { name: 'PROFESOR_ASIGNATURA', cols: ['id_profesor (PK,FK)', 'id_asignatura (PK,FK)', 'horas_semanales'] },
+      { name: 'PROFESORES', cols: ['id_profesor (PK)', 'nombre', 'departamento'] },
     ],
   },
 ];

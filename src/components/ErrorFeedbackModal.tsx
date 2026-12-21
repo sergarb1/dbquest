@@ -53,7 +53,7 @@ export function ErrorFeedbackModal({
               <AlertTriangle size={18} className="mr-1 inline align-[-3px]" aria-hidden />
               ¿Por qué falla esto?
             </p>
-            <p className="mt-1 text-sm font-semibold text-slate-200">
+            <p className="mt-1 text-sm font-semibold text-texto-medio">
               Elegiste: <span className="text-amber-300">{chosenLabel}</span>
             </p>
           </div>
@@ -61,7 +61,7 @@ export function ErrorFeedbackModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="tap grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-borde text-slate-300"
+            className="tap grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-borde text-texto-medio"
           >
             <X size={18} />
           </button>
@@ -73,14 +73,14 @@ export function ErrorFeedbackModal({
           </p>
 
           {wrongTitle && (
-            <p className="mb-2 text-base font-bold text-slate-100">{wrongTitle}</p>
+            <p className="mb-2 text-base font-bold text-texto-fuerte">{wrongTitle}</p>
           )}
 
-          <p className="text-sm leading-relaxed text-slate-300">{explanation}</p>
+          <p className="text-sm leading-relaxed text-texto-medio">{explanation}</p>
 
           {badTablePreview && (
             <div className="mt-4 rounded-xl border border-borde bg-tarjeta2 p-3">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-400">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-texto-suave">
                 Tu diseño: tabla {badTablePreview.name}
               </p>
               <ul className="space-y-1.5">
@@ -92,7 +92,7 @@ export function ErrorFeedbackModal({
                       className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-mono ${
                         bad
                           ? 'border border-error/50 bg-error/10 text-red-300'
-                          : 'border border-borde bg-tarjeta text-slate-300'
+                          : 'border border-borde bg-tarjeta text-texto-medio'
                       }`}
                     >
                       {bad && <span aria-hidden>❌</span>}
@@ -117,7 +117,7 @@ export function ErrorFeedbackModal({
           <button
             type="button"
             onClick={onCheatsheet}
-            className="tap flex items-center justify-center gap-2 rounded-xl border border-borde bg-tarjeta2 px-4 py-3 text-sm font-bold text-slate-200 active:scale-[0.98]"
+            className="tap flex items-center justify-center gap-2 rounded-xl border border-borde bg-tarjeta2 px-4 py-3 text-sm font-bold text-texto-medio active:scale-[0.98]"
           >
             <BookOpen size={16} aria-hidden />
             Ver Chuleta

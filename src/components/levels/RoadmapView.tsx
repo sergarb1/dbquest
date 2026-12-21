@@ -11,6 +11,7 @@ import {
   Users,
   HeartPulse,
   ShoppingBag,
+  GraduationCap,
 } from 'lucide-react';
 import { LEVEL_DEFS, PROJECTS, projectChallengeCount, levelChallengeCount } from '../../data/projects';
 import { useProgress } from '../../hooks/useProgress';
@@ -28,6 +29,7 @@ const projectIcons = {
   users: Users,
   'heart-pulse': HeartPulse,
   'shopping-bag': ShoppingBag,
+  'graduation-cap': GraduationCap,
 } as const;
 
 /**
@@ -46,7 +48,7 @@ export function RoadmapView({ projectId, onBack, onStartLevel }: Props) {
       <button
         type="button"
         onClick={onBack}
-        className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-slate-300"
+        className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-texto-medio"
       >
         <ArrowLeft size={16} aria-hidden />
         Proyectos
@@ -59,10 +61,10 @@ export function RoadmapView({ projectId, onBack, onStartLevel }: Props) {
             <ProjectIcon size={14} aria-hidden />
             {project.subtitle}
           </p>
-          <h1 className="mt-0.5 truncate text-xl font-extrabold leading-tight text-slate-100">
+          <h1 className="mt-0.5 truncate text-xl font-extrabold leading-tight text-texto-fuerte">
             {project.title}
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-texto-suave">
             6 niveles · {totalChallenges} retos · {state.points} ⭐
           </p>
           <p className="mt-1 text-xs font-semibold text-acierto">
@@ -100,12 +102,12 @@ export function RoadmapView({ projectId, onBack, onStartLevel }: Props) {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-sm font-extrabold text-slate-100">
+                    <p className="text-sm font-extrabold text-texto-fuerte">
                       Nivel {lvl.id} · {lvl.title}
                     </p>
-                    <p className="mt-0.5 text-xs leading-snug text-slate-400">{lvl.subtitle}</p>
+                    <p className="mt-0.5 text-xs leading-snug text-texto-suave">{lvl.subtitle}</p>
                   </div>
-                  <span className="shrink-0 text-xs font-bold text-slate-400">{pct}%</span>
+                  <span className="shrink-0 text-xs font-bold text-texto-suave">{pct}%</span>
                 </div>
 
                 <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-borde">
@@ -116,7 +118,7 @@ export function RoadmapView({ projectId, onBack, onStartLevel }: Props) {
                 </div>
 
                 <div className="mt-2 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-slate-500">{total} retos</span>
+                  <span className="text-[11px] font-semibold text-texto-tenue">{total} retos</span>
                   {done ? (
                     <span className="flex items-center gap-1 text-[11px] font-extrabold text-acierto">
                       <CheckCircle2 size={13} aria-hidden />
@@ -159,7 +161,7 @@ function ProgressRing({ percent }: { percent: number }) {
           className="transition-all duration-500"
         />
       </svg>
-      <span className="absolute inset-0 grid place-items-center text-base font-extrabold text-slate-100">
+      <span className="absolute inset-0 grid place-items-center text-base font-extrabold text-texto-fuerte">
         {percent}%
       </span>
     </div>

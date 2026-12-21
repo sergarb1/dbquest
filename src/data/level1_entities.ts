@@ -2,7 +2,7 @@ import type { EntityChallenge } from '../types/dbquest';
 
 /**
  * Nivel 1 — ¿Entidad, Atributo o Ruido?
- * 18 retos repartidos entre RR. HH. (6), Salud (6) y E-commerce & Streaming (6).
+ * 24 retos repartidos entre RR. HH. (6), Salud (6), E-commerce & Streaming (6) y Educación (6).
  */
 export const level1Challenges: EntityChallenge[] = [
   {
@@ -698,6 +698,239 @@ export const level1Challenges: EntityChallenge[] = [
         role: 'atributo',
         explanation:
           'Plazo real de entrega: columna FECHA_ENTREGA o DIAS_ENTREGA en la tabla ENVIO.',
+      },
+    ],
+  },
+  {
+    id: 'l1e19',
+    project: 'educacion',
+    scenario: 'Entrega de prácticas del instituto',
+    sentence:
+      'El alumno Adrián entrega la práctica de bases de datos el viernes con dos días de retraso.',
+    tokens: [
+      {
+        text: 'El alumno Adrián',
+        role: 'entidad',
+        explanation:
+          'Cada alumno tiene expediente, curso y datos de contacto: entidad ALUMNO.',
+      },
+      {
+        text: 'entrega',
+        role: 'ruido',
+        explanation:
+          'Verbo de acción: la entrega se guarda como fila de ENTREGA con su fecha, no como columna del alumno.',
+      },
+      {
+        text: 'la práctica de bases de datos',
+        role: 'entidad',
+        explanation:
+          'Cada práctica es un trabajo con enunciado, fecha límite y nota: entidad PRACTICA.',
+      },
+      {
+        text: 'el viernes',
+        role: 'atributo',
+        explanation:
+          'Fecha real de entrega: columna FECHA_ENTREGA en ENTREGA.',
+      },
+      {
+        text: 'dos días de retraso',
+        role: 'atributo',
+        explanation:
+          'Días de retraso respecto al plazo: se puede guardar o calcular con FECHA_ENTREGA y FECHA_LIMITE.',
+      },
+    ],
+  },
+  {
+    id: 'l1e20',
+    project: 'educacion',
+    scenario: 'Corrección de exámenes',
+    sentence:
+      'La profesora Lucía corrige el examen de Historia y calcula la nota media con 30 preguntas tipo test.',
+    tokens: [
+      {
+        text: 'La profesora Lucía',
+        role: 'entidad',
+        explanation:
+          'El profesorado tiene ficha propia (especialidad, departamento): entidad PROFESOR.',
+      },
+      {
+        text: 'el examen de Historia',
+        role: 'entidad',
+        explanation:
+          'Cada examen tiene fecha, asignatura y convocatoria: entidad EXAMEN.',
+      },
+      {
+        text: 'corrige',
+        role: 'ruido',
+        explanation:
+          'Verbo de proceso: la corrección es un estado o una fecha, no un dato del examen que se guarde como acción.',
+      },
+      {
+        text: 'la nota media',
+        role: 'atributo',
+        explanation:
+          'Es una nota calculada a partir de las preguntas: columna NOTA_MEDIA o un valor derivado.',
+      },
+      {
+        text: '30 preguntas tipo test',
+        role: 'atributo',
+        explanation:
+          'Número de preguntas del examen: columna NUM_PREGUNTAS, aunque cada pregunta también puede ser una entidad PREGUNTA.',
+      },
+    ],
+  },
+  {
+    id: 'l1e21',
+    project: 'educacion',
+    scenario: 'Instituto "Aurora"',
+    sentence: 'El instituto tiene 24 aulas y 720 alumnos matriculados en cuatro cursos.',
+    tokens: [
+      {
+        text: 'El instituto',
+        role: 'entidad',
+        explanation:
+          'El centro tiene código, dirección y titularidad: entidad CENTRO.',
+      },
+      {
+        text: '24 aulas',
+        role: 'atributo',
+        explanation:
+          'Número de aulas del centro: columna NUM_AULAS. Cada aula concreta sería una fila de la tabla AULA.',
+      },
+      {
+        text: '720 alumnos',
+        role: 'atributo',
+        explanation:
+          'Es un recuento: columna NUM_ALUMNOS o, mejor, el resultado de contar la tabla ALUMNO.',
+      },
+      {
+        text: 'matriculados',
+        role: 'ruido',
+        explanation:
+          'Participio de relleno: el hecho de estar en la tabla MATRICULA ya implica estar matriculado.',
+      },
+      {
+        text: 'cuatro cursos',
+        role: 'entidad',
+        explanation:
+          'Cada curso (1º ESO, 2º ESO...) tiene tutor y horario propios: entidad CURSO.',
+      },
+    ],
+  },
+  {
+    id: 'l1e22',
+    project: 'educacion',
+    scenario: 'Inventario del centro',
+    sentence:
+      'El aula 4B tiene el proyector averiado desde el lunes y una capacidad de 30 puestos.',
+    tokens: [
+      {
+        text: 'El aula 4B',
+        role: 'entidad',
+        explanation:
+          'Cada aula tiene código, planta y capacidad: entidad AULA.',
+      },
+      {
+        text: 'el proyector',
+        role: 'entidad',
+        explanation:
+          'Cada equipo tiene número de serie y fecha de compra: entidad EQUIPO, aunque esté dentro de un aula.',
+      },
+      {
+        text: 'averiado',
+        role: 'atributo',
+        explanation:
+          'Es el estado del equipo: columna ESTADO de EQUIPO (Operativo, Averiado, En reparación).',
+      },
+      {
+        text: 'desde el lunes',
+        role: 'atributo',
+        explanation:
+          'Fecha de la avería: columna FECHA_AVERIA en EQUIPO o en la tabla INCIDENCIA.',
+      },
+      {
+        text: 'una capacidad de 30 puestos',
+        role: 'atributo',
+        explanation:
+          'Aforo del aula: columna CAPACIDAD en AULA.',
+      },
+    ],
+  },
+  {
+    id: 'l1e23',
+    project: 'educacion',
+    scenario: 'Tutoría de 2º ESO',
+    sentence:
+      'El tutor de 2º ESO cita a la familia de Lucas para revisar las faltas de asistencia del trimestre.',
+    tokens: [
+      {
+        text: 'El tutor de 2º ESO',
+        role: 'entidad',
+        explanation:
+          'El tutor es un profesor asignado a un curso: entidad PROFESOR, enlazado con CURSO.',
+      },
+      {
+        text: 'la familia de Lucas',
+        role: 'entidad',
+        explanation:
+          'Los tutores legales son contactos con ficha propia (teléfono, email): entidad FAMILIA o TUTOR_LEGAL.',
+      },
+      {
+        text: 'cita',
+        role: 'ruido',
+        explanation:
+          'Verbo: la cita se guarda como fila de REUNION con fecha y motivo.',
+      },
+      {
+        text: 'las faltas de asistencia',
+        role: 'atributo',
+        explanation:
+          'En la ficha del alumno se guarda un contador, pero el detalle de cada falta exige una entidad o tabla FALTA.',
+      },
+      {
+        text: 'del trimestre',
+        role: 'atributo',
+        explanation:
+          'Periodo de las faltas: columna TRIMESTRE en FALTA o en el resumen de asistencia.',
+      },
+    ],
+  },
+  {
+    id: 'l1e24',
+    project: 'educacion',
+    scenario: 'Biblioteca escolar',
+    sentence:
+      'La biblioteca del centro presta los libros a los alumnos durante 15 días como máximo.',
+    tokens: [
+      {
+        text: 'La biblioteca del centro',
+        role: 'entidad',
+        explanation:
+          'La biblioteca tiene horario y responsable: entidad BIBLIOTECA.',
+      },
+      {
+        text: 'los libros',
+        role: 'entidad',
+        explanation:
+          'Cada ejemplar tiene ISBN y estado: entidad LIBRO.',
+      },
+      {
+        text: 'presta',
+        role: 'ruido',
+        explanation:
+          'Verbo de acción: el préstamo es una fila de PRESTAMO con fechas, no una columna.',
+      },
+      {
+        text: '15 días',
+        role: 'atributo',
+        explanation:
+          'Plazo máximo de devolución: columna DIAS_PRESTAMO o fecha_límite calculada.',
+      },
+      {
+        text: 'los alumnos',
+        role: 'entidad',
+        explanation:
+          'Los lectores del centro tienen ficha propia: entidad ALUMNO.',
       },
     ],
   },

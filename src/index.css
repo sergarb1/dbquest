@@ -3,24 +3,47 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-fondo: #0b1120;
-  --color-tarjeta: #111827;
-  --color-tarjeta2: #1e293b;
-  --color-borde: #334155;
+  /* Tokens semánticos: cambian con el tema (claro por defecto, .dark activa el oscuro). */
+  --color-fondo: var(--dq-fondo);
+  --color-tarjeta: var(--dq-tarjeta);
+  --color-tarjeta2: var(--dq-tarjeta2);
+  --color-borde: var(--dq-borde);
+  --color-texto-fuerte: var(--dq-texto-fuerte);
+  --color-texto-medio: var(--dq-texto-medio);
+  --color-texto-suave: var(--dq-texto-suave);
+  --color-texto-tenue: var(--dq-texto-tenue);
+
   --color-acierto: #10b981;
   --color-info: #38bdf8;
   --color-alerta: #f59e0b;
   --color-error: #ef4444;
 
-  --color-fondo-claro: #f1f5f9;
-  --color-tarjeta-claro: #ffffff;
-  --color-tarjeta2-claro: #f8fafc;
-  --color-borde-claro: #cbd5e1;
-
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono',
     monospace;
+}
+
+:root {
+  --dq-fondo: #f1f5f9;
+  --dq-tarjeta: #ffffff;
+  --dq-tarjeta2: #f8fafc;
+  --dq-borde: #cbd5e1;
+  --dq-texto-fuerte: #0f172a;
+  --dq-texto-medio: #334155;
+  --dq-texto-suave: #475569;
+  --dq-texto-tenue: #64748b;
+}
+
+.dark {
+  --dq-fondo: #0b1120;
+  --dq-tarjeta: #111827;
+  --dq-tarjeta2: #1e293b;
+  --dq-borde: #334155;
+  --dq-texto-fuerte: #f1f5f9;
+  --dq-texto-medio: #cbd5e1;
+  --dq-texto-suave: #94a3b8;
+  --dq-texto-tenue: #64748b;
 }
 
 html {
@@ -31,20 +54,11 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   background-color: #e2e8f0;
-  color: #e2e8f0;
+  color: var(--dq-texto-fuerte);
 }
 
 .dark body {
   background-color: #0b1120;
-  color: #e2e8f0;
-}
-
-body {
-  color: #0f172a;
-}
-
-.dark body {
-  color: #e2e8f0;
 }
 
 /* Zona táctil mínima de 44px para todos los botones interactivos */

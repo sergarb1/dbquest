@@ -34,7 +34,7 @@ export function Level5Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
   const challenge = list[idx];
   if (!challenge) {
     return (
-      <div className="p-6 text-center text-slate-300">
+      <div className="p-6 text-center text-texto-medio">
         <p>¡Desastres cazados! Tu BD está normalizada y feliz.</p>
         <button type="button" onClick={onExit} className="tap mt-4 rounded-xl bg-acierto px-4 py-3 font-bold text-[#052e22]">
           Volver al mapa
@@ -101,12 +101,12 @@ export function Level5Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
         <button
           type="button"
           onClick={onExit}
-          className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-slate-300"
+          className="tap flex items-center gap-1 rounded-xl border border-borde px-3 py-2 text-sm font-bold text-texto-medio"
         >
           <ArrowLeft size={16} aria-hidden />
           Mapa
         </button>
-        <span className="text-xs font-bold text-slate-400">
+        <span className="text-xs font-bold text-texto-suave">
           Reto {idx + 1} / {list.length}
         </span>
         <button
@@ -130,7 +130,7 @@ export function Level5Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
         <span className="inline-block rounded-full bg-info/15 px-3 py-1 text-xs font-bold text-info">
           {challenge.scenario}
         </span>
-        <h2 className="mt-3 flex items-start gap-2 text-lg font-extrabold leading-snug text-slate-100">
+        <h2 className="mt-3 flex items-start gap-2 text-lg font-extrabold leading-snug text-texto-fuerte">
           <ScanSearch size={20} className="mt-0.5 shrink-0 text-error" aria-hidden />
           Paso 1: toca la columna que está rota
         </h2>
@@ -147,7 +147,7 @@ export function Level5Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
                       disabled={pickedCol !== null || feedback !== null}
                       className={`w-full px-3 py-2.5 text-left font-mono text-xs font-bold transition ${
                         pickedCol === ci
-                          ? 'bg-acierto/20 text-emerald-300'
+                          ? 'bg-acierto/20 text-acierto'
                           : 'text-info hover:bg-info/10'
                       }`}
                     >
@@ -165,8 +165,8 @@ export function Level5Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
                       key={ci}
                       className={`px-3 py-2 font-mono text-xs ${
                         pickedCol === ci
-                          ? 'bg-acierto/10 text-emerald-200'
-                          : 'text-slate-300'
+                          ? 'bg-acierto/10 text-acierto'
+                          : 'text-texto-medio'
                       }`}
                     >
                       {cell || '—'}
@@ -180,7 +180,7 @@ export function Level5Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
 
         {pickedCol !== null && (
           <>
-            <h2 className="mt-5 text-lg font-extrabold leading-snug text-slate-100">
+            <h2 className="mt-5 text-lg font-extrabold leading-snug text-texto-fuerte">
               Paso 2: ¿qué forma normal rompe esa columna?
             </h2>
             <div className="mt-3 grid grid-cols-3 gap-2">
@@ -190,7 +190,7 @@ export function Level5Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
                   type="button"
                   onClick={() => pickNf(nf)}
                   disabled={feedback !== null}
-                  className="tap rounded-2xl border border-borde bg-tarjeta px-2 py-4 text-sm font-extrabold text-slate-100 active:border-info active:scale-95"
+                  className="tap rounded-2xl border border-borde bg-tarjeta px-2 py-4 text-sm font-extrabold text-texto-fuerte active:border-info active:scale-95"
                 >
                   {nf}
                 </button>
@@ -225,14 +225,14 @@ export function Level5Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
       {/* Tablas corregidas tras acertar */}
       {feedback?.type === 'ok' && (
         <div className="mx-4 mt-4 rounded-2xl border border-acierto/40 bg-acierto/5 p-3">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-emerald-300">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-acierto">
             Así quedaría dividida
           </p>
           <div className="space-y-2">
             {challenge.fixedTables.map((t) => (
               <div key={t.name} className="rounded-xl border border-borde bg-tarjeta p-2.5">
                 <p className="mb-1 font-mono text-xs font-bold text-info">{t.name}</p>
-                <p className="font-mono text-[11px] leading-relaxed text-slate-300">
+                <p className="font-mono text-[11px] leading-relaxed text-texto-medio">
                   {t.cols.join(' · ')}
                 </p>
               </div>

@@ -11,7 +11,7 @@ import { level4Challenges } from './level4_fk';
 import { level5Challenges } from './level5_normalization';
 import { level6Cases } from './level6_cases';
 
-/** Los tres proyectos temáticos: mismos niveles, distinto dominio. */
+/** Los cuatro proyectos temáticos: mismos niveles, distinto dominio. */
 export const PROJECTS: ProjectMeta[] = [
   {
     id: 'rrhh',
@@ -36,6 +36,14 @@ export const PROJECTS: ProjectMeta[] = [
     icon: 'shopping-bag',
     description:
       'Pedidos, catálogo, suscripciones y reproducciones: el dominio que más factura (y más se modela mal).',
+  },
+  {
+    id: 'educacion',
+    title: 'Educación',
+    subtitle: 'Instituto, alumnado y profesorado',
+    icon: 'graduation-cap',
+    description:
+      'Matrículas, asignaturas, exámenes y aulas: modela un centro educativo sin perder notas ni horarios.',
   },
 ];
 

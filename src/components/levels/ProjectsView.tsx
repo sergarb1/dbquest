@@ -1,4 +1,4 @@
-import { ChevronRight, HeartPulse, ShoppingBag, Users } from 'lucide-react';
+import { ChevronRight, GraduationCap, HeartPulse, ShoppingBag, Users } from 'lucide-react';
 import { PROJECTS, projectChallengeCount } from '../../data/projects';
 import { useProgress } from '../../hooks/useProgress';
 import type { ProjectId, ProjectMeta } from '../../types/dbquest';
@@ -7,6 +7,7 @@ const projectIcons: Record<ProjectMeta['icon'], typeof Users> = {
   users: Users,
   'heart-pulse': HeartPulse,
   'shopping-bag': ShoppingBag,
+  'graduation-cap': GraduationCap,
 };
 
 interface Props {
@@ -14,18 +15,18 @@ interface Props {
 }
 
 /**
- * Pestaña "Mapa": lista de los tres proyectos temáticos con su % de avance.
+ * Pestaña "Mapa": lista de los cuatro proyectos temáticos con su % de avance.
  */
 export function ProjectsView({ onOpenProject }: Props) {
   const { projectPercent, state } = useProgress();
 
   return (
     <div className="px-4 pt-4 pb-28">
-      <h1 className="text-xl font-extrabold leading-tight text-slate-100 dark:text-slate-100">
+      <h1 className="text-xl font-extrabold leading-tight text-texto-fuerte dark:text-texto-fuerte">
         Elige tu proyecto
       </h1>
-      <p className="mt-1 text-sm text-slate-400">
-        Los mismos 6 niveles, tres dominios reales. Todo desbloqueado desde el minuto uno.
+      <p className="mt-1 text-sm text-texto-suave">
+        Los mismos 6 niveles, cuatro dominios reales. Todo desbloqueado desde el minuto uno.
       </p>
       <p className="mt-1 text-xs font-semibold text-acierto">{state.points} ⭐ acumuladas</p>
 
@@ -48,13 +49,13 @@ export function ProjectsView({ onOpenProject }: Props) {
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="truncate text-base font-extrabold text-slate-100">
+                      <p className="truncate text-base font-extrabold text-texto-fuerte">
                         {project.title}
                       </p>
-                      <span className="shrink-0 text-xs font-bold text-slate-400">{pct}%</span>
+                      <span className="shrink-0 text-xs font-bold text-texto-suave">{pct}%</span>
                     </div>
                     <p className="mt-0.5 text-xs font-semibold text-info">{project.subtitle}</p>
-                    <p className="mt-1.5 text-xs leading-snug text-slate-400">
+                    <p className="mt-1.5 text-xs leading-snug text-texto-suave">
                       {project.description}
                     </p>
                   </div>
@@ -68,7 +69,7 @@ export function ProjectsView({ onOpenProject }: Props) {
                 </div>
 
                 <div className="mt-2 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-slate-500">
+                  <span className="text-[11px] font-semibold text-texto-tenue">
                     6 niveles · {total} retos
                   </span>
                   <span

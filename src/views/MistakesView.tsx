@@ -52,7 +52,7 @@ interface Props {
 }
 
 /**
- * Pestaña "Fallos": repaso de los retos fallados de los tres proyectos.
+ * Pestaña "Fallos": repaso de los retos fallados de los cuatro proyectos.
  */
 export function MistakesView({ onOpenChallenge }: Props) {
   const { allMistakes } = useProgress();
@@ -65,13 +65,13 @@ export function MistakesView({ onOpenChallenge }: Props) {
   if (pending.length === 0) {
     return (
       <div className="px-4 pt-4 pb-28">
-        <h1 className="text-xl font-extrabold text-slate-100">Fallos</h1>
+        <h1 className="text-xl font-extrabold text-texto-fuerte">Fallos</h1>
         <div className="mt-6 rounded-2xl border border-dashed border-acierto/50 bg-acierto/5 p-8 text-center">
           <PartyPopper size={34} className="mx-auto text-acierto" aria-hidden />
-          <p className="mt-3 text-base font-extrabold text-slate-100">
+          <p className="mt-3 text-base font-extrabold text-texto-fuerte">
             ¡Cero fallos pendientes!
           </p>
-          <p className="mt-1.5 text-sm text-slate-400">
+          <p className="mt-1.5 text-sm text-texto-suave">
             O eres un genio del diseño de BD o aún no has empezado. 🧠
           </p>
         </div>
@@ -82,12 +82,12 @@ export function MistakesView({ onOpenChallenge }: Props) {
   return (
     <div className="px-4 pt-4 pb-28">
       <div className="flex items-center gap-2">
-        <h1 className="text-xl font-extrabold text-slate-100">Fallos</h1>
+        <h1 className="text-xl font-extrabold text-texto-fuerte">Fallos</h1>
         <span className="grid h-6 min-w-6 place-items-center rounded-full bg-error px-1.5 text-xs font-extrabold text-white">
           {pending.length}
         </span>
       </div>
-      <p className="mt-1 text-sm text-slate-400">
+      <p className="mt-1 text-sm text-texto-suave">
         Toca un reto para volver a intentarlo. Al acertar, desaparece de la lista.
       </p>
 
@@ -106,14 +106,14 @@ export function MistakesView({ onOpenChallenge }: Props) {
                 <span className="block text-[11px] font-bold uppercase tracking-wide text-error">
                   {projectTitle(c.projectId)} · Nivel {c.levelId}
                 </span>
-                <span className="block truncate text-sm font-extrabold text-slate-100">
+                <span className="block truncate text-sm font-extrabold text-texto-fuerte">
                   {c.info.title}
                 </span>
-                <span className="mt-0.5 block truncate text-xs text-slate-400">
+                <span className="mt-0.5 block truncate text-xs text-texto-suave">
                   {c.info.detail}
                 </span>
               </span>
-              <ChevronRight size={18} className="shrink-0 text-slate-500" aria-hidden />
+              <ChevronRight size={18} className="shrink-0 text-texto-tenue" aria-hidden />
             </button>
           </li>
         ))}

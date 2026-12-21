@@ -2,7 +2,8 @@ import type { FkChallenge } from '../types/dbquest';
 
 /**
  * Nivel 4 — ¿Dónde va la FK o qué tabla intermedia creamos?
- * 15 retos repartidos entre RR. HH. (5), Salud (5) y E-commerce & Streaming (5),
+ * 20 retos repartidos entre RR. HH. (5), Salud (5), E-commerce & Streaming (5)
+ * y Educación (5),
  * con badTablePreview en los errores.
  */
 export const level4Challenges: FkChallenge[] = [
@@ -628,5 +629,214 @@ export const level4Challenges: FkChallenge[] = [
     ],
     successExplanation:
       'Correcto: en un 1:1 una de las tablas comparte la PK de la otra. ENVIO usa id_pedido como PK y FK, así no puede haber dos envíos del mismo pedido.',
+  },
+  {
+    id: 'l4fk16',
+    project: 'educacion',
+    scenario: 'Educación: Alumno y Matrícula (1:N)',
+    description:
+      'Un alumno tiene varias matrículas (una por asignatura) y cada matrícula pertenece a un único alumno.',
+    entityA: 'Alumno',
+    entityB: 'Matricula',
+    relationVerb: 'tiene',
+    cardinality: '1:N',
+    question: '¿Dónde va id_alumno?',
+    options: [
+      {
+        id: 'a',
+        label: 'En la tabla MATRICULA',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'En la tabla ALUMNO',
+        isCorrect: false,
+        wrongTitle: 'Solo cabría una asignatura por alumno',
+        wrongExplanation:
+          'Con id_matricula en ALUMNO cada alumno tendría una única asignatura matriculada. Al apuntarse a la segunda, la primera desaparecería del sistema.',
+        badTablePreview: {
+          name: 'ALUMNO',
+          cols: ['id_alumno (PK)', 'nombre', 'id_matricula (FK) ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'En una tabla puente ALUMNO_MATRICULA',
+        isCorrect: false,
+        wrongTitle: 'La matrícula ya es la tabla del lado N',
+        wrongExplanation:
+          'MATRICULA es precisamente la tabla que acumula las filas. Crear otro puente encima solo añade una capa inútil.',
+      },
+    ],
+    successExplanation:
+      'Correcto: MATRICULA lleva id_alumno como FK. Cada fila es una asignatura matriculada y el alumno puede tener todas las que quiera.',
+  },
+  {
+    id: 'l4fk17',
+    project: 'educacion',
+    scenario: 'Educación: Profesor imparte Asignatura (N:M)',
+    description:
+      'Un profesor imparte varias asignaturas y una asignatura puede ser impartida por varios profesores.',
+    entityA: 'Profesor',
+    entityB: 'Asignatura',
+    relationVerb: 'imparte',
+    cardinality: 'N:M',
+    question: '¿Cómo modelamos quién imparte qué?',
+    options: [
+      {
+        id: 'a',
+        label: 'PROFESOR_ASIGNATURA(id_profesor, id_asignatura, curso)',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'Poner id_asignatura en PROFESOR',
+        isCorrect: false,
+        wrongTitle: 'Un profesor solo tendría una asignatura',
+        wrongExplanation:
+          'Con una columna en PROFESOR, cada docente quedaría limitado a una asignatura. Un profesor de Matemáticas que también da Tecnología quedaría fuera.',
+        badTablePreview: {
+          name: 'PROFESOR',
+          cols: ['id_profesor (PK)', 'nombre', 'id_asignatura (FK) ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'Poner id_profesor en ASIGNATURA',
+        isCorrect: false,
+        wrongTitle: 'Una asignatura solo tendría un profesor',
+        wrongExplanation:
+          'Si dos profesores comparten Matemáticas (desdoble), la columna solo guardaría el último y perderías al otro.',
+        badTablePreview: {
+          name: 'ASIGNATURA',
+          cols: ['id_asignatura (PK)', 'nombre', 'id_profesor (FK) ❌'],
+        },
+      },
+    ],
+    successExplanation:
+      'La tabla puente PROFESOR_ASIGNATURA resuelve el N:M y puede guardar el curso o las horas asignadas a cada pareja.',
+  },
+  {
+    id: 'l4fk18',
+    project: 'educacion',
+    scenario: 'Educación: Curso y Aula de referencia (1:1)',
+    description:
+      'Cada curso tiene un aula de referencia y cada aula de referencia se asigna a un único curso.',
+    entityA: 'Curso',
+    entityB: 'Aula',
+    relationVerb: 'usa como aula base',
+    cardinality: '1:1',
+    question: '¿Cómo garantizamos un aula por curso como máximo?',
+    options: [
+      {
+        id: 'a',
+        label: 'AULA con id_curso como FK única (o PK compartida)',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'AULA con id_curso como FK normal, sin UNIQUE',
+        isCorrect: false,
+        wrongTitle: 'Dos cursos podrían usar la misma aula base',
+        wrongExplanation:
+          'Sin unicidad, dos cursos podrían apuntar a la misma aula y el lunes tendrías dos grupos en 4B a la vez. Necesitas UNIQUE o PK compartida.',
+        badTablePreview: {
+          name: 'AULA',
+          cols: ['id_aula (PK)', 'codigo', 'id_curso (FK) ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'Una tabla puente CURSO_AULA',
+        isCorrect: false,
+        wrongTitle: 'En 1:1 no hace falta puente',
+        wrongExplanation:
+          'La tabla intermedia es para N:M. Aquí basta con una FK única en AULA (o en CURSO) para fijar la relación uno a uno.',
+      },
+    ],
+    successExplanation:
+      'El 1:1 se resuelve con una FK con restricción UNIQUE. AULA apunta a su curso y ningún aula puede quedar compartida entre dos grupos.',
+  },
+  {
+    id: 'l4fk19',
+    project: 'educacion',
+    scenario: 'Educación: Examen con Preguntas (1:N)',
+    description:
+      'Cada examen incluye varias preguntas y cada pregunta pertenece a un único examen.',
+    entityA: 'Examen',
+    entityB: 'Pregunta',
+    relationVerb: 'incluye',
+    cardinality: '1:N',
+    question: '¿Dónde va id_examen?',
+    options: [
+      {
+        id: 'a',
+        label: 'En la tabla PREGUNTA',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'En la tabla EXAMEN',
+        isCorrect: false,
+        wrongTitle: 'Solo cabría una pregunta por examen',
+        wrongExplanation:
+          'Con id_pregunta en EXAMEN, cada examen tendría una única pregunta. Los exámenes de 30 preguntas serían imposibles de guardar.',
+        badTablePreview: {
+          name: 'EXAMEN',
+          cols: ['id_examen (PK)', 'fecha', 'id_pregunta (FK) ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'En una tabla puente EXAMEN_PREGUNTA',
+        isCorrect: false,
+        wrongTitle: 'Una pregunta no se comparte entre exámenes',
+        wrongExplanation:
+          'Cada pregunta pertenece a un examen concreto: con id_examen en PREGUNTA ya tienes el 1:N sin tablas extra.',
+      },
+    ],
+    successExplanation:
+      'PREGUNTA lleva id_examen como FK y su propio id_pregunta como PK: el banco de preguntas queda ordenado por examen.',
+  },
+  {
+    id: 'l4fk20',
+    project: 'educacion',
+    scenario: 'Educación: Alumno y Faltas de asistencia (1:N)',
+    description:
+      'Un alumno acumula muchas faltas y cada falta pertenece a un único alumno.',
+    entityA: 'Alumno',
+    entityB: 'Falta',
+    relationVerb: 'registra',
+    cardinality: '1:N',
+    question: '¿Dónde va id_alumno?',
+    options: [
+      {
+        id: 'a',
+        label: 'En la tabla FALTA',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'En la tabla ALUMNO',
+        isCorrect: false,
+        wrongTitle: 'Solo guardarías la última falta',
+        wrongExplanation:
+          'Con id_falta en ALUMNO, cada alumno tendría una única falta registrada: la segunda borraría la primera y el tutor perdería el historial.',
+        badTablePreview: {
+          name: 'ALUMNO',
+          cols: ['id_alumno (PK)', 'nombre', 'id_falta (FK) ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'En una tabla puente ALUMNO_FALTA',
+        isCorrect: false,
+        wrongTitle: 'Una falta es de un solo alumno',
+        wrongExplanation:
+          'Una falta no se comparte: es un evento de una persona y una fecha. Basta con id_alumno en FALTA.',
+      },
+    ],
+    successExplanation:
+      'FALTA lleva id_alumno como FK (y su PK propia). Así el tutor consulta todas las faltas del trimestre sin perder ninguna.',
   },
 ];

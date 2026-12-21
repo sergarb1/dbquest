@@ -83,12 +83,12 @@ export function TokenClassifier({ tokens, onRoundEnd }: Props) {
               onClick={() => setSelected(isSelected ? null : i)}
               className={`tap rounded-xl border px-3 py-2.5 text-left text-sm font-semibold transition ${
                 mark?.ok
-                  ? 'border-acierto/60 bg-acierto/15 text-emerald-300'
+                  ? 'border-acierto/60 bg-acierto/15 text-acierto'
                   : mark && !mark.ok
                     ? 'border-error/60 bg-error/10 text-red-300'
                     : isSelected
                       ? 'border-info bg-info/15 text-sky-300'
-                      : 'border-borde bg-tarjeta2 text-slate-200 active:border-info'
+                      : 'border-borde bg-tarjeta2 text-texto-medio active:border-info'
               }`}
             >
               {mark?.ok && '✅ '}
@@ -110,7 +110,7 @@ export function TokenClassifier({ tokens, onRoundEnd }: Props) {
                 key={r}
                 type="button"
                 onClick={() => answer(r)}
-                className="tap rounded-xl border border-borde bg-tarjeta px-2 py-3 text-sm font-extrabold text-slate-100 active:scale-95 active:border-acierto"
+                className="tap rounded-xl border border-borde bg-tarjeta px-2 py-3 text-sm font-extrabold text-texto-fuerte active:scale-95 active:border-acierto"
               >
                 {roleLabels[r]}
               </button>
@@ -119,7 +119,7 @@ export function TokenClassifier({ tokens, onRoundEnd }: Props) {
         </div>
       )}
 
-      <div className="mt-3 flex items-center justify-between text-xs font-semibold text-slate-400">
+      <div className="mt-3 flex items-center justify-between text-xs font-semibold text-texto-suave">
         <span>
           {answeredCount} / {tokens.length} clasificados
         </span>
