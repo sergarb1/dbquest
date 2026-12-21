@@ -2,11 +2,13 @@ import type { FullCase } from '../types/dbquest';
 
 /**
  * Nivel 6 — Casos completos de principio a fin + DDL.
- * 3 casos: Clínica Veterinaria, Plataforma de Streaming y Gestión de Personal (RR. HH.).
+ * Un caso por proyecto: Clínica Veterinaria (Salud), Plataforma de Streaming
+ * (E-commerce & Streaming) y Gestión de Personal (RR. HH.).
  */
 export const level6Cases: FullCase[] = [
   {
     id: 'l6case01',
+    project: 'salud',
     title: 'Clínica Veterinaria Huellas',
     description:
       'Diseña desde cero la BD de una clínica que gestiona clientes, mascotas, veterinarios y consultas.',
@@ -140,6 +142,7 @@ CREATE TABLE consultas (
   },
   {
     id: 'l6case02',
+    project: 'ecommerce',
     title: 'Plataforma de Streaming',
     description:
       'Diseña la BD de un servicio de vídeo: usuarios, perfiles, series/películas, géneros y reproducciones.',
@@ -286,6 +289,7 @@ CREATE TABLE reproducciones (
   },
   {
     id: 'l6case03',
+    project: 'rrhh',
     title: 'Gestión de Personal (RR. HH.)',
     description:
       'El caso de RR. HH.: departamentos, empleados, contratos, ausencias y formación obligatoria con su DDL.',

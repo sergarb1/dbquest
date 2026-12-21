@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { TopHeader } from './components/TopHeader';
 import { BottomNav } from './components/BottomNav';
 import { CheatsheetDrawer } from './components/CheatsheetDrawer';
+import { ProjectsView } from './components/levels/ProjectsView';
 import { RoadmapView } from './components/levels/RoadmapView';
 import { Level1Player, type PlayerProps } from './components/levels/Level1Player';
 import { Level2Player } from './components/levels/Level2Player';
@@ -12,7 +13,9 @@ import { Level6Player } from './components/levels/Level6Player';
 import { SandboxBuilder } from './views/SandboxBuilder';
 import { MistakesView } from './views/MistakesView';
 import { CheatsheetView } from './views/CheatsheetView';
-import type { TabId } from './types/dbquest';
+import { challengeIndex } from './data/projects';
+import { useProgress } from './hooks/useProgress';
+import type { ProjectId, TabId } from './types/dbquest';
 
 const playerByLevel: Record<number, React.ComponentType<PlayerProps>> = {
   1: Level1Player,
@@ -24,15 +27,18 @@ const playerByLevel: Record<number, React.ComponentType<PlayerProps>> = {
 };
 
 interface RetryTarget {
+  projectId: ProjectId;
   levelId: number;
   challengeId: string;
 }
 
 /**
- * Shell de la app: pestañas inferiores + pantalla de nivel + overlays.
+ * Shell de la app: proyectos → roadmap de un proyecto → player + overlays.
  */
 export default function App() {
+  const { setLastProject } = useProgress();
   const [tab, setTab] = useState<TabId>('mapa');
+  const [activeProject, setActiveProject] = useState<ProjectId | null>(null);
   const [playingLevel, setPlayingLevel] = useState<number | null>(null);
   const [retry, setRetry] = useState<RetryTarget | null>(null);
   const [cheatsheetLevel, setCheatsheetLevel] = useState<number | null>(null);
@@ -43,13 +49,30 @@ export default function App() {
       ? playerByLevel[playingLevel]
       : null;
 
+  const playerProject = retry?.projectId ?? activeProject;
+
   function exitPlayer() {
     setPlayingLevel(null);
     setRetry(null);
   }
 
-  function openChallenge(levelId: number, challengeId: string) {
-    setRetry({ levelId, challengeId });
+  function openProject(projectId: ProjectId) {
+    setActiveProject(projectId);
+    setLastProject(projectId);
+    setPlayingLevel(null);
+    setRetry(null);
+  }
+
+  function openChallenge(challengeId: string) {
+    const entry = challengeIndex[challengeId];
+    if (!entry) return;
+    setActiveProject(entry.project);
+    setLastProject(entry.project);
+    setRetry({
+      projectId: entry.project,
+      levelId: entry.levelId,
+      challengeId,
+    });
     setPlayingLevel(null);
   }
 
@@ -60,15 +83,27 @@ export default function App() {
       <TopHeader />
 
       <main className="min-h-[calc(100dvh-140px)]">
-        {Player && activeLevel !== null ? (
+        {Player && activeLevel !== null && playerProject ? (
           <Player
-            key={`${activeLevel}-${retry?.challengeId ?? 'run'}`}
+            key={`${playerProject}-${activeLevel}-${retry?.challengeId ?? 'run'}`}
+            projectId={playerProject}
             onlyId={retry?.challengeId}
             onExit={exitPlayer}
             onOpenCheatsheet={() => setCheatsheetLevel(activeLevel)}
           />
         ) : tab === 'mapa' ? (
-          <RoadmapView onStartLevel={(lvl) => setPlayingLevel(lvl)} />
+          activeProject ? (
+            <RoadmapView
+              projectId={activeProject}
+              onBack={() => {
+                setActiveProject(null);
+                setRetry(null);
+              }}
+              onStartLevel={(lvl) => setPlayingLevel(lvl)}
+            />
+          ) : (
+            <ProjectsView onOpenProject={openProject} />
+          )
         ) : tab === 'crear' ? (
           <SandboxBuilder />
         ) : tab === 'fallos' ? (
@@ -84,6 +119,7 @@ export default function App() {
           setTab(t);
           setPlayingLevel(null);
           setRetry(null);
+          setActiveProject(null);
         }}
       />
 

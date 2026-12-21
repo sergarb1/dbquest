@@ -21,11 +21,14 @@ function cardinalityLabels(c: '1:1' | '1:N' | 'N:1' | 'N:M'): { left: string; ri
 /**
  * Nivel 4 — diagrama ER + elegir dónde va la FK o cómo romper el N:M.
  */
-export function Level4Player({ onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
+export function Level4Player({ projectId, onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
   const { resolveChallenge } = useProgress();
   const list = useMemo(
-    () => (onlyId ? level4Challenges.filter((c) => c.id === onlyId) : level4Challenges),
-    [onlyId],
+    () =>
+      level4Challenges.filter(
+        (c) => c.project === projectId && (!onlyId || c.id === onlyId),
+      ),
+    [projectId, onlyId],
   );
 
   const [idx, setIdx] = useState(0);

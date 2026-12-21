@@ -7,28 +7,35 @@ PWA 100% client-side (sin servidor), lista para desplegar en GitHub Pages.
 
 ## Qué es
 
-dbQuest te enseña a **diseñar bases de datos** (no a escribir `SELECT`, eso ya lo hace SQLab) convertiendo cada concepto en un reto de decisiones con toques grandes, pensado para el móvil:
+dbQuest te enseña a **diseñar bases de datos** (no a escribir `SELECT`, eso ya lo hace SQLab) convirtiendo cada concepto en un reto de decisiones con toques grandes, pensado para el móvil.
 
-| Nivel | Retos | Qué aprendes |
+Hay **3 proyectos temáticos** y cada uno repite los mismos 6 niveles con su propio contenido:
+
+- **RR. HH.**: personal, nóminas, contratos y formación.
+- **Salud**: clínica, hospital, historiales y especialistas.
+- **E-commerce & Streaming**: pedidos, catálogo, suscripciones y reproducciones.
+
+| Nivel | Retos por proyecto | Qué aprendes |
 | --- | --- | --- |
-| 1 · Entidad, atributo o ruido | 10 | Clasificar cada parte de un enunciado |
-| 2 · Elige la Clave Primaria | 8 | Elegir la PK correcta con datos reales |
-| 3 · Cardinalidades 1:1, 1:N, N:M | 10 | Dos preguntas Sí/No y el diagrama se dibuja solo |
-| 4 · Claves ajenas y puentes | 8 | Dónde vive la FK y cuándo romper un N:M |
-| 5 · Caza el desastre (1FN–3FN) | 8 | Tocar la columna rota y nombrar la forma normal |
-| 6 · Caso completo + DDL | 3 | Del diagrama al `CREATE TABLE` copiable |
+| 1 · Entidad, atributo o ruido | 6 | Clasificar cada parte de un enunciado |
+| 2 · Elige la Clave Primaria | 5 | Elegir la PK correcta con datos reales |
+| 3 · Cardinalidades 1:1, 1:N, N:M | 6 | Dos preguntas Sí/No y el diagrama se dibuja solo |
+| 4 · Claves ajenas y puentes | 5 | Dónde vive la FK y cuándo romper un N:M |
+| 5 · Caza el desastre (1FN–3FN) | 5 | Tocar la columna rota y nombrar la forma normal |
+| 6 · Caso completo + DDL | 1 | Del diagrama al `CREATE TABLE` copiable |
 
-Incluye escenarios reales de **RR. HH.**, clínica veterinaria, streaming, e-commerce y más.
+**28 retos por proyecto · 84 retos en total**, todos desbloqueados desde el principio.
 
 ## Características
 
 - **Mobile-first real**: contenedor tipo app (`max-w-md`), botones de 44 px, cero drag & drop.
 - **Feedback con humor y explicación seria**: aciertos y fallos con guasa, pero siempre con el porqué técnico (y mini-tablas marcando el error en rojo).
-- **Racha 🔥 y puntos ⭐** con persistencia en `localStorage`.
-- **Modo profesor**: desbloquea todos los niveles desde ⚙ ajustes.
-- **Pestañas**: Mapa · Crear BD (constructor táctil de tablas con diagrama y SQL copiable) · Fallos (repaso) · Chuleta.
+- **Racha 🔥 y puntos ⭐** con persistencia en `localStorage` (clave `dbquest.progress.v2`, separada por proyecto).
+- **Niveles siempre abiertos**: sin candados ni modos ocultos; importa aprender, no desbloquear.
+- **Pestañas**: Proyectos · Crear BD (constructor táctil de tablas con diagrama y SQL copiable) · Fallos (repaso de los tres proyectos) · Chuleta.
 - **Tema oscuro por defecto** con toggle a claro.
-- **PWA instalable** y usable sin conexión tras la primera visita.
+- **PWA instalable** con botón en la cabecera (e instrucciones para iOS Safari) y usable sin conexión tras la primera visita.
+- **Migración automática** del progreso antiguo (v1) al nuevo formato por proyectos.
 
 ## Cómo ejecutarlo en local
 
@@ -56,7 +63,8 @@ Ejemplo mínimo de reto nuevo en el nivel 1:
 
 ```ts
 {
-  id: 'l1e11',                     // id único en TODA la app
+  id: 'l1e19',                     // id único en TODA la app
+  project: 'salud',                // rrhh | salud | ecommerce
   scenario: 'Peluquería canina',
   sentence: 'El perro Rocky espera su cita con la peluquera Inés.',
   tokens: [
@@ -83,9 +91,10 @@ Al cambiar ficheros de la PWA no hay service worker versionado a mano: `vite-plu
 public/icon.svg                 icono de la PWA
 src/types/dbquest.ts            interfaces TypeScript
 src/data/                       retos, chuletas y jokes
-src/hooks/useProgress.tsx       estado global + localStorage
+src/hooks/useProgress.tsx       progreso v2 por proyecto + migración v1
+src/hooks/usePwaInstall.ts      instalación de la PWA
 src/components/                 cabecera, nav, diagrama ER, banners...
-src/components/levels/          RoadmapView y players 1-6
+src/components/levels/          ProjectsView, RoadmapView y players 1-6
 src/views/                      Sandbox, Fallos, Chuleta
 src/App.tsx                     shell de pestañas
 .github/workflows/deploy.yml    despliegue automático

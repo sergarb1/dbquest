@@ -1,5 +1,6 @@
 import { AlertTriangle, ChevronRight, PartyPopper } from 'lucide-react';
 import { useProgress } from '../hooks/useProgress';
+import { PROJECTS } from '../data/projects';
 import { level1Challenges } from '../data/level1_entities';
 import { level2Challenges } from '../data/level2_pk';
 import { level3Challenges } from '../data/level3_cardinality';
@@ -8,65 +9,58 @@ import { level5Challenges } from '../data/level5_normalization';
 import { level6Cases } from '../data/level6_cases';
 
 interface ChallengeInfo {
-  id: string;
-  levelId: number;
   title: string;
   detail: string;
 }
 
-const allChallenges: ChallengeInfo[] = [
-  ...level1Challenges.map((c) => ({
-    id: c.id,
-    levelId: 1,
-    title: c.scenario,
-    detail: c.sentence,
-  })),
-  ...level2Challenges.map((c) => ({
-    id: c.id,
-    levelId: 2,
+const infoById: Record<string, ChallengeInfo> = {};
+
+for (const c of level1Challenges) {
+  infoById[c.id] = { title: c.scenario, detail: c.sentence };
+}
+for (const c of level2Challenges) {
+  infoById[c.id] = {
     title: c.scenario,
     detail: `Tabla ${c.tableName}: elige la PK correcta.`,
-  })),
-  ...level3Challenges.map((c) => ({
-    id: c.id,
-    levelId: 3,
+  };
+}
+for (const c of level3Challenges) {
+  infoById[c.id] = {
     title: c.scenario,
     detail: `${c.entityA} ${c.relationVerb} ${c.entityB} → ${c.result}`,
-  })),
-  ...level4Challenges.map((c) => ({
-    id: c.id,
-    levelId: 4,
-    title: c.scenario,
-    detail: c.question,
-  })),
-  ...level5Challenges.map((c) => ({
-    id: c.id,
-    levelId: 5,
+  };
+}
+for (const c of level4Challenges) {
+  infoById[c.id] = { title: c.scenario, detail: c.question };
+}
+for (const c of level5Challenges) {
+  infoById[c.id] = {
     title: c.scenario,
     detail: `Tabla ${c.tableName}: caza el desastre.`,
-  })),
-  ...level6Cases.map((c) => ({
-    id: c.id,
-    levelId: 6,
-    title: c.title,
-    detail: c.description,
-  })),
-];
+  };
+}
+for (const c of level6Cases) {
+  infoById[c.id] = { title: c.title, detail: c.description };
+}
+
+const projectTitle = (id: string) =>
+  PROJECTS.find((p) => p.id === id)?.title ?? 'Proyecto';
 
 interface Props {
-  /** Abre un reto concreto para reintentarlo. */
-  onOpenChallenge: (levelId: number, challengeId: string) => void;
+  /** Abre un reto concreto (de cualquier proyecto) para reintentarlo. */
+  onOpenChallenge: (challengeId: string) => void;
 }
 
 /**
- * Pestaña "Fallos": repaso de los retos fallados pendientes.
+ * Pestaña "Fallos": repaso de los retos fallados de los tres proyectos.
  */
 export function MistakesView({ onOpenChallenge }: Props) {
-  const { state } = useProgress();
+  const { allMistakes } = useProgress();
 
-  const pending = state.mistakeIds
-    .map((id) => allChallenges.find((c) => c.id === id))
-    .filter((c): c is ChallengeInfo => c !== undefined);
+  const pending = allMistakes.flatMap((m) => {
+    const info = infoById[m.id];
+    return info ? [{ ...m, info }] : [];
+  });
 
   if (pending.length === 0) {
     return (
@@ -102,7 +96,7 @@ export function MistakesView({ onOpenChallenge }: Props) {
           <li key={c.id}>
             <button
               type="button"
-              onClick={() => onOpenChallenge(c.levelId, c.id)}
+              onClick={() => onOpenChallenge(c.id)}
               className="tap flex w-full items-center gap-3 rounded-2xl border border-error/40 bg-tarjeta px-3.5 py-3.5 text-left transition active:border-error active:scale-[0.99]"
             >
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-error/15 text-error">
@@ -110,12 +104,14 @@ export function MistakesView({ onOpenChallenge }: Props) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[11px] font-bold uppercase tracking-wide text-error">
-                  Nivel {c.levelId}
+                  {projectTitle(c.projectId)} · Nivel {c.levelId}
                 </span>
                 <span className="block truncate text-sm font-extrabold text-slate-100">
-                  {c.title}
+                  {c.info.title}
                 </span>
-                <span className="mt-0.5 block truncate text-xs text-slate-400">{c.detail}</span>
+                <span className="mt-0.5 block truncate text-xs text-slate-400">
+                  {c.info.detail}
+                </span>
               </span>
               <ChevronRight size={18} className="shrink-0 text-slate-500" aria-hidden />
             </button>

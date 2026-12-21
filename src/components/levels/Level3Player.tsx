@@ -14,11 +14,14 @@ type Feedback =
 /**
  * Nivel 3 — dos preguntas Sí/No y el diagrama ER se dibuja en vivo.
  */
-export function Level3Player({ onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
+export function Level3Player({ projectId, onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
   const { resolveChallenge } = useProgress();
   const list = useMemo(
-    () => (onlyId ? level3Challenges.filter((c) => c.id === onlyId) : level3Challenges),
-    [onlyId],
+    () =>
+      level3Challenges.filter(
+        (c) => c.project === projectId && (!onlyId || c.id === onlyId),
+      ),
+    [projectId, onlyId],
   );
 
   const [idx, setIdx] = useState(0);

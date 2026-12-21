@@ -1,44 +1,59 @@
 import { useState } from 'react';
-import { Database, Flame, Star, Settings, Sun, Moon, RotateCcw, GraduationCap } from 'lucide-react';
+import { Database, Download, Flame, Star, Settings, Sun, Moon, RotateCcw, X, Share } from 'lucide-react';
 import { useProgress } from '../hooks/useProgress';
+import { usePwaInstall } from '../hooks/usePwaInstall';
 
 /**
- * Cabecera superior: logo dbQuest, racha, puntos, tema y ajustes.
+ * Cabecera superior: logo dbQuest, racha, puntos, instalar PWA, tema y ajustes.
  */
 export function TopHeader() {
-  const { state, toggleTheme, toggleProfessor, resetProgress } = useProgress();
+  const { state, toggleTheme, resetProgress } = useProgress();
+  const { canInstall, promptInstall, showIosHint, closeIosHint } = usePwaInstall();
   const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-30 border-b border-borde bg-tarjeta/95 backdrop-blur">
       <div className="flex items-center justify-between gap-2 px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-acierto/15 text-acierto">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-acierto/15 text-acierto">
             <Database size={20} aria-hidden />
           </span>
-          <div className="leading-tight">
-            <p className="text-base font-extrabold tracking-tight text-slate-100 dark:text-slate-100">
+          <div className="min-w-0 leading-tight">
+            <p className="truncate text-base font-extrabold tracking-tight text-slate-100 dark:text-slate-100">
               dbQuest
             </p>
-            <p className="text-[11px] text-slate-400">Diseña BD como un pro</p>
+            <p className="hidden truncate text-[11px] text-slate-400 min-[360px]:block">
+              Diseña BD
+            </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1">
           <span
-            className="flex items-center gap-1 rounded-full bg-alerta/15 px-2.5 py-1 text-sm font-bold text-alerta"
+            className="flex items-center gap-0.5 rounded-full bg-alerta/15 px-2 py-1 text-[13px] font-bold text-alerta"
             title="Racha de días"
           >
-            <Flame size={14} aria-hidden />
+            <Flame size={13} aria-hidden />
             {state.streakDays}
           </span>
           <span
-            className="flex items-center gap-1 rounded-full bg-acierto/15 px-2.5 py-1 text-sm font-bold text-acierto"
+            className="flex items-center gap-0.5 rounded-full bg-acierto/15 px-2 py-1 text-[13px] font-bold text-acierto"
             title="Puntos"
           >
-            <Star size={14} aria-hidden />
+            <Star size={13} aria-hidden />
             {state.points}
           </span>
+          {canInstall && (
+            <button
+              type="button"
+              onClick={() => void promptInstall()}
+              aria-label="Instalar dbQuest"
+              title="Instalar dbQuest"
+              className="tap grid h-11 w-11 place-items-center rounded-xl border border-borde text-acierto active:scale-95"
+            >
+              <Download size={18} />
+            </button>
+          )}
           <button
             type="button"
             onClick={toggleTheme}
@@ -66,18 +81,16 @@ export function TopHeader() {
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
             Ajustes
           </p>
-          <label className="flex items-center justify-between gap-3 rounded-xl bg-tarjeta px-3 py-3">
-            <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
-              <GraduationCap size={16} className="text-info" aria-hidden />
-              Modo profesor (desbloquear todo)
-            </span>
-            <input
-              type="checkbox"
-              checked={state.unlockAll}
-              onChange={toggleProfessor}
-              className="h-6 w-11 shrink-0 appearance-none rounded-full bg-borde transition checked:bg-acierto before:block before:h-5 before:w-5 before:translate-x-0.5 before:translate-y-0.5 before:rounded-full before:bg-white before:transition checked:before:translate-x-5"
-            />
-          </label>
+          {canInstall && (
+            <button
+              type="button"
+              onClick={() => void promptInstall()}
+              className="tap mb-2 flex w-full items-center justify-center gap-2 rounded-xl border border-acierto/40 bg-acierto/10 px-3 py-3 text-sm font-bold text-acierto active:scale-[0.99]"
+            >
+              <Download size={16} aria-hidden />
+              Instalar dbQuest en tu móvil
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -86,11 +99,49 @@ export function TopHeader() {
                 setOpen(false);
               }
             }}
-            className="tap mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-error/40 bg-error/10 px-3 py-3 text-sm font-bold text-error active:scale-[0.99]"
+            className="tap flex w-full items-center justify-center gap-2 rounded-xl border border-error/40 bg-error/10 px-3 py-3 text-sm font-bold text-error active:scale-[0.99]"
           >
             <RotateCcw size={16} aria-hidden />
             Reiniciar progreso
           </button>
+        </div>
+      )}
+
+      {showIosHint && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-6">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Instalar dbQuest en iOS"
+            className="w-full max-w-sm rounded-3xl border border-borde bg-tarjeta p-5 shadow-2xl"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <p className="flex items-center gap-2 text-base font-extrabold text-slate-100">
+                <Download size={18} className="text-acierto" aria-hidden />
+                Instalar dbQuest
+              </p>
+              <button
+                type="button"
+                onClick={closeIosHint}
+                aria-label="Cerrar instrucciones"
+                className="tap grid h-10 w-10 place-items-center rounded-xl border border-borde text-slate-300"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-slate-300">
+              <Share size={18} className="mt-0.5 shrink-0 text-info" aria-hidden />
+              En Safari, toca el botón Compartir y después “Añadir a pantalla de inicio”. Así
+              tendrás dbQuest a un toque, como una app.
+            </p>
+            <button
+              type="button"
+              onClick={closeIosHint}
+              className="tap mt-4 w-full rounded-xl bg-acierto px-4 py-3 text-sm font-extrabold text-[#052e22] active:scale-[0.98]"
+            >
+              Entendido
+            </button>
+          </div>
         </div>
       )}
     </header>

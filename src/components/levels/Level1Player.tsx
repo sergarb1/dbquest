@@ -5,8 +5,11 @@ import { useProgress } from '../../hooks/useProgress';
 import { TokenClassifier, type TokenError } from './TokenClassifier';
 import { SuccessBanner } from '../SuccessBanner';
 import { ErrorFeedbackModal } from '../ErrorFeedbackModal';
+import type { ProjectId } from '../../types/dbquest';
 
 export interface PlayerProps {
+  /** Proyecto cuyos retos se juegan. */
+  projectId: ProjectId;
   /** Si se pasa, solo se juega este reto (modo reintento desde "Fallos"). */
   onlyId?: string;
   /** Sale del player (vuelve al mapa o cierra el reintento). */
@@ -22,11 +25,14 @@ type Feedback =
 /**
  * Nivel 1 — tocar palabra y clasificar: Entidad / Atributo / Ruido.
  */
-export function Level1Player({ onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
+export function Level1Player({ projectId, onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
   const { resolveChallenge } = useProgress();
   const list = useMemo(
-    () => (onlyId ? level1Challenges.filter((c) => c.id === onlyId) : level1Challenges),
-    [onlyId],
+    () =>
+      level1Challenges.filter(
+        (c) => c.project === projectId && (!onlyId || c.id === onlyId),
+      ),
+    [projectId, onlyId],
   );
 
   const [idx, setIdx] = useState(0);

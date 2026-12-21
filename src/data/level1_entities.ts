@@ -2,37 +2,38 @@ import type { EntityChallenge } from '../types/dbquest';
 
 /**
  * Nivel 1 — ¿Entidad, Atributo o Ruido?
- * 10 retos con escenarios reales y cotidianos.
+ * 18 retos repartidos entre RR. HH. (6), Salud (6) y E-commerce & Streaming (6).
  */
 export const level1Challenges: EntityChallenge[] = [
   {
     id: 'l1e01',
-    scenario: 'Biblioteca municipal',
-    sentence: 'La Biblioteca Municipal "Cervantes" presta libros a 4.300 socios registrados.',
+    project: 'ecommerce',
+    scenario: 'Librería online "LetraViva"',
+    sentence: 'La librería online LetraViva vende novelas a 4.300 lectores registrados.',
     tokens: [
       {
-        text: 'La Biblioteca Municipal "Cervantes"',
+        text: 'La librería online LetraViva',
         role: 'entidad',
         explanation:
-          'Es un objeto del mundo real del que queremos guardar datos: tiene identidad propia y se le pueden añadir atributos.',
+          'Es la tienda de la que cuelga el catálogo, con su dirección fiscal y su moneda: entidad TIENDA. El objeto del mundo real del que guardamos datos.',
       },
       {
-        text: 'presta',
+        text: 'vende',
         role: 'ruido',
         explanation:
           'Es un verbo: describe una acción entre entidades. En un modelo de datos no se guarda, se convierte en una relación.',
       },
       {
-        text: 'libros',
+        text: 'novelas',
         role: 'entidad',
         explanation:
-          'Los libros son objetos independientes con su propia ficha (ISBN, título, autor): otra entidad del sistema.',
+          'Cada novela tiene ISBN, título, autor y precio: entidad LIBRO con ficha propia.',
       },
       {
-        text: 'a 4.300 socios',
+        text: 'a 4.300 lectores',
         role: 'atributo',
         explanation:
-          'Es un dato descriptivo de la actividad: el número de socios. Se guarda como atributo o se calcula contando la tabla SOCIOS.',
+          'Es un dato de actividad: el número de lectores. Se guarda como atributo o se calcula contando la tabla CLIENTES.',
       },
       {
         text: 'registrados',
@@ -44,6 +45,7 @@ export const level1Challenges: EntityChallenge[] = [
   },
   {
     id: 'l1e02',
+    project: 'salud',
     scenario: 'Clínica veterinaria',
     sentence: 'El veterinario Ana Ruiz atiende a la perra Nala, de raza border collie, cada 6 meses.',
     tokens: [
@@ -81,6 +83,7 @@ export const level1Challenges: EntityChallenge[] = [
   },
   {
     id: 'l1e03',
+    project: 'ecommerce',
     scenario: 'Tienda online de electrónica',
     sentence: 'Los pedidos se envían en 24-48 h y el precio final incluye el 21% de IVA.',
     tokens: [
@@ -118,6 +121,7 @@ export const level1Challenges: EntityChallenge[] = [
   },
   {
     id: 'l1e04',
+    project: 'rrhh',
     scenario: 'Departamento de RR. HH.',
     sentence:
       'La empleada Marta, del departamento Ventas, cobra 28.000 € y tiene 15 días de vacaciones pendientes.',
@@ -156,14 +160,15 @@ export const level1Challenges: EntityChallenge[] = [
   },
   {
     id: 'l1e05',
-    scenario: 'Restaurante "La Tahona"',
-    sentence: 'El camarero Luis anota los platos del menú del día en la comanda de la mesa 7.',
+    project: 'ecommerce',
+    scenario: 'App de delivery "A la Puerta"',
+    sentence: 'El repartidor Luis anota los platos del menú del día en la comanda del pedido 7.',
     tokens: [
       {
-        text: 'El camarero Luis',
+        text: 'El repartidor Luis',
         role: 'entidad',
         explanation:
-          'Persona empleada con ficha propia: entidad EMPLEADO (o CAMARERO).',
+          'Persona empleada con ficha propia: entidad REPARTIDOR (o EMPLEADO), con su zona y vehículo.',
       },
       {
         text: 'anota',
@@ -181,55 +186,57 @@ export const level1Challenges: EntityChallenge[] = [
         text: 'la comanda',
         role: 'entidad',
         explanation:
-          'El ticket de la mesa tiene número, hora y estado: entidad COMANDA con sus líneas.',
+          'El ticket del pedido tiene número, hora y estado: entidad COMANDA con sus líneas.',
       },
       {
-        text: 'la mesa 7',
+        text: 'el pedido 7',
         role: 'atributo',
         explanation:
-          'Es un dato que se guarda en la comanda: columna MESA_NUMERO identifica dónde se sirvió.',
+          'Es un dato que se guarda en la comanda: columna ID_PEDIDO identifica a qué pedido pertenece.',
       },
     ],
   },
   {
     id: 'l1e06',
-    scenario: 'Torneo eSports "Pixel Cup"',
-    sentence: 'El equipo Neon Vipers, con 5 titulares, jugó la final del Pixel Cup el 12 de mayo.',
+    project: 'ecommerce',
+    scenario: 'Streaming "Streamia"',
+    sentence: 'La serie Nebulosa, con 5 temporadas, se estrenó en el catálogo de Streamia el 12 de mayo.',
     tokens: [
       {
-        text: 'El equipo Neon Vipers',
+        text: 'La serie Nebulosa',
         role: 'entidad',
         explanation:
-          'El equipo tiene nombre, logo y plantilla: entidad EQUIPO.',
+          'La serie tiene título, año y sinopsis: entidad TITULO (tipo SERIE) dentro del catálogo.',
       },
       {
-        text: '5 titulares',
+        text: '5 temporadas',
         role: 'atributo',
         explanation:
-          'Dato del equipo (o derivado del número de jugadores titulares): columna o dato calculado sobre la plantilla.',
+          'Dato de la serie: columna TEMPORADAS de la tabla TITULO.',
       },
       {
-        text: 'jugó',
+        text: 'se estrenó',
         role: 'ruido',
         explanation:
-          'Verbo: la acción se modela como relación PARTICIPACIÓN o como fila en la tabla PARTIDA.',
+          'Verbo: el estreno es un evento. Si guardas la fecha, la guardas como columna, no como acción.',
       },
       {
-        text: 'la final',
+        text: 'el catálogo de Streamia',
         role: 'entidad',
         explanation:
-          'La partida de la final es un evento con fecha, resultado y ronda: entidad PARTIDA.',
+          'El catálogo es el conjunto de títulos disponibles: se modela como tabla CATALOGO o como relación de disponibilidad.',
       },
       {
         text: 'el 12 de mayo',
         role: 'atributo',
         explanation:
-          'Fecha concreta: columna FECHA dentro de PARTIDA o TORNEO.',
+          'Fecha concreta: columna FECHA_ESTRENO dentro de TITULO.',
       },
     ],
   },
   {
     id: 'l1e07',
+    project: 'rrhh',
     scenario: 'Formación interna de RR. HH.',
     sentence:
       'El instructor Pau imparte el curso de prevención de riesgos a 12 empleados los viernes.',
@@ -268,6 +275,7 @@ export const level1Challenges: EntityChallenge[] = [
   },
   {
     id: 'l1e08',
+    project: 'rrhh',
     scenario: 'Portal de selección de RR. HH.',
     sentence:
       'La candidata Nuria presentó su currículum para el puesto de Desarrollador y superó la primera entrevista.',
@@ -306,48 +314,51 @@ export const level1Challenges: EntityChallenge[] = [
   },
   {
     id: 'l1e09',
-    scenario: 'Taller mecánico "Ruedas & Motor"',
-    sentence: 'El coche matrícula 4521 LKM entra hoy para cambiar las pastillas de freno delanteras.',
+    project: 'rrhh',
+    scenario: 'Alta de equipos de RR. HH.',
+    sentence:
+      'El portátil XPS-13 de la nueva desarrolladora entra hoy en el inventario con el cargador USB-C.',
     tokens: [
       {
-        text: 'El coche matrícula 4521 LKM',
+        text: 'El portátil XPS-13',
         role: 'entidad',
         explanation:
-          'Es un vehículo con ficha propia (marca, modelo, dueño): entidad VEHICULO.',
+          'Cada equipo tiene número de serie y estado: entidad EQUIPO con ficha propia de inventario.',
       },
       {
         text: 'hoy',
         role: 'atributo',
         explanation:
-          'Fecha de la visita: columna FECHA_ENTREGA o FECHA_CITA en la tabla ORDEN_TRABAJO.',
+          'Fecha de entrega: columna FECHA_ENTREGA en la tabla ASIGNACION_EQUIPO.',
       },
       {
-        text: 'cambiar',
+        text: 'entra',
         role: 'ruido',
         explanation:
-          'Verbo de acción: la reparación es una fila en ORDEN_TRABAJO, no una columna.',
+          'Verbo de acción: la entrega es una fila en ASIGNACION_EQUIPO, no una columna.',
       },
       {
-        text: 'las pastillas de freno delanteras',
-        role: 'entidad',
-        explanation:
-          'Es una pieza de recambio con referencia y stock propio: entidad PIEZA o REPUESTO.',
-      },
-      {
-        text: 'delanteras',
+        text: 'el cargador USB-C',
         role: 'atributo',
         explanation:
-          'Describe la posición de la pieza: columna POSICION en la línea de la reparación.',
+          'Es un accesorio asociado al equipo: columna ACCESORIOS o una fila en la tabla ACCESORIO.',
+      },
+      {
+        text: 'nueva',
+        role: 'ruido',
+        explanation:
+          'Describe la antigüedad de la persona, no un dato del modelo técnico: se deriva de la fecha de alta.',
       },
     ],
   },
   {
     id: 'l1e10',
-    scenario: 'Alquiler de bicis "BiciRueda"',
-    sentence: 'BiciRueda alquila bicicletas eléctricas por horas a turistas con depósito de 50 €.',
+    project: 'ecommerce',
+    scenario: 'Alquiler online "RentGo"',
+    sentence: 'RentGo alquila bicicletas eléctricas por horas a turistas con depósito de 50 €.',
     tokens: [
       {
-        text: 'BiciRueda',
+        text: 'RentGo',
         role: 'ruido',
         explanation:
           'Es el nombre de la empresa: configuración general, no un dato fila a fila de una tabla de alquileres.',
@@ -375,6 +386,318 @@ export const level1Challenges: EntityChallenge[] = [
         role: 'atributo',
         explanation:
           'Importe que se cobra y devuelve: columna DEPOSITO en la tabla ALQUILER.',
+      },
+    ],
+  },
+  {
+    id: 'l1e11',
+    project: 'rrhh',
+    scenario: 'Cierre de nóminas de RR. HH.',
+    sentence:
+      'La nómina de octubre de Marta está pendiente de firma y suma 2.480 € brutos con el plus de transporte.',
+    tokens: [
+      {
+        text: 'La nómina de octubre de Marta',
+        role: 'entidad',
+        explanation:
+          'Cada nómina mensual tiene número, periodo e importes: entidad NOMINA con identidad propia.',
+      },
+      {
+        text: 'está pendiente de firma',
+        role: 'atributo',
+        explanation:
+          'Es el estado del documento: columna ESTADO de la tabla NOMINA, con valores como Pendiente o Pagada.',
+      },
+      {
+        text: 'suma',
+        role: 'ruido',
+        explanation:
+          'Verbo de cálculo: el total no se guarda como acción, se calcula sumando las líneas de la nómina.',
+      },
+      {
+        text: '2.480 € brutos',
+        role: 'atributo',
+        explanation:
+          'Importe total: columna BRUTO en NOMINA. No lo confundas con el neto, que va en su propia columna.',
+      },
+      {
+        text: 'el plus de transporte',
+        role: 'entidad',
+        explanation:
+          'Cada concepto retributivo (plus, IRPF, salario base) tiene su importe y su tipo: se modela como CONCEPTO y sus filas en LINEA_NOMINA.',
+      },
+    ],
+  },
+  {
+    id: 'l1e12',
+    project: 'rrhh',
+    scenario: 'Selección de personal',
+    sentence:
+      'El responsable de selección Erik programa la entrevista técnica de la candidata Nuria el jueves a las 10:00.',
+    tokens: [
+      {
+        text: 'El responsable de selección Erik',
+        role: 'entidad',
+        explanation:
+          'Es un empleado con ficha propia y rol de entrevistador: entidad EMPLEADO.',
+      },
+      {
+        text: 'programa',
+        role: 'ruido',
+        explanation:
+          'Verbo: la acción de agendar se guarda como fila de ENTREVISTA con fecha y hora, no como columna.',
+      },
+      {
+        text: 'la entrevista técnica',
+        role: 'entidad',
+        explanation:
+          'Cada entrevista es un evento con fecha, entrevistador y resultado: entidad ENTREVISTA.',
+      },
+      {
+        text: 'la candidata Nuria',
+        role: 'entidad',
+        explanation:
+          'La persona que se postula tiene ficha propia (CV, teléfono, estado): entidad CANDIDATO.',
+      },
+      {
+        text: 'el jueves a las 10:00',
+        role: 'atributo',
+        explanation:
+          'Fecha y hora de la cita: columnas FECHA y HORA de la tabla ENTREVISTA.',
+      },
+    ],
+  },
+  {
+    id: 'l1e13',
+    project: 'salud',
+    scenario: 'Urgencias del hospital',
+    sentence:
+      'El paciente Javier acude a urgencias con fiebre de 38,5 grados y dolor abdominal.',
+    tokens: [
+      {
+        text: 'El paciente Javier',
+        role: 'entidad',
+        explanation:
+          'Toda persona atendida tiene ficha clínica con número de historia: entidad PACIENTE.',
+      },
+      {
+        text: 'acude',
+        role: 'ruido',
+        explanation:
+          'Verbo de movimiento: lo que queda registrado es el episodio de urgencias con su fecha, no el verbo.',
+      },
+      {
+        text: 'urgencias',
+        role: 'entidad',
+        explanation:
+          'Es un servicio del hospital con ubicación y responsables: entidad SERVICIO o EPISODIO_URGENCIAS.',
+      },
+      {
+        text: 'fiebre de 38,5 grados',
+        role: 'atributo',
+        explanation:
+          'Es un signo vital medido: columna TEMPERATURA en la tabla CONSTANTE_VITAL o en la consulta.',
+      },
+      {
+        text: 'dolor abdominal',
+        role: 'atributo',
+        explanation:
+          'Es un síntoma descrito en el episodio: columna MOTIVO o SINTOMAS de la tabla CONSULTA.',
+      },
+    ],
+  },
+  {
+    id: 'l1e14',
+    project: 'salud',
+    scenario: 'Consulta de atención primaria',
+    sentence:
+      'La doctora Elena receta amoxicilina 500 mg cada 8 horas durante 7 días al paciente Javier.',
+    tokens: [
+      {
+        text: 'La doctora Elena',
+        role: 'entidad',
+        explanation:
+          'Profesional sanitario con número de colegiado y especialidad: entidad MEDICO.',
+      },
+      {
+        text: 'receta',
+        role: 'ruido',
+        explanation:
+          'Verbo de acción: la prescripción se guarda como fila de RECETA con fecha y dosis, no como columna.',
+      },
+      {
+        text: 'amoxicilina 500 mg',
+        role: 'entidad',
+        explanation:
+          'Cada medicamento y presentación tiene ficha propia (principio activo, formato): entidad MEDICAMENTO.',
+      },
+      {
+        text: 'cada 8 horas',
+        role: 'atributo',
+        explanation:
+          'Es la pauta posológica: columna FRECUENCIA de la tabla RECETA.',
+      },
+      {
+        text: '7 días',
+        role: 'atributo',
+        explanation:
+          'Es la duración del tratamiento: columna DURACION_DIAS en RECETA.',
+      },
+    ],
+  },
+  {
+    id: 'l1e15',
+    project: 'salud',
+    scenario: 'Hospital "San Lucas"',
+    sentence:
+      'El hospital San Lucas reparte sus 340 camas entre 12 plantas y 24 especialidades.',
+    tokens: [
+      {
+        text: 'El hospital San Lucas',
+        role: 'entidad',
+        explanation:
+          'El hospital tiene nombre, dirección y código de centro: entidad HOSPITAL.',
+      },
+      {
+        text: '340 camas',
+        role: 'atributo',
+        explanation:
+          'Es el número de camas del centro: columna NUM_CAMAS de HOSPITAL, o un recuento de la tabla CAMA.',
+      },
+      {
+        text: 'reparte',
+        role: 'ruido',
+        explanation:
+          'Verbo de organización interna: la ubicación real se guarda como FK de planta en cada cama.',
+      },
+      {
+        text: '12 plantas',
+        role: 'entidad',
+        explanation:
+          'Cada planta es un espacio con número y hospital: entidad PLANTA, porque cada una se referencia por separado.',
+      },
+      {
+        text: '24 especialidades',
+        role: 'entidad',
+        explanation:
+          'Cada especialidad (cardiología, pediatría...) tiene código y jefe de servicio: entidad ESPECIALIDAD.',
+      },
+    ],
+  },
+  {
+    id: 'l1e16',
+    project: 'salud',
+    scenario: 'Historial clínico electrónico',
+    sentence:
+      'La paciente Rosa tiene una alergia a la penicilina anotada en su historial desde 2019.',
+    tokens: [
+      {
+        text: 'La paciente Rosa',
+        role: 'entidad',
+        explanation:
+          'Persona atendida con número de historia y datos de contacto: entidad PACIENTE.',
+      },
+      {
+        text: 'tiene',
+        role: 'ruido',
+        explanation:
+          'Verbo de posesión: la alergia no se guarda como acción, sino como una fila con su sustancia y gravedad.',
+      },
+      {
+        text: 'una alergia a la penicilina',
+        role: 'atributo',
+        explanation:
+          'Dato clínico del paciente: columna SUSTANCIA en la tabla ALERGIA (o ALERGIAS en formato de texto si solo es una nota).',
+      },
+      {
+        text: 'su historial',
+        role: 'entidad',
+        explanation:
+          'El historial clínico agrupa todos los episodios de una persona: entidad HISTORIAL, enlazada 1:1 con PACIENTE.',
+      },
+      {
+        text: 'desde 2019',
+        role: 'atributo',
+        explanation:
+          'Fecha de detección de la alergia: columna FECHA_DETECCION en ALERGIA.',
+      },
+    ],
+  },
+  {
+    id: 'l1e17',
+    project: 'salud',
+    scenario: 'Laboratorio de análisis',
+    sentence:
+      'La analítica de sangre del paciente incluye hemograma y glucosa con sus valores de referencia.',
+    tokens: [
+      {
+        text: 'La analítica de sangre',
+        role: 'entidad',
+        explanation:
+          'Cada analítica es un evento con fecha, laboratorio y resultados: entidad ANALITICA.',
+      },
+      {
+        text: 'del paciente',
+        role: 'atributo',
+        explanation:
+          'El vínculo con la persona se guarda como FK id_paciente en ANALITICA: la analítica pertenece a un paciente.',
+      },
+      {
+        text: 'incluye',
+        role: 'ruido',
+        explanation:
+          'Verbo de composición: las pruebas realizadas son filas de RESULTADO_ANALITICA, no un verbo.',
+      },
+      {
+        text: 'el hemograma',
+        role: 'entidad',
+        explanation:
+          'Cada prueba (hemograma, glucosa) tiene unidad y rango normal: entidad PRUEBA.',
+      },
+      {
+        text: 'sus valores de referencia',
+        role: 'atributo',
+        explanation:
+          'Los rangos normales son datos de la prueba: columnas VALOR_MIN y VALOR_MAX en PRUEBA.',
+      },
+    ],
+  },
+  {
+    id: 'l1e18',
+    project: 'ecommerce',
+    scenario: 'Reseñas de la tienda online',
+    sentence:
+      'El cliente Marc valora con 4 estrellas el pedido de auriculares que llegó en 48 horas.',
+    tokens: [
+      {
+        text: 'El cliente Marc',
+        role: 'entidad',
+        explanation:
+          'Comprador con ficha propia (email, dirección, historial): entidad CLIENTE.',
+      },
+      {
+        text: 'valora',
+        role: 'ruido',
+        explanation:
+          'Verbo de acción: la valoración se guarda como fila de RESENA con su puntuación y comentario.',
+      },
+      {
+        text: '4 estrellas',
+        role: 'atributo',
+        explanation:
+          'Puntuación numérica de la reseña: columna PUNTUACION de la tabla RESENA.',
+      },
+      {
+        text: 'el pedido de auriculares',
+        role: 'entidad',
+        explanation:
+          'El pedido tiene número, fecha y estado: entidad PEDIDO, y sus productos van en LINEA_PEDIDO.',
+      },
+      {
+        text: 'en 48 horas',
+        role: 'atributo',
+        explanation:
+          'Plazo real de entrega: columna FECHA_ENTREGA o DIAS_ENTREGA en la tabla ENVIO.',
       },
     ],
   },

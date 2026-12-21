@@ -2,11 +2,13 @@ import type { FkChallenge } from '../types/dbquest';
 
 /**
  * Nivel 4 — ¿Dónde va la FK o qué tabla intermedia creamos?
- * 8 retos, varios de RR. HH., con badTablePreview en los errores.
+ * 15 retos repartidos entre RR. HH. (5), Salud (5) y E-commerce & Streaming (5),
+ * con badTablePreview en los errores.
  */
 export const level4Challenges: FkChallenge[] = [
   {
     id: 'l4fk01',
+    project: 'salud',
     scenario: 'Clínica veterinaria: Cliente tiene Mascota',
     description:
       'Ya sabes que la relación es 1:N: un cliente tiene muchas mascotas y cada mascota tiene un solo dueño.',
@@ -47,46 +49,48 @@ export const level4Challenges: FkChallenge[] = [
   },
   {
     id: 'l4fk02',
-    scenario: 'Instituto: Alumno cursa Asignatura (N:M)',
+    project: 'ecommerce',
+    scenario: 'E-commerce: Cliente marca Producto como favorito (N:M)',
     description:
-      'Un alumno cursa muchas asignaturas y cada asignatura tiene muchos alumnos: N:M, así que necesitamos una tabla puente.',
-    entityA: 'Alumno',
-    entityB: 'Asignatura',
-    relationVerb: 'cursa',
+      'Un cliente guarda muchos productos en favoritos y un producto lo guardan miles de clientes: N:M, así que necesitamos una tabla puente.',
+    entityA: 'Cliente',
+    entityB: 'Producto',
+    relationVerb: 'marca como favorito',
     cardinality: 'N:M',
     question: '¿Cómo rompemos la relación N:M?',
     options: [
       {
         id: 'a',
-        label: 'Crear MATRICULA(id_alumno, id_asignatura) con ambas FK',
+        label: 'Crear FAVORITO(id_cliente, id_producto, fecha_alta) con ambas FK',
         isCorrect: true,
       },
       {
         id: 'b',
-        label: 'Poner id_asignatura en ALUMNO',
+        label: 'Poner id_producto en CLIENTE',
         isCorrect: false,
-        wrongTitle: 'Solo cabría una asignatura por alumno',
+        wrongTitle: 'Solo cabría un favorito por cliente',
         wrongExplanation:
-          'Una columna en ALUMNO limita a 1:N al revés: cada alumno tendría una única asignatura. Para N:M hacen falta las dos claves juntas en una tabla puente.',
+          'Una columna en CLIENTE limita a 1:N al revés: cada cliente tendría un único favorito. Para N:M hacen falta las dos claves juntas en una tabla puente.',
         badTablePreview: {
-          name: 'ALUMNO',
-          cols: ['id_alumno (PK)', 'nombre', 'id_asignatura (FK) ❌'],
+          name: 'CLIENTE',
+          cols: ['id_cliente (PK)', 'nombre', 'id_producto (FK) ❌'],
         },
       },
       {
         id: 'c',
-        label: 'Duplicar la tabla ALUMNO por cada asignatura',
+        label: 'Duplicar la tabla CLIENTE por cada favorito',
         isCorrect: false,
         wrongTitle: 'Redundancia pura',
         wrongExplanation:
-          'Copiarías nombre, dni y dirección por cada matrícula: al cambiar la dirección de un alumno tendrías que actualizar decenas de filas. Violación clásica de 1FN/2FN.',
+          'Copiarías nombre, email y dirección por cada favorito: al cambiar la dirección de un cliente tendrías que actualizar decenas de filas. Violación clásica de 1FN/2FN.',
       },
     ],
     successExplanation:
-      'La forma canónica de romper N:M es la tabla puente: MATRICULA con id_alumno e id_asignatura como FK compuestas (y juntas forman la PK).',
+      'La forma canónica de romper N:M es la tabla puente: FAVORITO con id_cliente e id_producto como FK compuestas (y juntas forman la PK).',
   },
   {
     id: 'l4fk03',
+    project: 'rrhh',
     scenario: 'RR. HH.: Equipo de proyecto tiene Empleados',
     description:
       'El equipo "Migración CRM" agrupa a varios empleados; cada empleado está asignado a un solo equipo de proyecto.',
@@ -127,6 +131,7 @@ export const level4Challenges: FkChallenge[] = [
   },
   {
     id: 'l4fk04',
+    project: 'ecommerce',
     scenario: 'E-commerce: Producto aparece en Pedido (N:M)',
     description:
       'Un pedido lleva muchos productos y un producto aparece en muchos pedidos: N:M.',
@@ -167,6 +172,7 @@ export const level4Challenges: FkChallenge[] = [
   },
   {
     id: 'l4fk05',
+    project: 'rrhh',
     scenario: 'RR. HH.: Departamento tiene Empleados',
     description:
       'Relación 1:N clásica: un departamento agrupa a muchos empleados y cada empleado pertenece a un departamento.',
@@ -207,6 +213,7 @@ export const level4Challenges: FkChallenge[] = [
   },
   {
     id: 'l4fk06',
+    project: 'rrhh',
     scenario: 'RR. HH.: Empleado genera Ausencias (1:N)',
     description:
       'Cada empleado acumula ausencias (vacaciones, bajas...) y cada ausencia pertenece a un único empleado.',
@@ -247,6 +254,7 @@ export const level4Challenges: FkChallenge[] = [
   },
   {
     id: 'l4fk07',
+    project: 'rrhh',
     scenario: 'RR. HH.: Departamento y Empleado (el error del lado 1)',
     description:
       'Relación 1:N: Departamento → Empleado. Un compañero ha diseñado esta tabla y el informe de RR. HH. sale duplicado.',
@@ -287,6 +295,7 @@ export const level4Challenges: FkChallenge[] = [
   },
   {
     id: 'l4fk08',
+    project: 'rrhh',
     scenario: 'RR. HH.: Formación obligatoria Empleado–Curso (N:M)',
     description:
       'Todos los empleados deben hacer cursos de formación y cada curso lo hacen muchas personas: N:M con fechas de finalización propias.',
@@ -328,5 +337,296 @@ export const level4Challenges: FkChallenge[] = [
     ],
     successExplanation:
       'N:M con atributos propios = tabla puente FORMACION: las dos FK juntas forman la PK y ahí guardas fecha_fin y nota de cada persona.',
+  },
+  {
+    id: 'l4fk09',
+    project: 'salud',
+    scenario: 'Salud: Paciente registra Alergias (1:N)',
+    description:
+      'Cada paciente puede tener varias alergias y cada alergia pertenece a un único paciente.',
+    entityA: 'Paciente',
+    entityB: 'Alergia',
+    relationVerb: 'registra',
+    cardinality: '1:N',
+    question: '¿Dónde va la FK id_paciente?',
+    options: [
+      {
+        id: 'a',
+        label: 'En la tabla ALERGIA',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'En la tabla PACIENTE',
+        isCorrect: false,
+        wrongTitle: 'Solo guardarías la última alergia',
+        wrongExplanation:
+          'Si PACIENTE tuviera id_alergia, cada persona tendría una única alergia registrada: la segunda sustancia borraría la primera, y eso en un historial clínico es un riesgo real.',
+        badTablePreview: {
+          name: 'PACIENTE',
+          cols: ['id_paciente (PK)', 'nombre', 'id_alergia (FK) ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'En una tabla puente PACIENTE_ALERGIA',
+        isCorrect: false,
+        wrongTitle: 'Una alergia no se comparte entre pacientes',
+        wrongExplanation:
+          'Cada alergia es un dato propio de una persona: id_paciente dentro de ALERGIA es suficiente. La tabla puente solo se justifica en N:M.',
+      },
+    ],
+    successExplanation:
+      'Correcto: ALERGIA lleva id_paciente como FK y su propia PK id_alergia. Así acumulas todas las sustancias sin perder ninguna.',
+  },
+  {
+    id: 'l4fk10',
+    project: 'salud',
+    scenario: 'Salud: Especialidad agrupa Médicos (1:N)',
+    description:
+      'Muchos médicos comparten especialidad (Cardiología, Pediatría...) y cada médico tiene una sola especialidad principal.',
+    entityA: 'Especialidad',
+    entityB: 'Medico',
+    relationVerb: 'agrupa a',
+    cardinality: '1:N',
+    question: '¿Dónde va la FK id_especialidad?',
+    options: [
+      {
+        id: 'a',
+        label: 'En la tabla MEDICO',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'En la tabla ESPECIALIDAD',
+        isCorrect: false,
+        wrongTitle: 'La especialidad no apunta a sus médicos',
+        wrongExplanation:
+          'ESPECIALIDAD ya tiene su PK. Si le añades id_medico solo cabría un médico por especialidad y perderías a los cardiólogos restantes.',
+        badTablePreview: {
+          name: 'ESPECIALIDAD',
+          cols: ['id_especialidad (PK)', 'nombre', 'id_medico (FK) ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'En una tabla puente ESPECIALIDAD_MEDICO',
+        isCorrect: false,
+        wrongTitle: 'Sobra una tabla para 1:N',
+        wrongExplanation:
+          'Como cada médico tiene una única especialidad, basta con id_especialidad en MEDICO. Un puente solo aportaría filas redundantes.',
+      },
+    ],
+    successExplanation:
+      'La FK viaja al lado N: MEDICO gana id_especialidad. Una pocas especialidades se reutilizan en cientos de médicos sin duplicar el nombre.',
+  },
+  {
+    id: 'l4fk11',
+    project: 'salud',
+    scenario: 'Salud: Receta y Medicamento (N:M con dosis)',
+    description:
+      'Una receta incluye varios medicamentos y un mismo medicamento aparece en miles de recetas, con dosis y pauta propias de cada paciente.',
+    entityA: 'Receta',
+    entityB: 'Medicamento',
+    relationVerb: 'prescribe',
+    cardinality: 'N:M',
+    question: '¿Cómo modelamos quién toma qué y con qué pauta?',
+    options: [
+      {
+        id: 'a',
+        label: 'LINEA_RECETA(id_receta, id_medicamento, dosis, pauta) con FK compuestas',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'Columna medicamentos con comas en RECETA',
+        isCorrect: false,
+        wrongTitle: 'Rompe 1FN y pierde la dosis',
+        wrongExplanation:
+          'La celda "Ibuprofeno,Paracetamol" no admite FK, no permite guardar la pauta de cada fármaco ni consultar interacciones. Es el error más grave en una BD clínica.',
+        badTablePreview: {
+          name: 'RECETA',
+          cols: ['id_receta (PK)', 'id_paciente (FK)', 'medicamentos (VARCHAR) ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'Columna receta en MEDICAMENTO',
+        isCorrect: false,
+        wrongTitle: 'Un medicamento solo cabría en una receta',
+        wrongExplanation:
+          'El paracetamol se prescribe miles de veces: una columna id_receta en MEDICAMENTO guardaría solo la última receta y perderías el resto.',
+        badTablePreview: {
+          name: 'MEDICAMENTO',
+          cols: ['id_medicamento (PK)', 'nombre', 'id_receta (FK) ❌'],
+        },
+      },
+    ],
+    successExplanation:
+      'N:M con atributos propios = tabla puente LINEA_RECETA: las dos FK juntas forman la PK y ahí viven dosis y pauta de cada medicamento.',
+  },
+  {
+    id: 'l4fk12',
+    project: 'salud',
+    scenario: 'Salud: Ingreso y Prueba diagnóstica (1:N)',
+    description:
+      'Un ingreso hospitalario pide varias pruebas diagnósticas y cada prueba pertenece a un único ingreso.',
+    entityA: 'Ingreso',
+    entityB: 'Prueba',
+    relationVerb: 'solicita',
+    cardinality: '1:N',
+    question: '¿Dónde va id_ingreso?',
+    options: [
+      {
+        id: 'a',
+        label: 'En la tabla PRUEBA',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'En la tabla INGRESO',
+        isCorrect: false,
+        wrongTitle: 'Solo cabría una prueba por ingreso',
+        wrongExplanation:
+          'Con id_prueba en INGRESO cada ingreso solo podría tener una prueba: una analítica y una radiografía ya no cabrían juntas. La FK va en PRUEBA.',
+        badTablePreview: {
+          name: 'INGRESO',
+          cols: ['id_ingreso (PK)', 'id_paciente (FK)', 'id_prueba (FK) ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'En una tabla puente INGRESO_PRUEBA',
+        isCorrect: false,
+        wrongTitle: 'No es una relación N:M',
+        wrongExplanation:
+          'Una prueba se realiza dentro de un único ingreso, no se comparte: con id_ingreso en PRUEBA tienes el 1:N resuelto y sin filas de más.',
+      },
+    ],
+    successExplanation:
+      'PRUEBA lleva id_ingreso como FK. El ingreso es la cabecera del episodio y cada prueba cuelga directamente de él.',
+  },
+  {
+    id: 'l4fk13',
+    project: 'ecommerce',
+    scenario: 'E-commerce: Cliente con Direcciones de envío (1:N)',
+    description:
+      'Cada cliente puede guardar varias direcciones de envío (casa, oficina...) y cada dirección pertenece a un único cliente.',
+    entityA: 'Cliente',
+    entityB: 'Direccion',
+    relationVerb: 'guarda',
+    cardinality: '1:N',
+    question: '¿Dónde va id_cliente?',
+    options: [
+      {
+        id: 'a',
+        label: 'En la tabla DIRECCION',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'En la tabla CLIENTE',
+        isCorrect: false,
+        wrongTitle: 'Solo cabría una dirección',
+        wrongExplanation:
+          'Con id_direccion en CLIENTE cada cliente tendría una única dirección. Al añadir la de la oficina borrarías la de casa y los pedidos ya enviados perderían su destino.',
+        badTablePreview: {
+          name: 'CLIENTE',
+          cols: ['id_cliente (PK)', 'nombre', 'id_direccion (FK) ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'En una tabla puente CLIENTE_DIRECCION',
+        isCorrect: false,
+        wrongTitle: 'Complicación innecesaria',
+        wrongExplanation:
+          'Una dirección pertenece a un solo cliente y no se comparte entre cuentas: no hay N:M que romper. La FK simple en DIRECCION sobra.',
+      },
+    ],
+    successExplanation:
+      'Perfecto: DIRECCION lleva id_cliente como FK y su PK id_direccion. El cliente puede tener todas las direcciones que quiera.',
+  },
+  {
+    id: 'l4fk14',
+    project: 'ecommerce',
+    scenario: 'Streaming: Título clasificado en Géneros (N:M)',
+    description:
+      'Una serie o película puede tener varios géneros y cada género agrupa miles de títulos: N:M.',
+    entityA: 'Titulo',
+    entityB: 'Genero',
+    relationVerb: 'se clasifica en',
+    cardinality: 'N:M',
+    question: '¿Cómo clasificamos los títulos por género?',
+    options: [
+      {
+        id: 'a',
+        label: 'Crear TITULO_GENERO(id_titulo, id_genero) con las dos FK como PK',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'Poner id_genero en TITULO',
+        isCorrect: false,
+        wrongTitle: 'Cada título solo tendría un género',
+        wrongExplanation:
+          '"Nebulosa" es Ciencia Ficción y Suspense: con una columna solo cabría uno. Además un género se repetiría en miles de títulos sin problema.',
+        badTablePreview: {
+          name: 'TITULO',
+          cols: ['id_titulo (PK)', 'titulo', 'id_genero (FK) ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'Columna generos con comas en TITULO',
+        isCorrect: false,
+        wrongTitle: 'Violación de 1FN',
+        wrongExplanation:
+          'La celda "Ciencia Ficción,Suspense" no admite FK ni permite filtrar por género con un INDEX. El catálogo se vuelve lento e inconsistente.',
+      },
+    ],
+    successExplanation:
+      'N:M resuelto con TITULO_GENERO: las dos FK forman la PK compuesta y puedes añadir atributos de la clasificación si algún día hacen falta.',
+  },
+  {
+    id: 'l4fk15',
+    project: 'ecommerce',
+    scenario: 'E-commerce: Pedido y Envío (1:1)',
+    description:
+      'Cada pedido genera un único envío y cada envío corresponde a un único pedido.',
+    entityA: 'Pedido',
+    entityB: 'Envio',
+    relationVerb: 'genera',
+    cardinality: '1:1',
+    question: '¿Cómo garantizamos que un pedido tenga como máximo un envío?',
+    options: [
+      {
+        id: 'a',
+        label: 'ENVIO con id_pedido como PK y FK a la vez',
+        isCorrect: true,
+      },
+      {
+        id: 'b',
+        label: 'ENVIO con id_pedido como FK normal, sin UNIQUE',
+        isCorrect: false,
+        wrongTitle: 'Dos envíos para el mismo pedido',
+        wrongExplanation:
+          'Sin restricción de unicidad nada impide crear dos envíos del mismo pedido: el cliente recibiría el paquete dos veces y el coste se duplicaría.',
+        badTablePreview: {
+          name: 'ENVIO',
+          cols: ['id_envio (PK)', 'id_pedido (FK)', 'transportista ❌'],
+        },
+      },
+      {
+        id: 'c',
+        label: 'Tabla puente PEDIDO_ENVIO',
+        isCorrect: false,
+        wrongTitle: 'Un puente para un 1:1 no tiene sentido',
+        wrongExplanation:
+          'La tabla puente es para N:M. En 1:1 sobra una tabla intermedia: basta con compartir la clave en ENVIO.',
+      },
+    ],
+    successExplanation:
+      'Correcto: en un 1:1 una de las tablas comparte la PK de la otra. ENVIO usa id_pedido como PK y FK, así no puede haber dos envíos del mismo pedido.',
   },
 ];

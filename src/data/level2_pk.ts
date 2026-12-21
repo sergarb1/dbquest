@@ -2,11 +2,12 @@ import type { PkChallenge } from '../types/dbquest';
 
 /**
  * Nivel 2 — Elige la Clave Primaria (PK).
- * 8 retos con tablas y datos reales.
+ * 15 retos repartidos entre RR. HH. (5), Salud (5) y E-commerce & Streaming (5).
  */
 export const level2Challenges: PkChallenge[] = [
   {
     id: 'l2pk01',
+    project: 'ecommerce',
     scenario: 'Clientes con nombres repetidos',
     tableName: 'CLIENTES',
     columns: ['id_cliente', 'nombre', 'apellidos', 'email', 'telefono'],
@@ -49,6 +50,7 @@ export const level2Challenges: PkChallenge[] = [
   },
   {
     id: 'l2pk02',
+    project: 'ecommerce',
     scenario: 'Usuarios con email cambiante',
     tableName: 'USUARIOS',
     columns: ['id_usuario', 'email', 'nombre', 'fecha_alta', 'ultimo_acceso'],
@@ -91,6 +93,7 @@ export const level2Challenges: PkChallenge[] = [
   },
   {
     id: 'l2pk03',
+    project: 'ecommerce',
     scenario: 'Libros con ISBN vs título',
     tableName: 'LIBROS',
     columns: ['isbn', 'titulo', 'autor', 'editorial', 'anio', 'paginas'],
@@ -133,6 +136,7 @@ export const level2Challenges: PkChallenge[] = [
   },
   {
     id: 'l2pk04',
+    project: 'rrhh',
     scenario: 'Candidatos con email duplicado en RR. HH.',
     tableName: 'CANDIDATOS',
     columns: ['id_candidato', 'email', 'nombre', 'puesto', 'fecha_postulacion', 'estado'],
@@ -175,6 +179,7 @@ export const level2Challenges: PkChallenge[] = [
   },
   {
     id: 'l2pk05',
+    project: 'ecommerce',
     scenario: 'Productos con código de barras',
     tableName: 'PRODUCTOS',
     columns: ['id_producto', 'codigo_barras', 'nombre', 'precio', 'stock', 'categoria'],
@@ -217,6 +222,7 @@ export const level2Challenges: PkChallenge[] = [
   },
   {
     id: 'l2pk06',
+    project: 'ecommerce',
     scenario: 'Coches con matrícula',
     tableName: 'VEHICULOS',
     columns: ['matricula', 'marca', 'modelo', 'anio', 'color', 'id_dueno'],
@@ -259,6 +265,7 @@ export const level2Challenges: PkChallenge[] = [
   },
   {
     id: 'l2pk07',
+    project: 'rrhh',
     scenario: 'Nóminas mensuales de RR. HH.',
     tableName: 'NOMINAS',
     columns: ['id_nomina', 'id_empleado', 'periodo', 'bruto', 'neto', 'estado'],
@@ -301,6 +308,7 @@ export const level2Challenges: PkChallenge[] = [
   },
   {
     id: 'l2pk08',
+    project: 'rrhh',
     scenario: 'Empleados con NSS',
     tableName: 'EMPLEADOS',
     columns: ['nss', 'id_empleado', 'nombre', 'departamento', 'salario', 'alta'],
@@ -338,6 +346,307 @@ export const level2Challenges: PkChallenge[] = [
         isCorrect: false,
         explanation:
           'Varios empleados están en "IT" a la vez: duplicados inmediatos. Además describe un grupo, no a una persona.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk09',
+    project: 'rrhh',
+    scenario: 'Turnos por empleado y día en RR. HH.',
+    tableName: 'TURNOS',
+    columns: ['id_turno', 'id_empleado', 'fecha', 'turno', 'centro'],
+    rows: [
+      ['T-01', 'E-01', '2025-11-03', 'Mañana', 'Planta Norte'],
+      ['T-02', 'E-01', '2025-11-03', 'Tarde', 'Planta Norte'],
+      ['T-03', 'E-02', '2025-11-03', 'Mañana', 'Planta Sur'],
+      ['T-04', 'E-03', '2025-11-04', 'Noche', 'Planta Sur'],
+    ],
+    options: [
+      {
+        label: 'fecha',
+        cols: ['fecha'],
+        isCorrect: false,
+        explanation:
+          'El 2025-11-03 aparece en tres filas: todos los turnos del día se repiten. Fallaría al insertar el segundo turno.',
+      },
+      {
+        label: 'id_empleado + fecha',
+        cols: ['id_empleado', 'fecha'],
+        isCorrect: false,
+        explanation:
+          'Casi, pero E-01 tiene dos turnos el mismo día (mañana y tarde, filas 1 y 2): la pareja se repite. Un doble turno rompería la PK.',
+      },
+      {
+        label: 'turno',
+        cols: ['turno'],
+        isCorrect: false,
+        explanation:
+          'Hay dos turnos de mañana en fechas distintas: se repite constantemente y no identifica a nadie.',
+      },
+      {
+        label: 'id_turno',
+        cols: ['id_turno'],
+        isCorrect: true,
+        explanation:
+          'El identificador del turno lo genera el sistema para cada asignación, incluso si hay doble turno: únicamente y estable.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk10',
+    project: 'rrhh',
+    scenario: 'Solicitudes de ausencia con anulaciones',
+    tableName: 'SOLICITUDES_AUSENCIA',
+    columns: ['id_solicitud', 'id_empleado', 'tipo', 'fecha_inicio', 'fecha_fin', 'estado'],
+    rows: [
+      ['S-01', 'E-01', 'Vacaciones', '2025-12-22', '2025-12-31', 'Aprobada'],
+      ['S-02', 'E-01', 'Vacaciones', '2025-12-22', '2025-12-31', 'Anulada'],
+      ['S-03', 'E-02', 'Baja médica', '2025-11-10', '2025-11-14', 'Aprobada'],
+      ['S-04', 'E-03', 'Permiso', '2025-12-22', '2025-12-23', 'Pendiente'],
+    ],
+    options: [
+      {
+        label: 'id_empleado',
+        cols: ['id_empleado'],
+        isCorrect: false,
+        explanation:
+          'E-01 tiene dos solicitudes (filas 1 y 2): un empleado pide permiso muchas veces al año. Duplicados asegurados.',
+      },
+      {
+        label: 'id_empleado + fecha_inicio',
+        cols: ['id_empleado', 'fecha_inicio'],
+        isCorrect: false,
+        explanation:
+          'Las filas 1 y 2 chocan: la misma persona vuelve a pedir el mismo día tras anular la primera solicitud. La anulación es otra fila y necesita su propia clave.',
+      },
+      {
+        label: 'fecha_inicio',
+        cols: ['fecha_inicio'],
+        isCorrect: false,
+        explanation:
+          'Dos empleados empiezan vacaciones el 2025-12-22: la fecha se repite y no identifica la solicitud.',
+      },
+      {
+        label: 'id_solicitud',
+        cols: ['id_solicitud'],
+        isCorrect: true,
+        explanation:
+          'El número de solicitud es único para cada petición, también las anuladas y repetidas: la PK correcta.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk11',
+    project: 'salud',
+    scenario: 'Pacientes con contacto familiar compartido',
+    tableName: 'PACIENTES',
+    columns: ['id_paciente', 'num_historia', 'nombre', 'fecha_nac', 'telefono', 'email'],
+    rows: [
+      ['P-01', 'HC-1001', 'Lucía Ferrer', '1985-04-12', '600111222', 'lucia@mail.com'],
+      ['P-02', 'HC-1002', 'Lucía Ferrer', '2016-09-02', '600111222', 'lucia@mail.com'],
+      ['P-03', 'HC-1003', 'Mario Gil', '1972-01-30', '600333444', 'mario@mail.com'],
+      ['P-04', 'HC-1004', 'Ana Soto', '1990-06-18', '600555666', 'ana@mail.com'],
+    ],
+    options: [
+      {
+        label: 'nombre',
+        cols: ['nombre'],
+        isCorrect: false,
+        explanation:
+          'Madre e hija se llaman igual (filas 1 y 2): el nombre se repite y además puede cambiar por error administrativo.',
+      },
+      {
+        label: 'email',
+        cols: ['email'],
+        isCorrect: false,
+        explanation:
+          'Las filas 1 y 2 comparten email y teléfono porque son familia: en pediatría es lo más normal. Un contacto no identifica a una persona.',
+      },
+      {
+        label: 'telefono',
+        cols: ['telefono'],
+        isCorrect: false,
+        explanation:
+          'Se repite en el mismo hogar y muchos pacientes ni siquiera tienen teléfono propio: no sirve como clave.',
+      },
+      {
+        label: 'num_historia',
+        cols: ['num_historia'],
+        isCorrect: true,
+        explanation:
+          'El número de historia clínica se asigna a cada persona en el hospital y es único y estable: PK natural perfecta.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk12',
+    project: 'salud',
+    scenario: 'Cuadro médico, dos hermanos con el mismo apellido',
+    tableName: 'MEDICOS',
+    columns: ['id_medico', 'num_colegiado', 'nombre', 'especialidad', 'email'],
+    rows: [
+      ['M-01', '28-123456', 'Elena García', 'Cardiología', 'elena@hosp.com'],
+      ['M-02', '28-654321', 'Javier García', 'Cardiología', 'javier@hosp.com'],
+      ['M-03', '46-222333', 'Pablo Sanz', 'Traumatología', 'pablo@hosp.com'],
+      ['M-04', '08-999888', 'Marta Vidal', 'Pediatría', 'marta@hosp.com'],
+    ],
+    options: [
+      {
+        label: 'nombre',
+        cols: ['nombre'],
+        isCorrect: false,
+        explanation:
+          'Dos compañeros apellidados García (filas 1 y 2) y muchos nombres repetidos en cualquier hospital: duplicados seguros.',
+      },
+      {
+        label: 'especialidad',
+        cols: ['especialidad'],
+        isCorrect: false,
+        explanation:
+          'Elena y Javier son ambos cardiólogos: la especialidad se repite y agrupa a varios médicos, no identifica a uno.',
+      },
+      {
+        label: 'num_colegiado',
+        cols: ['num_colegiado'],
+        isCorrect: true,
+        explanation:
+          'El número de colegiado lo asigna el colegio médico y es único para cada profesional: la clave natural del cuadro médico.',
+      },
+      {
+        label: 'email',
+        cols: ['email'],
+        isCorrect: false,
+        explanation:
+          'Un email institucional puede cambiar de formato o repetirse en cuentas de servicio: es buena pista, pero no tan estable como el colegiado.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk13',
+    project: 'salud',
+    scenario: 'Agenda de citas con huecos anulados',
+    tableName: 'CITAS',
+    columns: ['id_cita', 'id_medico', 'id_paciente', 'fecha_hora', 'sala', 'estado'],
+    rows: [
+      ['C-1', 'M-01', 'P-01', '2025-11-10 09:00', 'Sala 2', 'Atendida'],
+      ['C-2', 'M-01', 'P-02', '2025-11-10 09:00', 'Sala 2', 'Anulada'],
+      ['C-3', 'M-01', 'P-03', '2025-11-10 10:00', 'Sala 2', 'Atendida'],
+      ['C-4', 'M-02', 'P-01', '2025-11-11 09:00', 'Sala 5', 'Pendiente'],
+    ],
+    options: [
+      {
+        label: 'fecha_hora',
+        cols: ['fecha_hora'],
+        isCorrect: false,
+        explanation:
+          'La fila 1 y la 2 comparten las 09:00 del 10 de noviembre y también hay citas en paralelo en otras salas. Se repite.',
+      },
+      {
+        label: 'id_medico + fecha_hora',
+        cols: ['id_medico', 'fecha_hora'],
+        isCorrect: false,
+        explanation:
+          'El hueco de las 09:00 con M-01 tiene dos filas: la cita anulada y la atendida. La combinación falla justo cuando el paciente anula y se reasigna.',
+      },
+      {
+        label: 'id_cita',
+        cols: ['id_cita'],
+        isCorrect: true,
+        explanation:
+          'Cada cita tiene su número único, aunque el hueco se anule y se reutilice: PK estable para la agenda.',
+      },
+      {
+        label: 'id_paciente',
+        cols: ['id_paciente'],
+        isCorrect: false,
+        explanation:
+          'P-01 aparece en dos citas (filas 1 y 4): un paciente viene muchas veces. No identifica una cita.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk14',
+    project: 'salud',
+    scenario: 'Líneas de receta con el mismo medicamento repetido',
+    tableName: 'LINEA_RECETA',
+    columns: ['id_receta', 'id_linea', 'id_medicamento', 'dosis', 'pauta', 'duracion'],
+    rows: [
+      ['R-10', '1', 'Ibuprofeno 600', '1 comprimido', 'cada 8 h', '5 días'],
+      ['R-10', '2', 'Paracetamol 1 g', '1 comprimido', 'cada 6 h', '3 días'],
+      ['R-10', '3', 'Ibuprofeno 600', 'media tableta', 'cada 12 h', '2 días'],
+      ['R-11', '1', 'Amoxicilina 500', '1 cápsula', 'cada 8 h', '7 días'],
+    ],
+    options: [
+      {
+        label: 'id_receta',
+        cols: ['id_receta'],
+        isCorrect: false,
+        explanation:
+          'R-10 tiene tres líneas (filas 1-3): una receta lleva varios medicamentos. El id de receta se repite.',
+      },
+      {
+        label: 'id_medicamento',
+        cols: ['id_medicamento'],
+        isCorrect: false,
+        explanation:
+          'El ibuprofeno aparece dos veces en la misma receta y miles de veces en todo el hospital: nunca es único.',
+      },
+      {
+        label: 'id_receta + id_medicamento',
+        cols: ['id_receta', 'id_medicamento'],
+        isCorrect: false,
+        explanation:
+          'Las filas 1 y 3 son R-10 + Ibuprofeno 600: se repiten porque se receta el mismo fármaco con dos pautas distintas. La pareja falla.',
+      },
+      {
+        label: 'id_receta + id_linea',
+        cols: ['id_receta', 'id_linea'],
+        isCorrect: true,
+        explanation:
+          'PK compuesta: cada línea se numera dentro de su receta. Permite repetir medicamento y agrupa las líneas por receta.',
+      },
+    ],
+  },
+  {
+    id: 'l2pk15',
+    project: 'salud',
+    scenario: 'Resultados de analítica por prueba',
+    tableName: 'RESULTADOS_ANALITICA',
+    columns: ['id_resultado', 'id_analitica', 'id_prueba', 'valor', 'unidad'],
+    rows: [
+      ['RES-1', 'A-50', 'Glucosa', '92', 'mg/dL'],
+      ['RES-2', 'A-50', 'Hemoglobina', '14,1', 'g/dL'],
+      ['RES-3', 'A-50', 'Colesterol', '190', 'mg/dL'],
+      ['RES-4', 'A-51', 'Glucosa', '105', 'mg/dL'],
+    ],
+    options: [
+      {
+        label: 'id_analitica',
+        cols: ['id_analitica'],
+        isCorrect: false,
+        explanation:
+          'La analítica A-50 tiene tres resultados (filas 1-3): una analítica incluye muchas pruebas. Se repite.',
+      },
+      {
+        label: 'id_prueba',
+        cols: ['id_prueba'],
+        isCorrect: false,
+        explanation:
+          'La glucosa se mide en A-50 y en A-51 (filas 1 y 4): cada prueba se repite en miles de analíticas.',
+      },
+      {
+        label: 'id_analitica + id_prueba',
+        cols: ['id_analitica', 'id_prueba'],
+        isCorrect: true,
+        explanation:
+          'Cada analítica mide cada prueba una sola vez: la pareja (analítica, prueba) es única y sirve como PK compuesta.',
+      },
+      {
+        label: 'valor',
+        cols: ['valor'],
+        isCorrect: false,
+        explanation:
+          'Muchos resultados valen 92 o 105 y los valores cambian con cada paciente: no identifica nada.',
       },
     ],
   },

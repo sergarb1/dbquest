@@ -1,7 +1,28 @@
 // Tipos centrales de dbQuest.
 // Todos los ejercicios, el progreso y el sandbox usan estas interfaces.
 
-/** Estado global guardado en localStorage (clave: dbquest.progress.v1). */
+/** Los tres proyectos temáticos de la app. */
+export type ProjectId = 'rrhh' | 'salud' | 'ecommerce';
+
+/** Metadatos de cada proyecto temático. */
+export interface ProjectMeta {
+  id: ProjectId;
+  title: string;
+  subtitle: string;
+  /** Icono lucide asociado al proyecto. */
+  icon: 'users' | 'heart-pulse' | 'shopping-bag';
+  description: string;
+}
+
+/** Progreso de un proyecto concreto. */
+export interface ProjectProgress {
+  /** IDs de retos superados en el proyecto. */
+  completedIds: string[];
+  /** IDs de retos fallados pendientes de repaso en el proyecto. */
+  mistakeIds: string[];
+}
+
+/** Estado global guardado en localStorage (clave: dbquest.progress.v2). */
 export interface ProgressState {
   /** Puntos acumulados (+10 por acierto la primera vez). */
   points: number;
@@ -9,26 +30,20 @@ export interface ProgressState {
   streakDays: number;
   /** Último día de actividad en formato YYYY-MM-DD. */
   lastActiveDate: string;
-  /** IDs de ejercicios superados. */
-  completedIds: string[];
-  /** IDs de ejercicios fallados pendientes de repaso. */
-  mistakeIds: string[];
-  /** Modo profesor: desbloquea todos los niveles. */
-  unlockAll: boolean;
+  /** Progreso separado por proyecto. */
+  projects: Record<ProjectId, ProjectProgress>;
+  /** Último proyecto abierto, para retomar donde lo dejaste. */
+  lastProjectId?: ProjectId;
   /** Tema oscuro por defecto; false = tema claro. */
   darkMode: boolean;
 }
 
-/** Metadatos de cada nivel del mapa de aprendizaje. */
+/** Metadatos de cada nivel pedagógico (común a los tres proyectos). */
 export interface LevelMeta {
   /** 1..6 */
   id: number;
   title: string;
   subtitle: string;
-  /** Número total de retos del nivel. */
-  total: number;
-  /** Nivel que debe completarse al 100% para desbloquear este. */
-  requiredLevelId?: number;
 }
 
 export type TokenRole = 'entidad' | 'atributo' | 'ruido' | 'texto';
@@ -36,6 +51,7 @@ export type TokenRole = 'entidad' | 'atributo' | 'ruido' | 'texto';
 /** Nivel 1 — ¿Entidad, Atributo o Ruido? */
 export interface EntityChallenge {
   id: string;
+  project: ProjectId;
   scenario: string;
   sentence: string;
   tokens: {
@@ -55,6 +71,7 @@ export interface PkOption {
 /** Nivel 2 — Elige la Clave Primaria (PK). */
 export interface PkChallenge {
   id: string;
+  project: ProjectId;
   scenario: string;
   tableName: string;
   columns: string[];
@@ -67,6 +84,7 @@ export type Cardinality = '1:1' | '1:N' | 'N:1' | 'N:M';
 /** Nivel 3 — Cardinalidades con dos preguntas Sí/No. */
 export interface CardinalityChallenge {
   id: string;
+  project: ProjectId;
   scenario: string;
   entityA: string;
   entityB: string;
@@ -93,6 +111,7 @@ export interface FkOption {
 /** Nivel 4 — ¿Dónde va la FK o qué tabla intermedia creamos? */
 export interface FkChallenge {
   id: string;
+  project: ProjectId;
   scenario: string;
   description: string;
   entityA: string;
@@ -109,6 +128,7 @@ export type NormalForm = '1FN' | '2FN' | '3FN';
 /** Nivel 5 — Caza el desastre de normalización. */
 export interface NormalizationChallenge {
   id: string;
+  project: ProjectId;
   scenario: string;
   tableName: string;
   columns: string[];
@@ -156,6 +176,7 @@ export interface FullCaseStep {
 /** Nivel 6 — Caso completo de principio a fin + DDL. */
 export interface FullCase {
   id: string;
+  project: ProjectId;
   title: string;
   description: string;
   steps: FullCaseStep[];
@@ -186,7 +207,7 @@ export interface SandboxField {
   fkRef?: { table: string; column: string };
 }
 
-/** Tabla del constructor táctil (pestña "Crear BD"). */
+/** Tabla del constructor táctil (pestaña "Crear BD"). */
 export interface SandboxTable {
   id: string;
   name: string;

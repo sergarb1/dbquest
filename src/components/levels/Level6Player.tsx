@@ -17,11 +17,14 @@ type Feedback =
  * Nivel 6 — caso completo por pasos (entidades, cardinalidades y FK)
  * y al acabar muestra el DDL CREATE TABLE copiable.
  */
-export function Level6Player({ onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
+export function Level6Player({ projectId, onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
   const { resolveChallenge } = useProgress();
   const list = useMemo(
-    () => (onlyId ? level6Cases.filter((c) => c.id === onlyId) : level6Cases),
-    [onlyId],
+    () =>
+      level6Cases.filter(
+        (c) => c.project === projectId && (!onlyId || c.id === onlyId),
+      ),
+    [projectId, onlyId],
   );
 
   const [caseIdx, setCaseIdx] = useState(0);

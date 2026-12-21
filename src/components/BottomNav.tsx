@@ -8,7 +8,7 @@ interface Props {
 }
 
 const tabs: { id: TabId; label: string; Icon: typeof Map }[] = [
-  { id: 'mapa', label: 'Mapa', Icon: Map },
+  { id: 'mapa', label: 'Proyectos', Icon: Map },
   { id: 'crear', label: 'Crear BD', Icon: LayoutGrid },
   { id: 'fallos', label: 'Fallos', Icon: AlertTriangle },
   { id: 'chuleta', label: 'Chuleta', Icon: BookOpen },
@@ -18,8 +18,8 @@ const tabs: { id: TabId; label: string; Icon: typeof Map }[] = [
  * Barra de navegación fija inferior con 4 pestañas táctiles.
  */
 export function BottomNav({ active, onChange }: Props) {
-  const { state } = useProgress();
-  const mistakes = state.mistakeIds.length;
+  const { allMistakes } = useProgress();
+  const mistakes = allMistakes.length;
 
   return (
     <nav className="fixed bottom-0 left-1/2 z-30 w-full max-w-md -translate-x-1/2 border-t border-borde bg-tarjeta/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">

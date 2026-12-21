@@ -17,11 +17,14 @@ const nfOptions: NormalForm[] = ['1FN', '2FN', '3FN'];
 /**
  * Nivel 5 — tabla desastre: tocar la columna rota y elegir 1FN / 2FN / 3FN.
  */
-export function Level5Player({ onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
+export function Level5Player({ projectId, onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
   const { resolveChallenge } = useProgress();
   const list = useMemo(
-    () => (onlyId ? level5Challenges.filter((c) => c.id === onlyId) : level5Challenges),
-    [onlyId],
+    () =>
+      level5Challenges.filter(
+        (c) => c.project === projectId && (!onlyId || c.id === onlyId),
+      ),
+    [projectId, onlyId],
   );
 
   const [idx, setIdx] = useState(0);

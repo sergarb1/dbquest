@@ -13,11 +13,14 @@ type Feedback =
 /**
  * Nivel 2 — mini-tabla con datos reales: elige la PK correcta.
  */
-export function Level2Player({ onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
+export function Level2Player({ projectId, onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
   const { resolveChallenge } = useProgress();
   const list = useMemo(
-    () => (onlyId ? level2Challenges.filter((c) => c.id === onlyId) : level2Challenges),
-    [onlyId],
+    () =>
+      level2Challenges.filter(
+        (c) => c.project === projectId && (!onlyId || c.id === onlyId),
+      ),
+    [projectId, onlyId],
   );
 
   const [idx, setIdx] = useState(0);
