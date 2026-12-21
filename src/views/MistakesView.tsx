@@ -6,7 +6,8 @@ import { level2Challenges } from '../data/level2_pk';
 import { level3Challenges } from '../data/level3_cardinality';
 import { level4Challenges } from '../data/level4_fk';
 import { level5Challenges } from '../data/level5_normalization';
-import { level6Cases } from '../data/level6_cases';
+import { level6Tables } from '../data/level6_tables';
+import { level7Cases } from '../data/level7_cases';
 
 interface ChallengeInfo {
   title: string;
@@ -39,7 +40,10 @@ for (const c of level5Challenges) {
     detail: `Tabla ${c.tableName}: caza el desastre.`,
   };
 }
-for (const c of level6Cases) {
+for (const c of level6Tables) {
+  infoById[c.id] = { title: c.title, detail: c.description };
+}
+for (const c of level7Cases) {
   infoById[c.id] = { title: c.title, detail: c.description };
 }
 

@@ -9,7 +9,8 @@ import { level2Challenges } from './level2_pk';
 import { level3Challenges } from './level3_cardinality';
 import { level4Challenges } from './level4_fk';
 import { level5Challenges } from './level5_normalization';
-import { level6Cases } from './level6_cases';
+import { level6Tables } from './level6_tables';
+import { level7Cases } from './level7_cases';
 
 /** Los cuatro proyectos temáticos: mismos niveles, distinto dominio. */
 export const PROJECTS: ProjectMeta[] = [
@@ -47,7 +48,7 @@ export const PROJECTS: ProjectMeta[] = [
   },
 ];
 
-/** Los seis niveles pedagógicos, iguales en todos los proyectos. */
+/** Los siete niveles pedagógicos, iguales en todos los proyectos. */
 export const LEVEL_DEFS: LevelMeta[] = [
   {
     id: 1,
@@ -62,7 +63,7 @@ export const LEVEL_DEFS: LevelMeta[] = [
   {
     id: 3,
     title: 'Cardinalidades 1:1, 1:N, N:M',
-    subtitle: 'Dos preguntas Sí/No y tienes la respuesta',
+    subtitle: 'Dos preguntas Sí/No, di la cardinalidad y acéptala',
   },
   {
     id: 4,
@@ -76,6 +77,11 @@ export const LEVEL_DEFS: LevelMeta[] = [
   },
   {
     id: 6,
+    title: 'Decide las tablas',
+    subtitle: 'Varias decisiones de diseño: una opción u otra',
+  },
+  {
+    id: 7,
     title: 'Caso completo + DDL',
     subtitle: 'Del diagrama al CREATE TABLE de verdad',
   },
@@ -88,7 +94,8 @@ const byLevel: Record<number, AnyChallenge[]> = {
   3: level3Challenges,
   4: level4Challenges,
   5: level5Challenges,
-  6: level6Cases,
+  6: level6Tables,
+  7: level7Cases,
 };
 
 /** Índice global challengeId → proyecto y nivel. */

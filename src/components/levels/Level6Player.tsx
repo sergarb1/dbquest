@@ -1,12 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, Check, Copy, ChevronRight, Flag } from 'lucide-react';
-import { level6Cases } from '../../data/level6_cases';
+import { ArrowLeft, BookOpen, Check, Table2 } from 'lucide-react';
+import { level6Tables } from '../../data/level6_tables';
 import { useProgress } from '../../hooks/useProgress';
-import { TokenClassifier, type TokenError } from './TokenClassifier';
-import { CardinalityQuiz } from './CardinalityQuiz';
 import { SuccessBanner } from '../SuccessBanner';
 import { ErrorFeedbackModal } from '../ErrorFeedbackModal';
-import type { FullCaseStep } from '../../types/dbquest';
+import type { DesignChallenge } from '../../types/dbquest';
 import type { PlayerProps } from './Level1Player';
 
 type Feedback =
@@ -14,130 +12,66 @@ type Feedback =
   | { type: 'ko'; chosenLabel: string; explanation: string };
 
 /**
- * Nivel 6 — caso completo por pasos (entidades, cardinalidades y FK)
- * y al acabar muestra el DDL CREATE TABLE copiable.
+ * Nivel 6 — Decide las tablas: cada reto trae varias decisiones con dos opciones,
+ * se eligen todas y se aceptan. Solo se supera si todas son correctas.
  */
 export function Level6Player({ projectId, onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
   const { resolveChallenge } = useProgress();
   const list = useMemo(
     () =>
-      level6Cases.filter(
+      level6Tables.filter(
         (c) => c.project === projectId && (!onlyId || c.id === onlyId),
       ),
     [projectId, onlyId],
   );
 
-  const [caseIdx, setCaseIdx] = useState(0);
-  const [stepIdx, setStepIdx] = useState(0);
+  const [idx, setIdx] = useState(0);
   const [attempt, setAttempt] = useState(0);
-  const [hadError, setHadError] = useState(false);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
-  const [showDdl, setShowDdl] = useState(false);
-  const [copied, setCopied] = useState(false);
 
-  const activeCase = list[caseIdx];
-  if (!activeCase) {
+  const challenge = list[idx];
+  if (!challenge) {
     return (
       <div className="p-6 text-center text-texto-medio">
-        <p>¡Has terminado todos los casos! Eres un diseñador de BD de nivel boss.</p>
-        <button type="button" onClick={onExit} className="tap mt-4 rounded-xl bg-acierto px-4 py-3 font-bold text-[#052e22]">
+        <p>¡Ya decides las tablas como un diseñador! Nada de columnas con comas.</p>
+        <button
+          type="button"
+          onClick={onExit}
+          className="tap mt-4 rounded-xl bg-acierto px-4 py-3 font-bold text-[#052e22]"
+        >
           Volver al mapa
         </button>
       </div>
     );
   }
 
-  const step: FullCaseStep = activeCase.steps[stepIdx];
-  const totalSteps = activeCase.steps.length;
-  const isLast = stepIdx === totalSteps - 1;
-
-  function registerError(chosenLabel: string, explanation: string) {
-    if (!hadError) {
-      resolveChallenge(activeCase.id, false);
-      setHadError(true);
+  function onAccept(correct: boolean, chosenSummary: string, wrongDetails: string[]) {
+    if (correct) {
+      const firstTime = resolveChallenge(challenge.id, true);
+      setFeedback({ type: 'ok', firstTime });
+      return;
     }
-    setFeedback({ type: 'ko', chosenLabel, explanation });
+    resolveChallenge(challenge.id, false);
+    setFeedback({
+      type: 'ko',
+      chosenLabel: chosenSummary,
+      explanation: [challenge.wrongExplanation, ...wrongDetails].filter(Boolean).join(' '),
+    });
   }
 
-  function registerSuccess() {
-    const firstTime = resolveChallenge(activeCase.id, true);
-    setFeedback({ type: 'ok', firstTime });
-  }
-
-  function nextCase() {
-    if (caseIdx + 1 < list.length) {
-      setCaseIdx(caseIdx + 1);
-      setStepIdx(0);
-      setHadError(false);
+  function next() {
+    if (idx + 1 < list.length) {
+      setIdx(idx + 1);
       setFeedback(null);
       setAttempt((a) => a + 1);
-      setShowDdl(false);
-      setCopied(false);
     } else {
       onExit();
     }
   }
 
-  function onTokenEnd(err: TokenError | null) {
-    if (err) {
-      registerError(`${err.chosen} (“${err.tokenText}”)`, err.explanation);
-    } else {
-      // Avanza automáticamente al siguiente paso.
-      if (!isLast) {
-        window.setTimeout(() => {
-          setStepIdx(stepIdx + 1);
-          setAttempt((a) => a + 1);
-        }, 400);
-      }
-    }
-  }
-
-  function onCardDone(correct: boolean, chosen: string) {
-    if (!correct) {
-      registerError(chosen, 'Repasa las dos preguntas: de ahí sale la cardinalidad exacta del modelo.');
-      return;
-    }
-    if (!isLast) {
-      window.setTimeout(() => {
-        setStepIdx(stepIdx + 1);
-        setAttempt((a) => a + 1);
-      }, 400);
-    }
-  }
-
-  function onFkAnswer(opt: { label: string; isCorrect: boolean; explanation: string }) {
-    if (opt.isCorrect) {
-      if (!isLast) {
-        window.setTimeout(() => {
-          setStepIdx(stepIdx + 1);
-          setAttempt((a) => a + 1);
-        }, 400);
-      }
-    } else {
-      registerError(opt.label, opt.explanation);
-    }
-  }
-
-  async function copyDdl() {
-    try {
-      await navigator.clipboard.writeText(activeCase.ddl);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Sin permiso de portapapeles: seleccionamos el texto manualmente.
-      setCopied(false);
-    }
-  }
-
-  function finishFromSummary() {
-    if (hadError) {
-      registerError(
-        'el caso completo',
-        'Tuviste al menos un tropiezo por el camino. Pulsa reintentar y vuelve a recorrer los pasos sin fallos.',
-      );
-    } else {
-      registerSuccess();
-    }
+  function retry() {
+    setFeedback(null);
+    setAttempt((a) => a + 1);
   }
 
   return (
@@ -152,7 +86,7 @@ export function Level6Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
           Mapa
         </button>
         <span className="text-xs font-bold text-texto-suave">
-          Caso {caseIdx + 1}/{list.length} · Paso {stepIdx + 1}/{totalSteps}
+          Reto {idx + 1} / {list.length}
         </span>
         <button
           type="button"
@@ -167,157 +101,179 @@ export function Level6Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
       <div className="mt-3 h-1.5 w-full bg-borde">
         <div
           className="h-full bg-acierto transition-all"
-          style={{
-            width: `${(((caseIdx * totalSteps + stepIdx + (feedback?.type === 'ok' ? 1 : 0)) / (list.length * totalSteps)) * 100).toFixed(1)}%`,
-          }}
+          style={{ width: `${((idx + (feedback?.type === 'ok' ? 1 : 0)) / list.length) * 100}%` }}
         />
       </div>
 
       <div className="px-4 pt-4">
-        <span className="inline-block rounded-full bg-alerta/15 px-3 py-1 text-xs font-bold text-alerta">
-          {activeCase.title}
+        <span className="inline-block rounded-full bg-info/15 px-3 py-1 text-xs font-bold text-info">
+          {challenge.scenario}
         </span>
-        <p className="mt-2 text-sm leading-relaxed text-texto-suave">{activeCase.description}</p>
+        <h2 className="mt-3 text-lg font-extrabold leading-snug text-texto-fuerte">
+          {challenge.title}
+        </h2>
+        <p className="mt-2 rounded-2xl border border-borde bg-tarjeta2 p-3 text-sm leading-relaxed text-texto-medio">
+          {challenge.description}
+        </p>
 
-        <div className="mt-3 rounded-2xl border border-borde bg-tarjeta2 p-3">
-          <p className="text-xs font-bold uppercase tracking-wide text-texto-suave">
-            {step.kind === 'intro'
-              ? 'Introducción'
-              : step.kind === 'entidad'
-                ? 'Paso de entidades'
-                : step.kind === 'cardinalidad'
-                  ? 'Paso de cardinalidad'
-                  : step.kind === 'fk'
-                    ? 'Paso de clave ajena'
-                    : 'Resultado final'}
-          </p>
-          <p className="mt-1.5 text-sm font-semibold leading-relaxed text-texto-fuerte">{step.text}</p>
+        <div className="mt-4">
+          <DesignBoard
+            key={`${challenge.id}-${attempt}`}
+            challenge={challenge}
+            onAccept={onAccept}
+          />
         </div>
 
-        {/* Contenido según tipo de paso */}
-        {step.kind === 'intro' && (
-          <button
-            type="button"
-            onClick={() => setStepIdx(stepIdx + 1)}
-            className="tap mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-info px-4 py-3.5 text-sm font-extrabold text-slate-950 active:scale-[0.98]"
-          >
-            Empezar el caso
-            <ChevronRight size={18} aria-hidden />
-          </button>
-        )}
-
-        {step.kind === 'entidad' && step.tokens && (
-          <div className="mt-4">
-            <TokenClassifier
-              key={`${activeCase.id}-${stepIdx}-${attempt}`}
-              tokens={step.tokens.map((t) => ({
-                text: t.text,
-                role: t.role,
-                explanation: step.explanation,
-              }))}
-              onRoundEnd={onTokenEnd}
-            />
-          </div>
-        )}
-
-        {step.kind === 'cardinalidad' && step.cardinality && (
-          <div className="mt-4">
-            <CardinalityQuiz
-              key={`${activeCase.id}-${stepIdx}-${attempt}`}
-              data={step.cardinality}
-              onDone={onCardDone}
-            />
-          </div>
-        )}
-
-        {step.kind === 'fk' && step.fk && (
-          <div className="mt-4 space-y-2.5">
-            <h3 className="text-base font-extrabold text-texto-fuerte">{step.fk.question}</h3>
-            {step.fk.options.map((opt) => (
-              <button
-                key={opt.label}
-                type="button"
-                onClick={() => onFkAnswer(opt)}
-                className="tap w-full rounded-2xl border border-borde bg-tarjeta px-4 py-3.5 text-left text-sm font-bold text-texto-fuerte transition active:border-info active:scale-[0.99]"
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {step.kind === 'resumen' && (
-          <div className="mt-4">
-            <button
-              type="button"
-              onClick={() => setShowDdl(true)}
-              className="tap flex w-full items-center justify-center gap-2 rounded-xl bg-acierto px-4 py-3.5 text-sm font-extrabold text-[#052e22] active:scale-[0.98]"
-            >
-              <Flag size={16} aria-hidden />
-              Ver el DDL del caso
-            </button>
-
-            {showDdl && (
-              <div className="mt-3">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-bold uppercase tracking-wide text-texto-suave">
-                    CREATE TABLE completo
+        {feedback?.type === 'ok' && (
+          <div className="mt-4 rounded-2xl border border-acierto/50 bg-acierto/10 p-3">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-acierto">
+              <Table2 size={14} aria-hidden />
+              Tablas resultantes
+            </p>
+            <ul className="mt-2 space-y-2">
+              {challenge.finalTables.map((t) => (
+                <li key={t.name} className="rounded-xl border border-borde bg-tarjeta p-2.5">
+                  <p className="text-xs font-extrabold text-texto-fuerte">{t.name}</p>
+                  <p className="mt-1 font-mono text-[11px] leading-relaxed text-texto-suave">
+                    {t.cols.join(' · ')}
                   </p>
-                  <button
-                    type="button"
-                    onClick={copyDdl}
-                    className="tap flex items-center gap-1.5 rounded-lg border border-borde bg-tarjeta2 px-3 py-2 text-xs font-bold text-info"
-                  >
-                    {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
-                    {copied ? '¡Copiado!' : 'Copiar SQL'}
-                  </button>
-                </div>
-                <pre className="mt-2 max-h-[45dvh] overflow-auto rounded-2xl border border-borde bg-[#0b1120] p-3 text-[11px] leading-relaxed text-emerald-300">
-                  {activeCase.ddl}
-                </pre>
-                <button
-                  type="button"
-                  onClick={finishFromSummary}
-                  className="tap mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-acierto px-4 py-3.5 text-sm font-extrabold text-[#052e22] active:scale-[0.98]"
-                >
-                  <Check size={16} aria-hidden />
-                  ¡Caso completado!
-                </button>
-              </div>
-            )}
+                </li>
+              ))}
+            </ul>
           </div>
-        )}
-
-        {step.explanation && (step.kind === 'intro' || step.kind === 'resumen') && (
-          <p className="mt-3 text-sm leading-relaxed text-texto-suave">{step.explanation}</p>
         )}
       </div>
 
       {feedback?.type === 'ok' && (
         <SuccessBanner
-          challengeId={activeCase.id}
-          explanation={`Caso “${activeCase.title}” superado. ${step.explanation || ''}`.trim()}
+          challengeId={challenge.id}
+          explanation={challenge.successExplanation}
           firstTime={feedback.firstTime}
-          onNext={nextCase}
-          nextLabel={caseIdx + 1 < list.length ? 'Siguiente caso' : 'Terminar nivel 6'}
+          onNext={next}
+          nextLabel={idx + 1 < list.length ? 'Siguiente reto' : 'Terminar nivel'}
         />
       )}
 
       {feedback?.type === 'ko' && (
         <ErrorFeedbackModal
-          challengeId={activeCase.id}
+          challengeId={challenge.id}
           chosenLabel={feedback.chosenLabel}
           explanation={feedback.explanation}
-          onRetry={() => {
-            setFeedback(null);
-            setAttempt((a) => a + 1);
-          }}
+          onRetry={retry}
           onCheatsheet={onOpenCheatsheet}
-          onClose={() => {
-            setFeedback(null);
-            setAttempt((a) => a + 1);
-          }}
+          onClose={retry}
         />
+      )}
+    </div>
+  );
+}
+
+/**
+ * Tarjetas de decisión del reto. Guarda la opción elegida en cada una
+ * y solo deja aceptar cuando están todas decididas.
+ */
+function DesignBoard({
+  challenge,
+  onAccept,
+}: {
+  challenge: DesignChallenge;
+  onAccept: (correct: boolean, chosenSummary: string, wrongDetails: string[]) => void;
+}) {
+  const [picks, setPicks] = useState<(number | null)[]>(
+    () => challenge.decisions.map(() => null),
+  );
+
+  const allPicked = picks.every((p) => p !== null);
+
+  function choose(decisionIndex: number, optionIndex: number) {
+    setPicks((prev) => prev.map((p, i) => (i === decisionIndex ? optionIndex : p)));
+  }
+
+  function accept() {
+    if (!allPicked) return;
+    const wrongDetails: string[] = [];
+    const chosenSummary = challenge.decisions
+      .map((d, i) => {
+        const option = d.options[picks[i] ?? 0];
+        if (!option.isCorrect) wrongDetails.push(option.explanation);
+        return option.label;
+      })
+      .join(' / ');
+
+    const correct = wrongDetails.length === 0;
+    window.setTimeout(() => onAccept(correct, chosenSummary, wrongDetails), 400);
+  }
+
+  return (
+    <div className="space-y-3">
+      {challenge.decisions.map((decision, di) => {
+        const picked = picks[di];
+        return (
+          <div
+            key={decision.question}
+            className={`rounded-2xl border p-3 transition ${
+              picked !== null ? 'border-acierto/40 bg-acierto/5' : 'border-borde bg-tarjeta2'
+            }`}
+          >
+            <p className="text-xs font-bold uppercase tracking-wide text-texto-suave">
+              Decisión {di + 1} de {challenge.decisions.length}
+            </p>
+            <p className="mt-1 text-sm font-semibold text-texto-fuerte">{decision.question}</p>
+            <div className="mt-2 space-y-2">
+              {decision.options.map((option, oi) => {
+                const chosen = picked === oi;
+                return (
+                  <button
+                    key={option.label}
+                    type="button"
+                    onClick={() => choose(di, oi)}
+                    aria-pressed={chosen}
+                    className={`tap w-full rounded-xl border px-3 py-3 text-left transition active:scale-[0.99] ${
+                      chosen
+                        ? 'border-info bg-info/15'
+                        : 'border-borde bg-tarjeta active:border-info'
+                    }`}
+                  >
+                    <span className="flex items-start gap-2">
+                      <span
+                        className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border ${
+                          chosen
+                            ? 'border-info bg-info text-white'
+                            : 'border-borde text-transparent'
+                        }`}
+                        aria-hidden
+                      >
+                        <Check size={13} />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-bold text-texto-fuerte">
+                          {option.label}
+                        </span>
+                        <span className="mt-0.5 block font-mono text-[11px] leading-relaxed text-texto-suave">
+                          {option.detail}
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+
+      <button
+        type="button"
+        disabled={!allPicked}
+        onClick={accept}
+        className="tap w-full rounded-xl bg-acierto px-4 py-3.5 text-sm font-extrabold text-[#052e22] transition active:scale-[0.98] disabled:opacity-40"
+      >
+        Aceptar diseño
+      </button>
+      {!allPicked && (
+        <p className="text-center text-xs text-texto-suave">
+          Elige una opción en cada decisión para poder aceptar.
+        </p>
       )}
     </div>
   );

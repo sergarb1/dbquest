@@ -10,6 +10,7 @@ import { Level3Player } from './components/levels/Level3Player';
 import { Level4Player } from './components/levels/Level4Player';
 import { Level5Player } from './components/levels/Level5Player';
 import { Level6Player } from './components/levels/Level6Player';
+import { Level7Player } from './components/levels/Level7Player';
 import { SandboxBuilder } from './views/SandboxBuilder';
 import { MistakesView } from './views/MistakesView';
 import { CheatsheetView } from './views/CheatsheetView';
@@ -24,6 +25,7 @@ const playerByLevel: Record<number, React.ComponentType<PlayerProps>> = {
   4: Level4Player,
   5: Level5Player,
   6: Level6Player,
+  7: Level7Player,
 };
 
 interface RetryTarget {

@@ -12,7 +12,8 @@ type Feedback =
   | { type: 'ko'; chosenLabel: string };
 
 /**
- * Nivel 3 — dos preguntas Sí/No y el diagrama ER se dibuja en vivo.
+ * Nivel 3 — dos preguntas Sí/No, la pregunta de cardinalidad final y el
+ * diagrama ER dibujado en vivo.
  */
 export function Level3Player({ projectId, onlyId, onExit, onOpenCheatsheet }: PlayerProps) {
   const { resolveChallenge } = useProgress();
@@ -101,7 +102,7 @@ export function Level3Player({ projectId, onlyId, onExit, onOpenCheatsheet }: Pl
           {challenge.scenario}
         </span>
         <h2 className="mt-3 text-lg font-extrabold leading-snug text-texto-fuerte">
-          Responde las dos preguntas y mira cómo se dibuja la relación
+          Responde las dos preguntas, di la cardinalidad y acepta
         </h2>
 
         <div className="mt-3">

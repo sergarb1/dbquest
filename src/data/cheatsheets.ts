@@ -8,7 +8,7 @@ export interface Cheatsheet {
 }
 
 /**
- * Chuletas rápidas de cada nivel (1 al 6).
+ * Chuletas rápidas de cada nivel (1 al 7).
  */
 export const cheatsheets: Cheatsheet[] = [
   {
@@ -185,8 +185,39 @@ export const cheatsheets: Cheatsheet[] = [
   },
   {
     levelId: 6,
+    title: 'Decide las tablas',
+    subtitle: 'Nivel 6 · Varias decisiones de diseño y solo una opción es la buena',
+    sections: [
+      {
+        heading: '¿Tabla nueva o columna?',
+        items: [
+          'Si el dato se repite en muchas filas (nombre del departamento), va a su propia tabla.',
+          'Si el dato es de uno en uno (diagnóstico de la consulta), se queda como columna.',
+          'Un catálogo (categorías, tipos de ausencia, especialidades) siempre merece tabla.',
+        ],
+      },
+      {
+        heading: 'Las 4 decisiones que más se fallan',
+        items: [
+          'Listas con comas en una celda: siempre tabla puente.',
+          'Datos que cambian solos (edad, media, total de días): no se guardan, se calculan.',
+          'Histórico (precio pagado, plan contratado, notas): se guarda en la fila del hecho.',
+          'Clave primaria: id interno; el dato único (DNI, email) va con UNIQUE.',
+        ],
+      },
+      {
+        heading: 'Regla final',
+        items: [
+          'Ni de menos (comas y datos mezclados) ni de más (tablas para datos de uno en uno).',
+          'Prueba rápida: ¿esto se repite en varias filas? Tabla. ¿Es único para una fila? Columna.',
+        ],
+      },
+    ],
+  },
+  {
+    levelId: 7,
     title: 'Caso completo: del ER al DDL',
-    subtitle: 'Nivel 6 · Checklist final de diseño de principio a fin',
+    subtitle: 'Nivel 7 · Checklist final de diseño de principio a fin',
     sections: [
       {
         heading: 'Método en 5 pasos',

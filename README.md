@@ -9,7 +9,7 @@ PWA 100% client-side (sin servidor), lista para desplegar en GitHub Pages.
 
 dbQuest te enseña a **diseñar bases de datos** (no a escribir `SELECT`, eso ya lo hace SQLab) convirtiendo cada concepto en un reto de decisiones con toques grandes, pensado para el móvil.
 
-Hay **4 proyectos temáticos** y cada uno repite los mismos 6 niveles con su propio contenido:
+Hay **4 proyectos temáticos** y cada uno repite los mismos 7 niveles con su propio contenido:
 
 - **RR. HH.**: personal, nóminas, contratos y formación.
 - **Salud**: clínica, hospital, historiales y especialistas.
@@ -20,12 +20,13 @@ Hay **4 proyectos temáticos** y cada uno repite los mismos 6 niveles con su pro
 | --- | --- | --- |
 | 1 · Entidad, atributo o ruido | 6 | Clasificar cada parte de un enunciado |
 | 2 · Elige la Clave Primaria | 5 | Elegir la PK correcta con datos reales |
-| 3 · Cardinalidades 1:1, 1:N, N:M | 6 | Dos preguntas Sí/No y el diagrama se dibuja solo |
+| 3 · Cardinalidades 1:1, 1:N, N:M | 6 | Dos preguntas Sí/No, di la cardinalidad y acéptala |
 | 4 · Claves ajenas y puentes | 5 | Dónde vive la FK y cuándo romper un N:M |
 | 5 · Caza el desastre (1FN–3FN) | 5 | Tocar la columna rota y nombrar la forma normal |
-| 6 · Caso completo + DDL | 1 | Del diagrama al `CREATE TABLE` copiable |
+| 6 · Decide las tablas | 3 | Varias decisiones de diseño: una opción u otra |
+| 7 · Caso completo + DDL | 1 | Del diagrama al `CREATE TABLE` copiable |
 
-**28 retos por proyecto · 112 retos en total**, todos desbloqueados desde el principio.
+**31 retos por proyecto · 124 retos en total**, todos desbloqueados desde el principio.
 
 ## Características
 
@@ -56,7 +57,8 @@ Todo el contenido vive en `src/data/`:
 - `level3_cardinality.ts` → `CardinalityChallenge[]` (dos preguntas Sí/No + `result`)
 - `level4_fk.ts` → `FkChallenge[]` (opciones con `wrongExplanation` y `badTablePreview`)
 - `level5_normalization.ts` → `NormalizationChallenge[]` (`problemColIndex`, `brokenNF`, `fixedTables`)
-- `level6_cases.ts` → `FullCase[]` (`steps` guiados + `ddl`)
+- `level6_tables.ts` → `DesignChallenge[]` (decisiones con dos opciones y `finalTables`)
+- `level7_cases.ts` → `FullCase[]` (`steps` guiados + `ddl`)
 - `cheatsheets.ts` → chuletas de cada nivel
 - `jokes.ts` → frases de acierto/fallo (se eligen de forma determinista por id)
 
@@ -65,7 +67,7 @@ Ejemplo mínimo de reto nuevo en el nivel 1:
 ```ts
 {
   id: 'l1e19',                     // id único en TODA la app
-  project: 'salud',                // rrhh | salud | ecommerce
+  project: 'salud',                // rrhh | salud | ecommerce | educacion
   scenario: 'Peluquería canina',
   sentence: 'El perro Rocky espera su cita con la peluquera Inés.',
   tokens: [
@@ -95,7 +97,7 @@ src/data/                       retos, chuletas y jokes
 src/hooks/useProgress.tsx       progreso v2 por proyecto + migración v1
 src/hooks/usePwaInstall.ts      instalación de la PWA
 src/components/                 cabecera, nav, diagrama ER, banners...
-src/components/levels/          ProjectsView, RoadmapView y players 1-6
+src/components/levels/          ProjectsView, RoadmapView y players 1-7
 src/views/                      Sandbox, Fallos, Chuleta
 src/App.tsx                     shell de pestañas
 .github/workflows/deploy.yml    despliegue automático

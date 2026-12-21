@@ -1,5 +1,5 @@
 import { ChevronRight, GraduationCap, HeartPulse, ShoppingBag, Users } from 'lucide-react';
-import { PROJECTS, projectChallengeCount } from '../../data/projects';
+import { LEVEL_DEFS, PROJECTS, projectChallengeCount } from '../../data/projects';
 import { useProgress } from '../../hooks/useProgress';
 import type { ProjectId, ProjectMeta } from '../../types/dbquest';
 
@@ -26,7 +26,7 @@ export function ProjectsView({ onOpenProject }: Props) {
         Elige tu proyecto
       </h1>
       <p className="mt-1 text-sm text-texto-suave">
-        Los mismos 6 niveles, cuatro dominios reales. Todo desbloqueado desde el minuto uno.
+        Los mismos 7 niveles, cuatro dominios reales. Todo desbloqueado desde el minuto uno.
       </p>
       <p className="mt-1 text-xs font-semibold text-acierto">{state.points} ⭐ acumuladas</p>
 
@@ -70,7 +70,7 @@ export function ProjectsView({ onOpenProject }: Props) {
 
                 <div className="mt-2 flex items-center justify-between">
                   <span className="text-[11px] font-semibold text-texto-tenue">
-                    6 niveles · {total} retos
+                    {LEVEL_DEFS.length} niveles · {total} retos
                   </span>
                   <span
                     className={`flex items-center gap-1 text-[11px] font-extrabold ${

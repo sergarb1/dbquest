@@ -12,6 +12,7 @@ import {
   HeartPulse,
   ShoppingBag,
   GraduationCap,
+  LayoutList,
 } from 'lucide-react';
 import { LEVEL_DEFS, PROJECTS, projectChallengeCount, levelChallengeCount } from '../../data/projects';
 import { useProgress } from '../../hooks/useProgress';
@@ -23,7 +24,7 @@ interface Props {
   onStartLevel: (levelId: number) => void;
 }
 
-const levelIcons = [BookOpen, KeyRound, GitBranch, Link2, Scissors, Trophy];
+const levelIcons = [BookOpen, KeyRound, GitBranch, Link2, Scissors, LayoutList, Trophy];
 
 const projectIcons = {
   users: Users,
@@ -33,7 +34,7 @@ const projectIcons = {
 } as const;
 
 /**
- * Mapa vertical de un proyecto: sus 6 niveles, todos abiertos, con % y estrellas.
+ * Mapa vertical de un proyecto: sus 7 niveles, todos abiertos, con % y estrellas.
  */
 export function RoadmapView({ projectId, onBack, onStartLevel }: Props) {
   const { projectPercent, levelPercent, state } = useProgress();
@@ -65,7 +66,7 @@ export function RoadmapView({ projectId, onBack, onStartLevel }: Props) {
             {project.title}
           </h1>
           <p className="mt-1 text-sm text-texto-suave">
-            6 niveles · {totalChallenges} retos · {state.points} ⭐
+            {LEVEL_DEFS.length} niveles · {totalChallenges} retos · {state.points} ⭐
           </p>
           <p className="mt-1 text-xs font-semibold text-acierto">
             {pctProject === 100

@@ -40,7 +40,7 @@ export interface ProgressState {
 
 /** Metadatos de cada nivel pedagógico (común a los cuatro proyectos). */
 export interface LevelMeta {
-  /** 1..6 */
+  /** 1..7 */
   id: number;
   title: string;
   subtitle: string;
@@ -140,6 +140,37 @@ export interface NormalizationChallenge {
   fixedTables: { name: string; cols: string[] }[];
 }
 
+/** Una de las dos opciones de una decisión de diseño (Nivel 6). */
+export interface DesignOption {
+  /** Qué harías con el modelo, en una frase corta. */
+  label: string;
+  /** Cómo quedaría la tabla, en lenguaje llano. */
+  detail: string;
+  isCorrect: boolean;
+  /** Por qué esa opción está bien o mal. */
+  explanation: string;
+}
+
+/** Una decisión con dos caminos posibles (Nivel 6). */
+export interface DesignDecision {
+  question: string;
+  options: [DesignOption, DesignOption];
+}
+
+/** Nivel 6 — Decide las tablas: varias decisiones de diseño, una opción u otra. */
+export interface DesignChallenge {
+  id: string;
+  project: ProjectId;
+  scenario: string;
+  title: string;
+  description: string;
+  decisions: DesignDecision[];
+  /** Tablas que quedan si todas las decisiones son correctas. */
+  finalTables: { name: string; cols: string[] }[];
+  successExplanation: string;
+  wrongExplanation: string;
+}
+
 export type FullCaseStepKind =
   | 'entidad'
   | 'cardinalidad'
@@ -190,6 +221,7 @@ export type AnyChallenge =
   | CardinalityChallenge
   | FkChallenge
   | NormalizationChallenge
+  | DesignChallenge
   | FullCase;
 
 /** Tipos de columna del sandbox. */

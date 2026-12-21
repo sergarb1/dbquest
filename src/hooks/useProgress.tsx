@@ -36,6 +36,22 @@ const initialState: ProgressState = {
   darkMode: true,
 };
 
+/**
+ * Ids antiguos que cambiaron de nivel: el caso completo pasó del nivel 6 al 7.
+ * Se traducen al cargar para no perder el progreso ya guardado.
+ */
+const LEGACY_ID_MAP: Record<string, string> = {
+  l6case01: 'l7case01',
+  l6case02: 'l7case02',
+  l6case03: 'l7case03',
+  l6case04: 'l7case04',
+};
+
+/** Traduce un id antiguo a su id actual (si no hay cambio, lo deja igual). */
+function currentId(id: string): string {
+  return LEGACY_ID_MAP[id] ?? id;
+}
+
 function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
@@ -52,7 +68,8 @@ function daysBetween(a: string, b: string): number {
  */
 function distribute(ids: string[]): Record<ProjectId, ProjectProgress> {
   const projects = emptyProjects();
-  for (const id of ids) {
+  for (const rawId of ids) {
+    const id = currentId(rawId);
     const entry = challengeIndex[id];
     if (!entry) continue;
     if (!projects[entry.project].completedIds.includes(id)) {
@@ -66,7 +83,8 @@ function distributeMistakes(
   projects: Record<ProjectId, ProjectProgress>,
   ids: string[],
 ): Record<ProjectId, ProjectProgress> {
-  for (const id of ids) {
+  for (const rawId of ids) {
+    const id = currentId(rawId);
     const entry = challengeIndex[id];
     if (!entry) continue;
     if (!projects[entry.project].mistakeIds.includes(id)) {
@@ -85,8 +103,12 @@ function normalizeProjects(raw: unknown): Record<ProjectId, ProjectProgress> {
     if (!value || typeof value !== 'object') continue;
     const v = value as Partial<ProjectProgress>;
     projects[pid] = {
-      completedIds: Array.isArray(v.completedIds) ? v.completedIds : [],
-      mistakeIds: Array.isArray(v.mistakeIds) ? v.mistakeIds : [],
+      completedIds: Array.isArray(v.completedIds)
+        ? v.completedIds.map((id) => currentId(String(id)))
+        : [],
+      mistakeIds: Array.isArray(v.mistakeIds)
+        ? v.mistakeIds.map((id) => currentId(String(id)))
+        : [],
     };
   }
   return projects;

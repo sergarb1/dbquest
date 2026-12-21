@@ -1,13 +1,13 @@
 import type { FullCase } from '../types/dbquest';
 
 /**
- * Nivel 6 — Casos completos de principio a fin + DDL.
+ * Nivel 7 — Casos completos de principio a fin + DDL.
  * Un caso por proyecto: Clínica Veterinaria (Salud), Plataforma de Streaming
  * (E-commerce & Streaming), Gestión de Personal (RR. HH.) e Instituto (Educación).
  */
-export const level6Cases: FullCase[] = [
+export const level7Cases: FullCase[] = [
   {
-    id: 'l6case01',
+    id: 'l7case01',
     project: 'salud',
     title: 'Clínica Veterinaria Huellas',
     description:
@@ -141,7 +141,7 @@ CREATE TABLE consultas (
 );`,
   },
   {
-    id: 'l6case02',
+    id: 'l7case02',
     project: 'ecommerce',
     title: 'Plataforma de Streaming',
     description:
@@ -288,7 +288,7 @@ CREATE TABLE reproducciones (
 );`,
   },
   {
-    id: 'l6case03',
+    id: 'l7case03',
     project: 'rrhh',
     title: 'Gestión de Personal (RR. HH.)',
     description:
@@ -442,7 +442,7 @@ CREATE TABLE formaciones (
 );`,
   },
   {
-    id: 'l6case04',
+    id: 'l7case04',
     project: 'educacion',
     title: 'Instituto Educa',
     description:
