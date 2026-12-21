@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="dbQuest">
+  <rect width="128" height="128" rx="28" fill="#0f172a"/>
+  <!-- Cilindro de base de datos -->
+  <ellipse cx="64" cy="40" rx="34" ry="14" fill="none" stroke="#10b981" stroke-width="7"/>
+  <path d="M30 40 v40 c0 7.7 15.2 14 34 14 s34-6.3 34-14 V40" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
+  <path d="M30 60 c0 7.7 15.2 14 34 14 s34-6.3 34-14" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
+  <!-- Rayo/estrella de misión -->
+  <path d="M92 18 l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#f59e0b"/>
+</svg>
