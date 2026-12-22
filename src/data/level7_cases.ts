@@ -2,8 +2,9 @@ import type { FullCase } from '../types/dbquest';
 
 /**
  * Nivel 7 — Casos completos de principio a fin + DDL.
- * Un caso por proyecto: Clínica Veterinaria (Salud), Plataforma de Streaming
- * (E-commerce & Streaming), Gestión de Personal (RR. HH.) e Instituto (Educación).
+ * Dos casos por proyecto (8 en total): clínica y hospital (Salud), streaming y
+ * tienda de repuestos (E-commerce), personal y transporte (RR. HH.) y
+ * centro educativo y biblioteca (Educación).
  */
 export const level7Cases: FullCase[] = [
   {
@@ -596,6 +597,587 @@ CREATE TABLE notas (
   PRIMARY KEY (id_matricula, evaluacion),
   CONSTRAINT fk_nota_matricula FOREIGN KEY (id_matricula)
     REFERENCES matriculas(id_matricula)
+);`,
+  },
+  {
+    id: 'l7case05',
+    project: 'rrhh',
+    title: 'Transportes Ruta Norte',
+    description:
+      'Modela una empresa de transporte: conductores, camiones, rutas y entregas a clientes, con su DDL final.',
+    steps: [
+      {
+        kind: 'intro',
+        text: 'Ruta Norte reparte por toda la provincia con cuatro camiones y seis conductores. Quieren saber quién lleva qué y cuándo. Vamos paso a paso.',
+        explanation:
+          'Este caso tiene las dos relaciones de siempre: un N:M (conductor y camión) y un 1:N (ruta y sus entregas).',
+      },
+      {
+        kind: 'entidad',
+        text: 'Clasifica las partes de esta frase del parte diario.',
+        tokens: [
+          { text: 'El conductor Ismael', role: 'entidad' },
+          { text: 'lleva el camión 4527-Ñ', role: 'entidad' },
+          { text: 'con 320 km de ruta', role: 'atributo' },
+          { text: 'el martes a las 6:00', role: 'atributo' },
+          { text: 'y va con la radio puesta', role: 'ruido' },
+        ],
+        explanation:
+          'Conductor y Camión son entidades; los kilómetros y la hora de salida son atributos; la radio no se guarda en ninguna columna.',
+      },
+      {
+        kind: 'cardinalidad',
+        text: 'Conductores y camiones: aquí está el truco del caso.',
+        cardinality: {
+          entityA: 'Conductor',
+          entityB: 'Camion',
+          relationVerb: 'conduce',
+          qAToB: '¿Un Conductor puede conducir varios Camiones?',
+          ansAToB: true,
+          qBToA: '¿Un Camión puede ser conducido por varios Conductores?',
+          ansBToA: true,
+          result: 'N:M',
+        },
+        explanation:
+          'Ismael hace hoy la ruta del camión 4527-Ñ y mañana coge otro; y cada camión rota entre los seis conductores. N:M con tabla puente CONDUCTOR_CAMION.',
+      },
+      {
+        kind: 'cardinalidad',
+        text: 'Ahora una ruta y sus paradas.',
+        cardinality: {
+          entityA: 'Ruta',
+          entityB: 'Entrega',
+          relationVerb: 'incluye',
+          qAToB: '¿Una Ruta puede incluir varias Entregas?',
+          ansAToB: true,
+          qBToA: '¿Una Entrega puede pertenecer a varias Rutas?',
+          ansBToA: false,
+          result: '1:N',
+        },
+        explanation:
+          'La ruta del martes tiene ocho paradas, pero cada entrega se hace en una sola ruta: FK id_ruta en ENTREGA.',
+      },
+      {
+        kind: 'fk',
+        text: '¿Cómo dejamos las entregas bien modeladas?',
+        fk: {
+          question: '¿Cómo modelamos las ENTREGAS de una ruta?',
+          options: [
+            {
+              label: 'Tabla ENTREGA(id_entrega, id_ruta, id_cliente, hora, estado)',
+              isCorrect: true,
+              explanation:
+                'Cada parada es una fila con su ruta y su cliente: histórico completo y consultas sencillas.',
+            },
+            {
+              label: 'Columna paradas en RUTA con los clientes separados por comas',
+              isCorrect: false,
+              explanation:
+                'Rompe 1FN: no puedes marcar una parada como entregada ni contar entregas por cliente.',
+            },
+            {
+              label: 'id_ruta dentro de CLIENTE',
+              isCorrect: false,
+              explanation:
+                'Un cliente recibe muchos pedidos en rutas distintas: una sola columna no guarda el histórico.',
+            },
+          ],
+        },
+        explanation:
+          'ENTREGA es el lado N de la relación: lleva id_ruta, id_cliente y sus propios atributos (hora prevista, estado).',
+      },
+      {
+        kind: 'resumen',
+        text: 'Ruta Norte lista para repartir. Este es el DDL:',
+        explanation:
+          'Un N:M con puente (conductor-camión) y dos 1:N (ruta-entrega y cliente-entrega): el esqueleto de cualquier empresa de reparto.',
+      },
+    ],
+    ddl: `CREATE TABLE conductores (
+  id_conductor INT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  dni VARCHAR(12) NOT NULL UNIQUE,
+  carnet VARCHAR(10) NOT NULL,
+  telefono VARCHAR(20)
+);
+
+CREATE TABLE camiones (
+  id_camion INT PRIMARY KEY,
+  matricula VARCHAR(12) NOT NULL UNIQUE,
+  modelo VARCHAR(60) NOT NULL,
+  capacidad_kg INT NOT NULL,
+  itv_hasta DATE
+);
+
+CREATE TABLE conductor_camion (
+  id_conductor INT NOT NULL,
+  id_camion INT NOT NULL,
+  desde DATE NOT NULL,
+  hasta DATE,
+  PRIMARY KEY (id_conductor, id_camion, desde),
+  CONSTRAINT fk_cc_conductor FOREIGN KEY (id_conductor)
+    REFERENCES conductores(id_conductor),
+  CONSTRAINT fk_cc_camion FOREIGN KEY (id_camion)
+    REFERENCES camiones(id_camion)
+);
+
+CREATE TABLE clientes (
+  id_cliente INT PRIMARY KEY,
+  nombre VARCHAR(120) NOT NULL,
+  direccion VARCHAR(200) NOT NULL,
+  telefono VARCHAR(20)
+);
+
+CREATE TABLE rutas (
+  id_ruta INT PRIMARY KEY,
+  id_camion INT NOT NULL,
+  fecha DATE NOT NULL,
+  km DECIMAL(6,1) NOT NULL,
+  CONSTRAINT fk_ruta_camion FOREIGN KEY (id_camion)
+    REFERENCES camiones(id_camion)
+);
+
+CREATE TABLE entregas (
+  id_entrega INT PRIMARY KEY,
+  id_ruta INT NOT NULL,
+  id_cliente INT NOT NULL,
+  hora_prevista TIME NOT NULL,
+  estado VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
+  CONSTRAINT fk_entrega_ruta FOREIGN KEY (id_ruta)
+    REFERENCES rutas(id_ruta),
+  CONSTRAINT fk_entrega_cliente FOREIGN KEY (id_cliente)
+    REFERENCES clientes(id_cliente)
+);`,
+  },
+  {
+    id: 'l7case06',
+    project: 'salud',
+    title: 'Hospital San Lucas',
+    description:
+      'Diseña las plantas, habitaciones, ingresos y estancias de un hospital: pacientes que entran, salen y cambian de cama.',
+    steps: [
+      {
+        kind: 'intro',
+        text: 'San Lucas tiene tres plantas, 60 habitaciones y un problema: nadie sabe qué cama ocupó cada paciente. Lo arreglamos con un buen modelo.',
+        explanation:
+          'La clave aquí es la estancia: une paciente y habitación con fechas propias.',
+      },
+      {
+        kind: 'entidad',
+        text: 'Clasifica las partes del parte de ingreso.',
+        tokens: [
+          { text: 'El paciente Hugo', role: 'entidad' },
+          { text: 'ocupa la habitación 312', role: 'entidad' },
+          { text: 'desde el 3 de abril', role: 'atributo' },
+          { text: 'con diagnóstico de apendicitis', role: 'atributo' },
+          { text: 'y su hermana trajo magdalenas', role: 'ruido' },
+        ],
+        explanation:
+          'Paciente y Habitación son entidades; fecha de ingreso y diagnóstico son atributos; las magdalenas no se modelan.',
+      },
+      {
+        kind: 'cardinalidad',
+        text: 'Pacientes e ingresos.',
+        cardinality: {
+          entityA: 'Paciente',
+          entityB: 'Ingreso',
+          relationVerb: 'genera',
+          qAToB: '¿Un Paciente puede tener varios Ingresos?',
+          ansAToB: true,
+          qBToA: '¿Un Ingreso puede ser de varios Pacientes?',
+          ansBToA: false,
+          result: '1:N',
+        },
+        explanation:
+          'Hugo puede volver en diciembre con otra apendicitis (ojalá no), pero cada ingreso es de una sola persona: FK id_paciente en INGRESO.',
+      },
+      {
+        kind: 'cardinalidad',
+        text: 'Y ahora pacientes con habitaciones: cuidado, que aquí hay historia.',
+        cardinality: {
+          entityA: 'Habitacion',
+          entityB: 'Paciente',
+          relationVerb: 'alberga a',
+          qAToB: '¿Una Habitación puede albergar varios Pacientes a lo largo del tiempo?',
+          ansAToB: true,
+          qBToA: '¿Un Paciente puede pasar por varias Habitaciones?',
+          ansBToA: true,
+          result: 'N:M',
+        },
+        explanation:
+          'La 312 ha tenido cientos de pacientes y Hugo pasó de urgencias a la 312 y luego a la 208: N:M, resuelto con la tabla ESTANCIA (con fecha de entrada y de salida).',
+      },
+      {
+        kind: 'fk',
+        text: 'Última pieza: ¿dónde va la clave de la habitación?',
+        fk: {
+          question: '¿En qué tabla va id_habitacion?',
+          options: [
+            {
+              label: 'En la tabla ESTANCIA, junto a id_ingreso',
+              isCorrect: true,
+              explanation:
+                'Cada estancia es un tramo: qué paciente, en qué cama y entre qué fechas. Ahí vive la FK.',
+            },
+            {
+              label: 'En la tabla PACIENTE',
+              isCorrect: false,
+              explanation:
+                'Solo cabría la última cama: perderías todo el recorrido del paciente por el hospital.',
+            },
+            {
+              label: 'En la tabla HABITACION',
+              isCorrect: false,
+              explanation:
+                'Una habitación tiene una sola columna para paciente: en cuanto entra el segundo, se pisa el dato.',
+            },
+          ],
+        },
+        explanation:
+          'ESTANCIA es la tabla puente con atributos: id_ingreso, id_habitacion, fecha_entrada y fecha_alta.',
+      },
+      {
+        kind: 'resumen',
+        text: 'Hospital modelado: ahora sí se sabe quién durmió dónde. Aquí el DDL:',
+        explanation:
+          'Plantas, habitaciones, médicos, pacientes, ingresos y estancias: cubre urgencias, plantas y altas sin perder historial.',
+      },
+    ],
+    ddl: `CREATE TABLE plantas (
+  id_planta INT PRIMARY KEY,
+  nombre VARCHAR(40) NOT NULL UNIQUE,
+  responsable VARCHAR(100)
+);
+
+CREATE TABLE habitaciones (
+  id_habitacion INT PRIMARY KEY,
+  id_planta INT NOT NULL,
+  numero VARCHAR(10) NOT NULL UNIQUE,
+  camas INT NOT NULL,
+  CONSTRAINT fk_hab_planta FOREIGN KEY (id_planta)
+    REFERENCES plantas(id_planta)
+);
+
+CREATE TABLE medicos (
+  id_medico INT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  num_colegiado VARCHAR(20) NOT NULL UNIQUE,
+  especialidad VARCHAR(60) NOT NULL
+);
+
+CREATE TABLE pacientes (
+  id_paciente INT PRIMARY KEY,
+  num_historia VARCHAR(20) NOT NULL UNIQUE,
+  nombre VARCHAR(100) NOT NULL,
+  fecha_nac DATE NOT NULL,
+  telefono VARCHAR(20)
+);
+
+CREATE TABLE ingresos (
+  id_ingreso INT PRIMARY KEY,
+  id_paciente INT NOT NULL,
+  id_medico INT NOT NULL,
+  fecha_ingreso DATETIME NOT NULL,
+  diagnostico VARCHAR(200) NOT NULL,
+  CONSTRAINT fk_ing_paciente FOREIGN KEY (id_paciente)
+    REFERENCES pacientes(id_paciente),
+  CONSTRAINT fk_ing_medico FOREIGN KEY (id_medico)
+    REFERENCES medicos(id_medico)
+);
+
+CREATE TABLE estancias (
+  id_estancia INT PRIMARY KEY,
+  id_ingreso INT NOT NULL,
+  id_habitacion INT NOT NULL,
+  fecha_entrada DATETIME NOT NULL,
+  fecha_salida DATETIME,
+  CONSTRAINT fk_est_ingreso FOREIGN KEY (id_ingreso)
+    REFERENCES ingresos(id_ingreso),
+  CONSTRAINT fk_est_habitacion FOREIGN KEY (id_habitacion)
+    REFERENCES habitaciones(id_habitacion)
+);`,
+  },
+  {
+    id: 'l7case07',
+    project: 'ecommerce',
+    title: 'Repuestos MotoParts',
+    description:
+      'Diseña la tienda de repuestos de moto: proveedores, piezas, pedidos y líneas de pedido con su precio congelado.',
+    steps: [
+      {
+        kind: 'intro',
+        text: 'MotoParts vende 4.000 referencias a talleres de toda España. Quieren dejar el Excel de pedidos. Ojo al precio: ahí se pierde dinero.',
+        explanation:
+          'Este caso enseña el atributo de la relación: el precio del día vive en la línea del pedido, no en la pieza.',
+      },
+      {
+        kind: 'entidad',
+        text: 'Clasifica esta línea de un pedido.',
+        tokens: [
+          { text: 'El taller Rueda Libre', role: 'entidad' },
+          { text: 'pide 4 filtros de aceite', role: 'entidad' },
+          { text: 'a 7,90 € la unidad', role: 'atributo' },
+          { text: 'el 14 de mayo', role: 'atributo' },
+          { text: 'y pregunta si hay descuento por volumen', role: 'ruido' },
+        ],
+        explanation:
+          'Cliente y Pieza son entidades; precio y fecha son atributos; la pregunta del taller no se guarda, se responde.',
+      },
+      {
+        kind: 'cardinalidad',
+        text: 'Proveedores y piezas.',
+        cardinality: {
+          entityA: 'Proveedor',
+          entityB: 'Pieza',
+          relationVerb: 'suministra',
+          qAToB: '¿Un Proveedor puede suministrar varias Piezas?',
+          ansAToB: true,
+          qBToA: '¿Una Pieza puede venir de varios Proveedores?',
+          ansBToA: true,
+          result: 'N:M',
+        },
+        explanation:
+          'El filtro de aceite lo compran a dos fabricantes para no quedarse sin stock: N:M con tabla puente que guarda precio de compra y plazo.',
+      },
+      {
+        kind: 'cardinalidad',
+        text: 'Pedidos y piezas: la relación del dinero.',
+        cardinality: {
+          entityA: 'Pedido',
+          entityB: 'Pieza',
+          relationVerb: 'incluye',
+          qAToB: '¿Un Pedido puede incluir varias Piezas?',
+          ansAToB: true,
+          qBToA: '¿Una Pieza puede aparecer en varios Pedidos?',
+          ansBToA: true,
+          result: 'N:M',
+        },
+        explanation:
+          'El pedido del taller lleva filtros, bujías y una cadena; y cada pieza se vende en miles de pedidos: N:M con tabla LINEA_PEDIDO.',
+      },
+      {
+        kind: 'fk',
+        text: '¿Y el precio al que se vendió cada pieza?',
+        fk: {
+          question: '¿Dónde guardamos el precio de venta de una pieza en un pedido?',
+          options: [
+            {
+              label: 'En LINEA_PEDIDO, junto a cantidad y descuento',
+              isCorrect: true,
+              explanation:
+                'Es el atributo de la relación: cada pedido congela el precio de ese día aunque mañana suba la tarifa.',
+            },
+            {
+              label: 'En la tabla PIEZA, en una columna precio',
+              isCorrect: false,
+              explanation:
+                'Si el precio cambia, todos los pedidos antiguos cambian de importe: la factura de enero deja de cuadrar.',
+            },
+            {
+              label: 'En la tabla PEDIDO, en una columna total',
+              isCorrect: false,
+              explanation:
+                'Solo tienes el total: no puedes saber cuántas unidades de cada pieza se vendieron.',
+            },
+          ],
+        },
+        explanation:
+          'LINEA_PEDIDO(id_pedido, id_pieza, cantidad, precio_unitario, descuento) es la tabla puente con atributos: el corazón de la tienda.',
+      },
+      {
+        kind: 'resumen',
+        text: 'MotoParts lista para facturar. Aquí está el DDL:',
+        explanation:
+          'Dos N:M con atributos (proveedor-pieza y pedido-pieza) y dos 1:N: el patrón de cualquier tienda online.',
+      },
+    ],
+    ddl: `CREATE TABLE proveedores (
+  id_proveedor INT PRIMARY KEY,
+  nombre VARCHAR(120) NOT NULL,
+  cif VARCHAR(12) NOT NULL UNIQUE,
+  email VARCHAR(150),
+  telefono VARCHAR(20)
+);
+
+CREATE TABLE piezas (
+  id_pieza INT PRIMARY KEY,
+  referencia VARCHAR(30) NOT NULL UNIQUE,
+  nombre VARCHAR(120) NOT NULL,
+  categoria VARCHAR(60) NOT NULL,
+  stock INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE proveedor_pieza (
+  id_proveedor INT NOT NULL,
+  id_pieza INT NOT NULL,
+  precio_compra DECIMAL(8,2) NOT NULL,
+  plazo_dias INT NOT NULL,
+  PRIMARY KEY (id_proveedor, id_pieza),
+  CONSTRAINT fk_pp_proveedor FOREIGN KEY (id_proveedor)
+    REFERENCES proveedores(id_proveedor),
+  CONSTRAINT fk_pp_pieza FOREIGN KEY (id_pieza)
+    REFERENCES piezas(id_pieza)
+);
+
+CREATE TABLE clientes (
+  id_cliente INT PRIMARY KEY,
+  nombre VARCHAR(120) NOT NULL,
+  nif VARCHAR(12) NOT NULL UNIQUE,
+  direccion VARCHAR(200) NOT NULL
+);
+
+CREATE TABLE pedidos (
+  id_pedido INT PRIMARY KEY,
+  id_cliente INT NOT NULL,
+  fecha DATETIME NOT NULL,
+  estado VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
+  CONSTRAINT fk_pedido_cliente FOREIGN KEY (id_cliente)
+    REFERENCES clientes(id_cliente)
+);
+
+CREATE TABLE lineas_pedido (
+  id_pedido INT NOT NULL,
+  id_pieza INT NOT NULL,
+  cantidad INT NOT NULL CHECK (cantidad > 0),
+  precio_unitario DECIMAL(8,2) NOT NULL,
+  descuento DECIMAL(4,2) NOT NULL DEFAULT 0,
+  PRIMARY KEY (id_pedido, id_pieza),
+  CONSTRAINT fk_lp_pedido FOREIGN KEY (id_pedido)
+    REFERENCES pedidos(id_pedido),
+  CONSTRAINT fk_lp_pieza FOREIGN KEY (id_pieza)
+    REFERENCES piezas(id_pieza)
+);`,
+  },
+  {
+    id: 'l7case08',
+    project: 'educacion',
+    title: 'Biblioteca del Instituto',
+    description:
+      'Modela la biblioteca del centro: libros, ejemplares, alumnos y préstamos con fecha de devolución y sanción.',
+    steps: [
+      {
+        kind: 'intro',
+        text: 'La biblioteca del Instituto Educa pierde libros cada curso. Quieren saber quién tiene cada ejemplar y cuándo toca devolverlo.',
+        explanation:
+          'La idea nueva de este caso: el libro no es el ejemplar. Un título, muchas copias.',
+      },
+      {
+        kind: 'entidad',
+        text: 'Clasifica esta frase del mostrador.',
+        tokens: [
+          { text: 'La alumna Nuria', role: 'entidad' },
+          { text: 'se lleva el ejemplar 007 de El Quijote', role: 'entidad' },
+          { text: 'durante 15 días', role: 'atributo' },
+          { text: 'con la devolución el 22 de mayo', role: 'atributo' },
+          { text: 'y la mochila a reventar', role: 'ruido' },
+        ],
+        explanation:
+          'Alumna y Ejemplar son entidades; el plazo y la fecha de devolución son atributos; la mochila no entra en la BD.',
+      },
+      {
+        kind: 'cardinalidad',
+        text: 'Títulos y ejemplares: el concepto que más se falla.',
+        cardinality: {
+          entityA: 'Libro',
+          entityB: 'Ejemplar',
+          relationVerb: 'tiene',
+          qAToB: '¿Un Libro puede tener varios Ejemplares?',
+          ansAToB: true,
+          qBToA: '¿Un Ejemplar puede corresponder a varios Libros?',
+          ansBToA: false,
+          result: '1:N',
+        },
+        explanation:
+          'Del Quijote hay seis copias, pero cada copia es de un solo título: FK id_libro en EJEMPLAR. Sin esta tabla, prestas un libro inexistente.',
+      },
+      {
+        kind: 'cardinalidad',
+        text: 'Y alumnos con ejemplares.',
+        cardinality: {
+          entityA: 'Alumno',
+          entityB: 'Ejemplar',
+          relationVerb: 'toma prestado',
+          qAToB: '¿Un Alumno puede tomar prestados varios Ejemplares a lo largo del curso?',
+          ansAToB: true,
+          qBToA: '¿Un Ejemplar puede pasar por varios Alumnos?',
+          ansBToA: true,
+          result: 'N:M',
+        },
+        explanation:
+          'Nuria se lleva tres libros hoy y el Quijote 007 pasará por muchas manos: N:M con la tabla PRESTAMO, que guarda las fechas.',
+      },
+      {
+        kind: 'fk',
+        text: '¿Dónde ponemos la clave del ejemplar?',
+        fk: {
+          question: '¿En qué tabla va id_ejemplar?',
+          options: [
+            {
+              label: 'En la tabla PRESTAMO, junto a id_alumno y las fechas',
+              isCorrect: true,
+              explanation:
+                'Cada préstamo es un evento: qué ejemplar, qué alumno, desde cuándo y hasta cuándo.',
+            },
+            {
+              label: 'En la tabla ALUMNO, en una columna ejemplares',
+              isCorrect: false,
+              explanation:
+                'Rompe 1FN y no guarda fechas: no sabrías qué está vencido ni quién lo tiene ahora.',
+            },
+            {
+              label: 'En la tabla LIBRO, en una columna id_alumno',
+              isCorrect: false,
+              explanation:
+                'Mezcla título con préstamo: el Quijote tiene seis copias y cada una va con una persona distinta.',
+            },
+          ],
+        },
+        explanation:
+          'PRESTAMO(id_prestamo, id_ejemplar, id_alumno, fecha_entrega, fecha_devolucion, devuelto) es la tabla puente con atributos.',
+      },
+      {
+        kind: 'resumen',
+        text: 'Biblioteca modelada. Este es el DDL:',
+        explanation:
+          'Libros, ejemplares, alumnos y préstamos: sabes qué copia tiene cada persona y cuándo vence el plazo.',
+      },
+    ],
+    ddl: `CREATE TABLE libros (
+  id_libro INT PRIMARY KEY,
+  isbn VARCHAR(20) NOT NULL UNIQUE,
+  titulo VARCHAR(150) NOT NULL,
+  autor VARCHAR(120) NOT NULL,
+  categoria VARCHAR(60) NOT NULL
+);
+
+CREATE TABLE ejemplares (
+  id_ejemplar INT PRIMARY KEY,
+  id_libro INT NOT NULL,
+  codigo VARCHAR(20) NOT NULL UNIQUE,
+  estado VARCHAR(20) NOT NULL DEFAULT 'BUENO',
+  CONSTRAINT fk_ejemplar_libro FOREIGN KEY (id_libro)
+    REFERENCES libros(id_libro)
+);
+
+CREATE TABLE alumnos (
+  id_alumno INT PRIMARY KEY,
+  num_expediente VARCHAR(20) NOT NULL UNIQUE,
+  nombre VARCHAR(100) NOT NULL,
+  curso VARCHAR(30) NOT NULL,
+  email VARCHAR(150)
+);
+
+CREATE TABLE prestamos (
+  id_prestamo INT PRIMARY KEY,
+  id_ejemplar INT NOT NULL,
+  id_alumno INT NOT NULL,
+  fecha_entrega DATE NOT NULL,
+  fecha_devolucion DATE NOT NULL,
+  devuelto BOOLEAN NOT NULL DEFAULT FALSE,
+  CONSTRAINT fk_prestamo_ejemplar FOREIGN KEY (id_ejemplar)
+    REFERENCES ejemplares(id_ejemplar),
+  CONSTRAINT fk_prestamo_alumno FOREIGN KEY (id_alumno)
+    REFERENCES alumnos(id_alumno)
 );`,
   },
 ];

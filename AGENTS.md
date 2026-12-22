@@ -53,12 +53,12 @@ repite los **mismos 7 niveles pedagógicos** con contenido de su dominio.
 | 4 FK | 5 | 5 | 5 | 5 |
 | 5 Normalización | 5 | 5 | 5 | 5 |
 | 6 Decide las tablas | 3 | 3 | 3 | 3 |
-| 7 Caso completo | 1 | 1 | 1 | 1 |
-| **Total** | **31** | **31** | **31** | **31** |
+| 7 Caso completo | 2 | 2 | 2 | 2 |
+| **Total** | **32** | **32** | **32** | **32** |
 
-- **124 retos** en total, todos con `project: ProjectId` en su objeto de datos.
+- **128 retos** en total, todos con `project: ProjectId` en su objeto de datos.
 - Ids globales y estables: `l1e01`…`l1e24`, `l2pk01`…`l2pk20`, `l3c01`…`l3c24`,
-  `l4fk01`…`l4fk20`, `l5n01`…`l5n20`, `l6t01`…`l6t12`, `l7case01`…`l7case04`.
+  `l4fk01`…`l4fk20`, `l5n01`…`l5n20`, `l6t01`…`l6t12`, `l7case01`…`l7case08`.
 - Los casos completos eran el nivel 6 y ahora son el 7: `useProgress` traduce los ids
   antiguos `l6caseXX` al cargar, así no se pierde el progreso ya guardado.
 - Al añadir un reto, usa el siguiente id libre del nivel y ponle su `project`.

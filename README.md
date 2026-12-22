@@ -24,9 +24,9 @@ Hay **4 proyectos temáticos** y cada uno repite los mismos 7 niveles con su pro
 | 4 · Claves ajenas y puentes | 5 | Dónde vive la FK y cuándo romper un N:M |
 | 5 · Caza el desastre (1FN–3FN) | 5 | Tocar la columna rota y nombrar la forma normal |
 | 6 · Decide las tablas | 3 | Varias decisiones de diseño: una opción u otra |
-| 7 · Caso completo + DDL | 1 | Del diagrama al `CREATE TABLE` copiable |
+| 7 · Caso completo + DDL | 2 | Del diagrama al `CREATE TABLE` copiable |
 
-**31 retos por proyecto · 124 retos en total**, todos desbloqueados desde el principio.
+**32 retos por proyecto · 128 retos en total**, todos desbloqueados desde el principio.
 
 ## Características
 
