@@ -182,15 +182,20 @@ function DesignBoard({
   const [picks, setPicks] = useState<(number | null)[]>(
     () => challenge.decisions.map(() => null),
   );
+  const [sent, setSent] = useState(false);
 
-  const allPicked = picks.every((p) => p !== null);
+  const total = challenge.decisions.length;
+  const decided = picks.filter((p) => p !== null).length;
+  const allPicked = decided === total;
 
   function choose(decisionIndex: number, optionIndex: number) {
+    if (sent) return;
     setPicks((prev) => prev.map((p, i) => (i === decisionIndex ? optionIndex : p)));
   }
 
   function accept() {
-    if (!allPicked) return;
+    if (!allPicked || sent) return;
+    setSent(true);
     const wrongDetails: string[] = [];
     const chosenSummary = challenge.decisions
       .map((d, i) => {
@@ -201,7 +206,7 @@ function DesignBoard({
       .join(' / ');
 
     const correct = wrongDetails.length === 0;
-    window.setTimeout(() => onAccept(correct, chosenSummary, wrongDetails), 400);
+    window.setTimeout(() => onAccept(correct, chosenSummary, wrongDetails), 350);
   }
 
   return (
@@ -262,18 +267,23 @@ function DesignBoard({
         );
       })}
 
-      <button
-        type="button"
-        disabled={!allPicked}
-        onClick={accept}
-        className="tap w-full rounded-xl bg-acierto px-4 py-3.5 text-sm font-extrabold text-[#052e22] transition active:scale-[0.98] disabled:opacity-40"
-      >
-        Aceptar diseño
-      </button>
-      {!allPicked && (
-        <p className="text-center text-xs text-texto-suave">
-          Elige una opción en cada decisión para poder aceptar.
-        </p>
+      {/* Barra fija: se acepta sin tener que bajar hasta el final del reto. */}
+      {!sent && (
+        <div className="fixed bottom-[calc(56px+env(safe-area-inset-bottom))] left-1/2 z-20 w-full max-w-md -translate-x-1/2 border-t border-borde bg-tarjeta px-4 pb-2 pt-2.5 shadow-[0_-4px_12px_rgba(15,23,42,0.10)]">
+          <button
+            type="button"
+            disabled={!allPicked}
+            onClick={accept}
+            className="tap w-full rounded-xl bg-acierto px-4 py-3 text-sm font-extrabold text-[#052e22] transition active:scale-[0.98] disabled:opacity-40"
+          >
+            Aceptar diseño
+          </button>
+          <p className="mt-1 text-center text-[11px] font-semibold text-texto-suave">
+            {allPicked
+              ? 'Todo decidido. Comprueba tu diseño.'
+              : `${decided} de ${total} decisiones elegidas`}
+          </p>
+        </div>
       )}
     </div>
   );

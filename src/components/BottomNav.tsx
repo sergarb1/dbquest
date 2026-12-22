@@ -22,7 +22,7 @@ export function BottomNav({ active, onChange }: Props) {
   const mistakes = allMistakes.length;
 
   return (
-    <nav className="fixed bottom-0 left-1/2 z-30 w-full max-w-md -translate-x-1/2 border-t border-borde bg-tarjeta/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+    <nav className="fixed bottom-0 left-1/2 z-30 w-full max-w-md -translate-x-1/2 border-t border-borde bg-tarjeta pb-[env(safe-area-inset-bottom)]">
       <ul className="grid grid-cols-4">
         {tabs.map(({ id, label, Icon }) => {
           const isActive = active === id;
